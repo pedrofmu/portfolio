@@ -5,7 +5,6 @@ import {
   useRef,
   useState,
   type CSSProperties,
-  type MouseEvent as ReactMouseEvent,
 } from "react";
 import {
   m,
@@ -17,7 +16,8 @@ import {
 import type { Locale } from "../i18n/config";
 import type { Dictionary } from "../i18n";
 import { HERO_HYDRATED_EVENT } from "../lib/heroWait";
-import { casoHref, type CasoId } from "./Casos";
+import type { CasoId } from "./Casos";
+import CasoLink from "./CasoLink";
 import InkLandscape from "./InkLandscape";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useMarquee } from "./useMarquee";
@@ -31,7 +31,7 @@ const results = [
   { caso: "apcoatings", rotation: -0.6 },
 ] satisfies { caso: CasoId; rotation: number }[];
 
-/** Copias de la tira de casos en móvil: la central es la "real", las otras
+/** Copias de la tira de casos en tablet: la central es la "real", las otras
  * permiten que el bucle infinito nunca se quede sin tarjetas por los lados. */
 const MARQUEE_COPIES = 3;
 const marqueeItems = Array.from({ length: MARQUEE_COPIES }, (_, copy) =>
@@ -83,7 +83,8 @@ export default function Hero({ lang, t, nav }: HeroProps) {
   const heroTransform = useTransform(scrollYProgress, [0, 1], ["translateY(0svh)", "translateY(18svh)"]);
   const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.08]);
   const { scrollerRef, onClickCapture: onMarqueeClick } = useMarquee<HTMLDivElement>(
-    "(max-width: 900px)",
+    // Solo en tablet: en móvil la tira está oculta y no debe girar en vacío.
+    "(min-width: 621px) and (max-width: 900px)",
     MARQUEE_COPIES,
   );
 
@@ -92,13 +93,6 @@ export default function Hero({ lang, t, nav }: HeroProps) {
   useEffect(() => {
     document.dispatchEvent(new Event(HERO_HYDRATED_EVENT));
   }, []);
-
-  // Si el hash ya apunta a ese caso el navegador no emite `hashchange`; lo
-  // lanzamos a mano para que Casos vuelva a colocar el carrusel igualmente.
-  const goToCaso = (event: ReactMouseEvent<HTMLAnchorElement>) => {
-    if (event.currentTarget.hash !== window.location.hash) return;
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
-  };
 
   return (
     <section
@@ -145,7 +139,7 @@ export default function Hero({ lang, t, nav }: HeroProps) {
         // `useReducedMotion`, la hidratación no casaría): con movimiento
         // reducido, el parallax lo anula `motion-reduce:transform-none!`.
         style={{ transform: heroTransform, opacity: heroOpacity }}
-        className="motion-reduce:transform-none! relative z-[1] mx-auto grid w-full max-w-[1320px] flex-1 grid-cols-[minmax(0,1.42fr)_minmax(310px,0.58fr)] content-start items-start gap-[clamp(48px,7vw,104px)] px-[clamp(20px,5vw,68px)] pt-[clamp(28px,7vh,84px)] pb-[clamp(72px,10vh,128px)] will-change-transform max-[900px]:grid-cols-1 max-[900px]:gap-10 max-[900px]:pt-12 max-[900px]:content-stretch max-[900px]:items-center max-[620px]:gap-7 max-[620px]:pt-8 max-[620px]:pb-8"
+        className="motion-reduce:transform-none! relative z-[1] mx-auto grid w-full max-w-[1320px] flex-1 grid-cols-[minmax(0,1.42fr)_minmax(310px,0.58fr)] content-start items-start gap-[clamp(48px,7vw,104px)] px-[clamp(20px,5vw,68px)] pt-[clamp(28px,7vh,84px)] pb-[clamp(72px,10vh,128px)] will-change-transform max-[900px]:grid-cols-1 max-[900px]:gap-10 max-[900px]:pt-12 max-[900px]:content-stretch max-[900px]:items-center max-[620px]:content-start max-[620px]:items-start max-[620px]:gap-7 max-[620px]:pt-10 max-[620px]:pb-8"
       >
         <div className="min-w-0 max-w-[860px]">
           {/* Sin `fadeUp`: el h1 es el LCP, y con `opacity: 0` inicial no se
@@ -206,12 +200,13 @@ export default function Hero({ lang, t, nav }: HeroProps) {
 
         </div>
 
-        {/* En escritorio, columna de fichas; en móvil y tablet, una tira que
-            avanza sola hacia la izquierda en bucle y que se puede deslizar. */}
+        {/* En escritorio, columna de fichas; en tablet, una tira que avanza
+            sola hacia la izquierda en bucle y que se puede deslizar. En móvil
+            no se muestran: el hero ya va justo y meten demasiado ruido. */}
         <aside
           style={fadeUp(0.1)}
           aria-label={t.resultsLabel}
-          className="animate-fade-up relative mt-[clamp(16px,6vh,72px)] w-full max-w-[390px] justify-self-end max-[900px]:mt-0 max-[900px]:-mx-[clamp(20px,5vw,68px)] max-[900px]:-mb-7 max-[900px]:w-auto max-[900px]:max-w-none max-[900px]:justify-self-stretch [@media(max-width:900px)_and_(max-height:500px)]:hidden"
+          className="animate-fade-up relative mt-[clamp(16px,6vh,72px)] w-full max-w-[390px] justify-self-end max-[900px]:mt-0 max-[900px]:-mx-[clamp(20px,5vw,68px)] max-[900px]:-mb-7 max-[900px]:w-auto max-[900px]:max-w-none max-[900px]:justify-self-stretch max-[620px]:hidden [@media(max-width:900px)_and_(max-height:500px)]:hidden"
         >
           <div
             ref={scrollerRef}
@@ -239,9 +234,8 @@ export default function Hero({ lang, t, nav }: HeroProps) {
                           : "min-[901px]:mr-4"
                     }`}
                   >
-                    <a
-                      href={casoHref(result.caso)}
-                      onClick={goToCaso}
+                    <CasoLink
+                      caso={result.caso}
                       draggable={false}
                       style={{ "--rot": `${result.rotation}deg` } as CSSProperties}
                       className="flex h-full items-start gap-4 rotate-[var(--rot)] rounded-[6px] border border-[#D6CFBF] bg-[rgba(251,248,242,0.93)] px-5 py-[18px] no-underline shadow-[0_1px_0_rgba(36,49,44,0.05),0_24px_34px_-24px_rgba(31,42,38,0.5)] transition-[translate,rotate,box-shadow,border-color] duration-300 ease-out select-none hover:border-brand focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-brand motion-safe:hover:-translate-y-1 motion-safe:hover:[rotate:0deg] motion-safe:hover:shadow-[0_1px_0_rgba(36,49,44,0.05),0_30px_40px_-24px_rgba(31,42,38,0.55)] max-[620px]:gap-3.5 max-[620px]:px-4 max-[620px]:py-4"
@@ -256,7 +250,7 @@ export default function Hero({ lang, t, nav }: HeroProps) {
                           {t.results[result.caso].project}
                         </p>
                       </div>
-                    </a>
+                    </CasoLink>
                   </li>
                 );
               })}

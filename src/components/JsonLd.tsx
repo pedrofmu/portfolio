@@ -97,12 +97,13 @@ function buildGraph(lang: Locale, t: Dictionary) {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: jsonLd.catalogName,
-          itemListElement: jsonLd.services.map((service) => ({
+          // Los mismos servicios que la sección: nombre y lo que aporta.
+          itemListElement: t.servicios.groups.flatMap((group) => group.items).map((service) => ({
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: service.name,
-              description: service.description,
+              name: service.title,
+              description: service.lead,
               provider: { "@id": businessId },
               areaServed,
             },

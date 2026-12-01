@@ -102,8 +102,8 @@ Reuse these before inventing new ones.
   De qué me encargo paper, Sobre mí mist), then the green Contacto and the
   footer paper. Every toned section starts with a top `border-line`
   hairline. A new section takes the next tone in the rotation. A fill
-  inside a toned section is a lighter paper laid on it (`paper` on `washi`,
-  as in the Servicios rows; `#FFFDF8` sheets on `mist`), never the cool
+  inside a toned section is a lighter paper laid on it (`paper` on `washi`;
+  `#FFFDF8` sheets on `mist`, as in Opiniones), never the cool
   `green-wash` band, which clashes with washi and disappears on mist. Talk pages still
   alternate `paper` and `white` (= sheet `#FFFDF8`).
 - **Buttons:** primary = `bg-brand text-cream rounded-[13px] px-7 py-[15px]
@@ -144,6 +144,20 @@ Reuse these before inventing new ones.
 - **Prints (photos of people):** `rounded-[6px]`, a 6px `#FFFDF8` border as
   the paper margin, a hairline `#D6CFBF` ring, `shadow-soft`, slight tilt.
   No offset block shadows.
+- **Service groups (`Servicios`):** the services in a few groups. Each
+  group is an `h3` on a `border-line` hairline, and its services sit in two
+  columns of plain text (one column below 820px): a 30px brush icon
+  (`ServicioIcon`), the name, one line in soft ink with what it brings and,
+  when a real case proves it, a text link that opens that case in Proyectos
+  (`CasoLink`). No examples or scenarios: the name and its line must be
+  enough. No cards and no fills, so it never reads as a grid of identical
+  boxes.
+- **Brush icons:** 2–4 strokes on a 28-unit grid drawn at 30px, slightly curved, of uneven
+  length and width (2.2–2.6), round caps, in `#26312C` at 80% opacity, no SVG
+  filter (at this size `#ink-edge` breaks the strokes). Never
+  a library icon set (Lucide, Heroicons…): their perfect geometry reads as a
+  template. New icons go in `ServicioIcon` (or next to it, drawn the same
+  way).
 - **Case index (`Casos`):** the cases as an accordion with exactly one open
   (its header is `aria-disabled`). Closed names in `muted`, the open one in
   ink, each with its one-line result. The open case shows a before/after

@@ -52,17 +52,75 @@ export const en: Dictionary = {
   servicios: {
     title: "Services",
     intro:
-      "Custom software and artificial intelligence for small and medium-sized businesses. Tell me what eats up your team’s time and we’ll work out how to fix it.",
-    items: [
+      "What I build most for small businesses, each one tailored to the way you work.",
+    groups: [
       {
-        title: "Custom software",
-        lead: "A tool that fits the way you work.",
-        body: "I build internal applications to manage stock, tasks and projects. The data you now have scattered across spreadsheets moves to one place where the whole team can work.",
+        title: "Running your business",
+        items: [
+          {
+            id: "crm",
+            title: "CRM",
+            lead: "Clients and quotes in one place.",
+          },
+          {
+            id: "erp",
+            title: "ERP",
+            lead: "Orders, stock and invoices, connected.",
+          },
+          {
+            id: "tienda",
+            title: "Online shops",
+            lead: "Sell online without doubling the work.",
+          },
+          {
+            id: "cuadros",
+            title: "Dashboards",
+            lead: "All your information in one panel, always current.",
+            caso: { id: "biocultura", label: "See the BioCultura case study" },
+          },
+        ],
       },
       {
-        title: "Artificial intelligence",
-        lead: "Help with enquiries, data and repetitive work.",
-        body: "I build chatbots to look after your customers and assistants that analyse data, organise information and prepare work for your team. We start from one specific task you want to solve.",
+        title: "Automation and AI",
+        items: [
+          {
+            id: "automatizaciones",
+            title: "Automations",
+            lead: "Repetitive tasks that run themselves.",
+          },
+          {
+            id: "agentes",
+            title: "AI agents",
+            lead: "An assistant that does work, not just answers.",
+          },
+          {
+            id: "chatbots",
+            title: "Chatbots",
+            lead: "Answers for your customers at any hour.",
+            caso: { id: "apcoatings", label: "See the APCoatings case study" },
+          },
+          {
+            id: "documentos",
+            title: "Document digitisation",
+            lead: "From paper to data with a photo.",
+            caso: { id: "signature-recognition", label: "See the Signature recognition case study" },
+          },
+        ],
+      },
+      {
+        title: "Your software",
+        items: [
+          {
+            id: "mantener",
+            title: "Maintaining and scaling your AI-built app",
+            lead: "What already works, ready for real use.",
+          },
+          {
+            id: "soluciones",
+            title: "Bespoke solutions",
+            lead: "For problems that don’t fit any box.",
+          },
+        ],
       },
     ],
   },
@@ -222,23 +280,13 @@ export const en: Dictionary = {
     jobTitle: "Freelance software developer",
     serviceType: "Custom software development",
     catalogName: "Software development services for small businesses",
-    services: [
-      {
-        name: "Custom internal software",
-        description:
-          "Management applications for stock, tasks and projects that replace a company’s spreadsheets and manual processes.",
-      },
-      {
-        name: "AI-powered tools",
-        description:
-          "Customer-service chatbots, data analysis and assistants that answer questions and prepare the team’s work.",
-      },
-    ],
     knowsAbout: [
       "Small business digitalisation",
-      "Custom management software",
-      "AI applied to business",
-      "Web development",
+      "Custom management software (CRM and ERP)",
+      "AI agents and chatbots",
+      "Process automation",
+      "Online shops",
+      "Software maintenance and scaling",
     ],
     personDescription:
       "Freelance software developer based in Alcoy (Alicante, Spain). Helps small businesses across Europe digitalise their operations with internal tools and AI.",

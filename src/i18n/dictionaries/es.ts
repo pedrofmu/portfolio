@@ -3,6 +3,18 @@
  * las comarcas de alrededor (ver `SITE.areaServed`). Es el diccionario de
  * referencia: su forma es el tipo `Dictionary` que cumplen los demás.
  */
+import type { CasoId } from "../../components/Casos";
+import type { ServicioId } from "../../components/ServicioIcon";
+
+/** Un servicio: su icono (`id`), lo que aporta (`lead`) y, si lo hay, el caso
+ * real de Proyectos que lo demuestra. */
+type Servicio = {
+  id: ServicioId;
+  title: string;
+  lead: string;
+  caso?: { id: CasoId; label: string };
+};
+
 export const es = {
   meta: {
     /** 60 caracteres: entra entero en el SERP. Primero el servicio, luego el nombre. */
@@ -55,17 +67,75 @@ export const es = {
   servicios: {
     title: "Servicios",
     intro:
-      "Software a medida e inteligencia artificial para pymes. Cuéntame qué le quita tiempo a tu equipo y vemos cómo resolverlo.",
-    items: [
+      "Lo que más hago para pymes, cada servicio a medida de cómo trabajáis.",
+    groups: [
       {
-        title: "Programas a medida",
-        lead: "Una herramienta que encaje con tu forma de trabajar.",
-        body: "Desarrollo aplicaciones internas para gestionar inventario, tareas y proyectos. Los datos que hoy tienes repartidos en Excels pasan a un sitio donde todo el equipo puede trabajar.",
+        title: "Gestión de tu empresa",
+        items: [
+          {
+            id: "crm",
+            title: "CRM",
+            lead: "Clientes y presupuestos en un solo sitio.",
+          },
+          {
+            id: "erp",
+            title: "ERP",
+            lead: "Pedidos, stock y facturas conectados.",
+          },
+          {
+            id: "tienda",
+            title: "Tiendas online",
+            lead: "Vende por internet sin duplicar trabajo.",
+          },
+          {
+            id: "cuadros",
+            title: "Cuadros de mando",
+            lead: "Toda tu información en un panel, al día.",
+            caso: { id: "biocultura", label: "Ver el caso de BioCultura" },
+          },
+        ] as Servicio[],
       },
       {
-        title: "Inteligencia artificial",
-        lead: "Ayuda con las consultas, los datos y el trabajo repetitivo.",
-        body: "Creo chatbots para atender a tus clientes y asistentes que analizan datos, ordenan información y preparan trabajo para tu equipo. Partimos de una tarea concreta que quieras resolver.",
+        title: "Automatización e IA",
+        items: [
+          {
+            id: "automatizaciones",
+            title: "Automatizaciones",
+            lead: "Las tareas repetitivas se hacen solas.",
+          },
+          {
+            id: "agentes",
+            title: "Agentes de IA",
+            lead: "Un asistente que hace trabajo, no solo responde.",
+          },
+          {
+            id: "chatbots",
+            title: "Chatbots",
+            lead: "Respuestas a tus clientes a cualquier hora.",
+            caso: { id: "apcoatings", label: "Ver el caso de APCoatings" },
+          },
+          {
+            id: "documentos",
+            title: "Digitalizar documentos",
+            lead: "Del papel a datos con una foto.",
+            caso: { id: "signature-recognition", label: "Ver el caso de Signature recognition" },
+          },
+        ] as Servicio[],
+      },
+      {
+        title: "Tu software",
+        items: [
+          {
+            id: "mantener",
+            title: "Mantener y escalar tu app hecha con IA",
+            lead: "Lo que ya funciona, listo para usarse en serio.",
+          },
+          {
+            id: "soluciones",
+            title: "Soluciones específicas",
+            lead: "Para lo que no encaja en ninguna caja.",
+          },
+        ] as Servicio[],
       },
     ],
   },
@@ -229,23 +299,13 @@ export const es = {
     jobTitle: "Desarrollador de software freelance",
     serviceType: "Desarrollo de software a medida",
     catalogName: "Servicios de desarrollo de software para pymes",
-    services: [
-      {
-        name: "Programas internos a medida",
-        description:
-          "Aplicaciones de gestión para inventario, tareas y proyectos que sustituyen los Excels y los procesos manuales de la empresa.",
-      },
-      {
-        name: "Herramientas con inteligencia artificial",
-        description:
-          "Chatbots de atención al cliente, análisis de datos y asistentes que responden y preparan el trabajo del equipo.",
-      },
-    ],
     knowsAbout: [
       "Digitalización de pymes",
-      "Software de gestión a medida",
-      "Inteligencia artificial aplicada a negocio",
-      "Desarrollo web",
+      "Software de gestión a medida (CRM y ERP)",
+      "Agentes de IA y chatbots",
+      "Automatización de procesos",
+      "Tiendas online",
+      "Mantenimiento y escalado de software",
     ],
     personDescription:
       "Desarrollador de software freelance en Alcoy (Alicante). Ayuda a pymes de la provincia de Alicante y de toda España a digitalizar sus operaciones con programas internos e IA.",

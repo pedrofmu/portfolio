@@ -52,17 +52,75 @@ export const ca: Dictionary = {
   servicios: {
     title: "Serveis",
     intro:
-      "Programari a mida i intel·ligència artificial per a pimes. Conta’m què li lleva temps al teu equip i veiem com resoldre-ho.",
-    items: [
+      "El que més faig per a pimes, cada servei a mida de com treballeu.",
+    groups: [
       {
-        title: "Programes a mida",
-        lead: "Una eina que s’adapte a la teua manera de treballar.",
-        body: "Desenvolupe aplicacions internes per a gestionar inventari, tasques i projectes. Les dades que hui tens repartides en fulls d’Excel passen a un lloc on tot l’equip pot treballar.",
+        title: "Gestió de la teua empresa",
+        items: [
+          {
+            id: "crm",
+            title: "CRM",
+            lead: "Clients i pressupostos en un sol lloc.",
+          },
+          {
+            id: "erp",
+            title: "ERP",
+            lead: "Comandes, estoc i factures connectats.",
+          },
+          {
+            id: "tienda",
+            title: "Botigues en línia",
+            lead: "Ven per internet sense duplicar faena.",
+          },
+          {
+            id: "cuadros",
+            title: "Quadres de comandament",
+            lead: "Tota la teua informació en un panell, al dia.",
+            caso: { id: "biocultura", label: "Veure el cas de BioCultura" },
+          },
+        ],
       },
       {
-        title: "Intel·ligència artificial",
-        lead: "Ajuda amb les consultes, les dades i la faena repetitiva.",
-        body: "Cree xatbots per a atendre els teus clients i assistents que analitzen dades, ordenen informació i preparen faena per al teu equip. Partim d’una tasca concreta que vulgues resoldre.",
+        title: "Automatització i IA",
+        items: [
+          {
+            id: "automatizaciones",
+            title: "Automatitzacions",
+            lead: "Les tasques repetitives es fan soles.",
+          },
+          {
+            id: "agentes",
+            title: "Agents d’IA",
+            lead: "Un assistent que fa faena, no sols respon.",
+          },
+          {
+            id: "chatbots",
+            title: "Chatbots",
+            lead: "Respostes als teus clients a qualsevol hora.",
+            caso: { id: "apcoatings", label: "Veure el cas d’APCoatings" },
+          },
+          {
+            id: "documentos",
+            title: "Digitalitzar documents",
+            lead: "Del paper a dades amb una foto.",
+            caso: { id: "signature-recognition", label: "Veure el cas de Signature recognition" },
+          },
+        ],
+      },
+      {
+        title: "El teu programari",
+        items: [
+          {
+            id: "mantener",
+            title: "Mantindre i escalar la teua app feta amb IA",
+            lead: "El que ja funciona, a punt per a usar-se de debò.",
+          },
+          {
+            id: "soluciones",
+            title: "Solucions específiques",
+            lead: "Per al que no encaixa en cap caixa.",
+          },
+        ],
       },
     ],
   },
@@ -223,23 +281,13 @@ export const ca: Dictionary = {
     jobTitle: "Desenvolupador de programari freelance",
     serviceType: "Desenvolupament de programari a mida",
     catalogName: "Serveis de desenvolupament de programari per a pimes",
-    services: [
-      {
-        name: "Programes interns a mida",
-        description:
-          "Aplicacions de gestió per a inventari, tasques i projectes que substituïxen els fulls d’Excel i els processos manuals de l’empresa.",
-      },
-      {
-        name: "Eines amb intel·ligència artificial",
-        description:
-          "Xatbots d’atenció al client, anàlisi de dades i assistents que responen i preparen la faena de l’equip.",
-      },
-    ],
     knowsAbout: [
       "Digitalització de pimes",
-      "Programari de gestió a mida",
-      "Intel·ligència artificial aplicada al negoci",
-      "Desenvolupament web",
+      "Programari de gestió a mida (CRM i ERP)",
+      "Agents d’IA i chatbots",
+      "Automatització de processos",
+      "Botigues en línia",
+      "Manteniment i escalat de programari",
     ],
     personDescription:
       "Desenvolupador de programari freelance a Alcoi (Alacant). Ajuda pimes de l’Alcoià, el Comtat, la Vall d’Albaida, l’Alacantí i el Vinalopó a digitalitzar les seues operacions amb programes interns i IA.",
