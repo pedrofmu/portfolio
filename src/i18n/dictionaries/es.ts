@@ -35,7 +35,7 @@ export const es = {
     sections: {
       servicios: "Servicios",
       casos: "Proyectos",
-      opiniones: "Opiniones",
+      opiniones: "Reseñas",
       "donde-me-has-visto": "Dónde me has visto",
       proceso: "De qué me encargo",
       "sobre-mi": "Quién soy",
@@ -235,6 +235,12 @@ export const es = {
     next: "Aparición siguiente",
     goTo: "Ir a la aparición",
     items: {
+      iaSinHumo: {
+        alt: "Pedro Fernández dando la charla «IA sin humo» en BioCultura Madrid 2026",
+        category: "Charla",
+        title: "BioCultura Madrid 2026 · IA sin humo",
+        linkLabel: "Ver los recursos de la charla",
+      },
       biocultura: {
         alt: "Ponencia de Pedro Fernández en BioCultura Madrid 2025",
         category: "Ponencia",
@@ -246,6 +252,12 @@ export const es = {
         category: "Artículos",
         title: "Escribo sobre informática en Medium",
         linkLabel: "Leer en medium.com/@pedrofm",
+      },
+      cvSkills: {
+        alt: "Pedro Fernández en el segundo puesto del podio de CV Skills 2025, modalidad Cloud Computing",
+        category: "Competición",
+        title: "CV Skills 2025 · 2.º puesto en Cloud Computing",
+        linkLabel: "Ver en LinkedIn",
       },
     },
   },

@@ -213,6 +213,12 @@ export const ca: Dictionary = {
     next: "Aparició següent",
     goTo: "Anar a l’aparició",
     items: {
+      iaSinHumo: {
+        alt: "Pedro Fernández fent la xarrada «IA sin humo» a BioCultura Madrid 2026",
+        category: "Xarrada, en castellà",
+        title: "BioCultura Madrid 2026 · IA sin humo",
+        linkLabel: "Veure els recursos de la xarrada",
+      },
       biocultura: {
         alt: "Ponència de Pedro Fernández a BioCultura Madrid 2025",
         category: "Ponència",
@@ -224,6 +230,12 @@ export const ca: Dictionary = {
         category: "Articles",
         title: "Escric sobre informàtica a Medium",
         linkLabel: "Llegir a medium.com/@pedrofm",
+      },
+      cvSkills: {
+        alt: "Pedro Fernández en el segon lloc del podi de CV Skills 2025, modalitat Cloud Computing",
+        category: "Competició",
+        title: "CV Skills 2025 · 2n lloc en Cloud Computing",
+        linkLabel: "Veure a LinkedIn",
       },
     },
   },

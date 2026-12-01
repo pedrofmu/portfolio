@@ -15,12 +15,19 @@ const DRAG_THRESHOLD = 5;
 
 /**
  * Lógica compartida de los carruseles horizontales con scroll-snap:
- * navegación de una tarjeta en una (con wrap-around), dots, arrastre con
+ * navegación de una tarjeta en una (sin wrap-around), dots, arrastre con
  * ratón y respeto a `prefers-reduced-motion`.
+ *
+ * Las paradas son las posiciones a las que se puede llegar, no las tarjetas:
+ * si caben dos a la vez, con cuatro tarjetas hay tres paradas y la última
+ * enseña las dos finales. Así el último dot y la flecha desactivada coinciden
+ * con el final real del scroll.
  */
 export function useCarousel(count: number) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  /** Número de paradas; hasta medir, una por tarjeta (igual en SSR e hidratación). */
+  const [stops, setStops] = useState(count);
   const [isDragging, setIsDragging] = useState(false);
   /** `false` cuando todas las tarjetas caben en pantalla: los controles sobran. */
   const [canScroll, setCanScroll] = useState(true);
@@ -38,27 +45,42 @@ export function useCarousel(count: number) {
     );
   }, []);
 
+  /** Scroll máximo de la pista; 0 si todo cabe. */
+  const maxScroll = useCallback(() => {
+    const track = trackRef.current;
+    return track ? Math.max(0, track.scrollWidth - track.clientWidth) : 0;
+  }, []);
+
+  /** Índice de la última parada: la que deja el scroll al final. */
+  const lastStop = useCallback(() => {
+    // -1px de margen para no contar una parada extra por redondeos subpíxel.
+    const max = maxScroll() - 1;
+    return max <= 0 ? 0 : Math.min(count - 1, Math.ceil(max / step()));
+  }, [count, maxScroll, step]);
+
   const current = useCallback(() => {
     const track = trackRef.current;
     if (!track) return 0;
-    return Math.max(0, Math.min(count - 1, Math.round(track.scrollLeft / step())));
-  }, [count, step]);
+    const last = lastStop();
+    if (track.scrollLeft >= maxScroll() - 1) return last;
+    return Math.max(0, Math.min(last, Math.round(track.scrollLeft / step())));
+  }, [lastStop, maxScroll, step]);
 
   const goTo = useCallback(
     (i: number, instant = false) => {
       const track = trackRef.current;
       if (!track) return;
       const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      const target = Math.max(0, Math.min(count - 1, i));
+      const target = Math.max(0, Math.min(lastStop(), i));
       track.scrollTo({
-        left: target * step(),
+        left: Math.min(target * step(), maxScroll()),
         behavior: instant || reduced ? "auto" : "smooth",
       });
     },
-    [count, step],
+    [lastStop, maxScroll, step],
   );
 
-  /** Avanza una tarjeta. Se detiene en la última: `goTo` acota el índice. */
+  /** Avanza una tarjeta. Se detiene en la última parada: `goTo` acota el índice. */
   const next = useCallback(() => goTo(current() + 1), [current, goTo]);
 
   /** Retrocede una tarjeta. Se detiene en la primera. */
@@ -70,6 +92,7 @@ export function useCarousel(count: number) {
     let raf = 0;
     const measure = () => {
       setIndex(current());
+      setStops(lastStop() + 1);
       // +1px de margen para no encender el scroll por redondeos subpíxel.
       setCanScroll(track.scrollWidth > track.clientWidth + 1);
     };
@@ -89,7 +112,7 @@ export function useCarousel(count: number) {
       track.removeEventListener("scroll", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [current]);
+  }, [current, lastStop]);
 
   // El arrastre se sigue desde `window` y NO con `setPointerCapture`: capturar el
   // puntero hace que el navegador dispare el `click` sobre la pista en vez de sobre
@@ -143,11 +166,12 @@ export function useCarousel(count: number) {
   return {
     trackRef,
     index,
+    stops,
     goTo,
     next,
     prev,
     atStart: index === 0,
-    atEnd: index === count - 1,
+    atEnd: index === stops - 1,
     isDragging,
     canScroll,
     dragProps,

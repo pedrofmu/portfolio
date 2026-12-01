@@ -210,6 +210,12 @@ export const en: Dictionary = {
     next: "Next item",
     goTo: "Go to item",
     items: {
+      iaSinHumo: {
+        alt: "Pedro Fernández giving the talk «IA sin humo» at BioCultura Madrid 2026",
+        category: "Talk, in Spanish",
+        title: "BioCultura Madrid 2026 · IA sin humo",
+        linkLabel: "See the talk’s resources",
+      },
       biocultura: {
         alt: "Pedro Fernández speaking at BioCultura Madrid 2025",
         category: "Talk, in Spanish",
@@ -221,6 +227,12 @@ export const en: Dictionary = {
         category: "Articles",
         title: "I write about software on Medium",
         linkLabel: "Read on medium.com/@pedrofm",
+      },
+      cvSkills: {
+        alt: "Pedro Fernández in second place on the CV Skills 2025 podium, Cloud Computing category",
+        category: "Competition",
+        title: "CV Skills 2025 · 2nd place in Cloud Computing",
+        linkLabel: "See it on LinkedIn",
       },
     },
   },
