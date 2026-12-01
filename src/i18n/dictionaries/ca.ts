@@ -182,19 +182,28 @@ export const ca: Dictionary = {
   },
   opiniones: {
     title: "El que diuen els qui ja treballen amb mi",
-    quote: [
-      "He tenido el placer de trabajar con Pedro en la integración de un chatbot con IA para la web de Abad Pinturas (apcoatings.net), y el resultado ha superado las expectativas.",
-      "Lo que distingue a Pedro de otros desarrolladores es que no se limita a entregar código: entiende el negocio del cliente y orienta cada decisión técnica hacia un objetivo real. En nuestro caso, convertir el tráfico web en oportunidades comerciales.",
-      "Destaco especialmente su comunicación transparente durante todo el proceso, su capacidad para traducir conceptos técnicos en términos comprensibles, y su compromiso con el resultado final.",
-      "Sin duda un partner de confianza para cualquier proyecto de tecnología aplicada a negocio. Lo recomiendo sin reservas.",
-    ],
+    summary: "{rating} de 5 a Google, amb {count} ressenyes",
+    profileLink: "Veure les ressenyes a Google",
+    // Les paraules originals, en castellà (`quoteLang`).
+    reviews: {
+      antonio: [
+        "Quiero agradecer a Pedro el gran trabajo que ha hecho desarrollando el asistente de la web de AP Coatings. No me ofreció una solución genérica, escuchó cómo funciona nuestro negocio, qué preguntas nos hacen los clientes y cómo queríamos atenderlos, y lo trasladó todo al proyecto.",
+        "El asistente responde de forma clara y profesional, atiende las consultas a cualquier hora y nos ha ahorrado mucho tiempo en el día a día. Se nota que detrás hay alguien que no solo domina la parte técnica, sino que también se pone en la piel del cliente.",
+        "Además del trabajo bien hecho, destaco su cercanía y su paciencia con los ajustes. Es un técnico en quien se puede confiar.",
+        "Lo recomiendo sin dudarlo a cualquier empresa que quiera dar el paso hacia la automatización y la inteligencia artificial con alguien que de verdad entienda su negocio.",
+        "¡Gracias, Pedro!",
+        "Antonio Miralles – AP Coatings",
+      ],
+      guille: [
+        "Una muy buena experiencia con Pedro. Muy profesional y con unos resultados excelentes, añadiendo a mi aplicación justo lo que necesitaba para mi empresa.",
+        "Si necesitas un desarrollo a medida en tiempos y precios razonables no lo dudes y cuenta con él.",
+      ],
+    },
     quoteLang: "es",
     translatedNote: null,
     more: "Llegir més",
     less: "Llegir menys",
-    toggleSuffix: " de l’opinió d’Antonio Miralles Abad",
-    role: "Gerent · Abad Pinturas S.L.",
-    client: "Client de Pedro",
+    toggleSuffix: " de la ressenya de",
   },
   apariciones: {
     title: "Xarrades, articles i altres aparicions",

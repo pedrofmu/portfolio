@@ -53,7 +53,7 @@ function buildGraph(lang: Locale, t: Dictionary) {
     { "@type": "Place", name: jsonLd.europe },
   ];
 
-  /** Perfiles del negocio; la ficha de Google, en cuanto exista. */
+  /** Perfiles del negocio, con la ficha de Google Business Profile. */
   const sameAs = [
     SITE.linkedin,
     SITE.medium,

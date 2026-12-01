@@ -91,11 +91,13 @@ export const SITE = {
   serviceRadius: 60000,
 
   /**
-   * URL de Google Maps de la ficha de Google Business Profile. Todavía no
-   * existe; cuando exista, el JSON-LD la enlaza (`sameAs` y `hasMap`) para que
-   * Google asocie la ficha con la web. Nombre, teléfono y zona, iguales que aquí.
+   * Ficha de Google Business Profile («Pedro Fernández Muñoz», empresa de
+   * software). Enlace por CID: no cambia aunque cambien el nombre o la zona de
+   * la ficha. El JSON-LD la enlaza (`sameAs` y `hasMap`) para que Google asocie
+   * la ficha con la web, y Opiniones la usa para «Ver las reseñas en Google».
+   * Nombre, teléfono y web de la ficha, iguales que aquí.
    */
-  googleBusinessProfile: null as string | null,
+  googleBusinessProfile: "https://www.google.com/maps?cid=9853283715183780050" as string | null,
 
   /** Idiomas de trabajo (BCP-47), declarados como atributo profesional. */
   languages: ["es", "ca", "en"],

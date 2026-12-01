@@ -180,19 +180,27 @@ export const en: Dictionary = {
   },
   opiniones: {
     title: "What clients say",
-    quote: [
-      "I had the pleasure of working with Pedro on integrating an AI chatbot into the Abad Pinturas website (apcoatings.net), and the result exceeded our expectations.",
-      "What sets Pedro apart from other developers is that he doesn’t just deliver code: he understands the client’s business and steers every technical decision towards a real goal. In our case, turning web traffic into sales opportunities.",
-      "I especially value his transparent communication throughout the process, his ability to translate technical concepts into understandable terms, and his commitment to the final result.",
-      "Without a doubt a trusted partner for any project applying technology to business. I recommend him without reservation.",
-    ],
+    summary: "{rating} out of 5 on Google, from {count} reviews",
+    profileLink: "Read the reviews on Google",
+    reviews: {
+      antonio: [
+        "I want to thank Pedro for the great work he has done building the assistant for the AP Coatings website. He didn’t offer me a generic solution: he listened to how our business works, what questions our customers ask us and how we wanted to look after them, and carried all of it into the project.",
+        "The assistant answers clearly and professionally, handles enquiries at any time of day and has saved us a lot of time day to day. You can tell there’s someone behind it who not only masters the technical side but also puts himself in the client’s shoes.",
+        "As well as the work being well done, I’d highlight how approachable he is and his patience with the adjustments. He’s a technician you can trust.",
+        "I recommend him without hesitation to any company that wants to take the step towards automation and artificial intelligence with someone who truly understands their business.",
+        "Thank you, Pedro!",
+        "Antonio Miralles – AP Coatings",
+      ],
+      guille: [
+        "A very good experience with Pedro. Very professional, with excellent results, adding to my app exactly what I needed for my company.",
+        "If you need custom development with reasonable timelines and prices, don’t hesitate: count on him.",
+      ],
+    },
     quoteLang: null,
     translatedNote: "Translated from Spanish.",
     more: "Read more",
     less: "Read less",
-    toggleSuffix: ": Antonio Miralles Abad’s review",
-    role: "General manager · Abad Pinturas S.L.",
-    client: "Client",
+    toggleSuffix: ": review by",
   },
   apariciones: {
     title: "Talks, articles and other appearances",

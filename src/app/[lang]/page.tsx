@@ -16,9 +16,6 @@ import { LANGUAGE_ALTERNATES, hasLocale, localePath } from "../../i18n/config";
 import { getDictionary } from "../../i18n";
 import { INDEXABLE } from "../../i18n/metadata";
 
-/** Fecha de la opinión, formateada en el build: así no cambia al hidratar. */
-const OPINION_DATE = "2026-04-24";
-
 /** Canónica y `hreflang` de cada idioma; el resto de metadatos, en el layout. */
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -36,11 +33,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = getDictionary(lang);
-  const opinionDate = new Intl.DateTimeFormat(lang, {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(OPINION_DATE));
 
   return (
     <>
@@ -49,7 +41,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Hero lang={lang} t={t.hero} nav={t.nav} />
         <Servicios t={t.servicios} />
         <Casos lang={lang} t={t.casos} newTab={t.newTab} />
-        <Opiniones t={t.opiniones} date={OPINION_DATE} dateLabel={opinionDate} />
+        <Opiniones lang={lang} t={t.opiniones} newTab={t.newTab} />
         <DondeMeHasVisto t={t.apariciones} newTab={t.newTab} />
         <Proceso t={t.proceso} />
         <SobreMi t={t.sobreMi} newTab={t.newTab} />

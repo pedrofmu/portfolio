@@ -172,6 +172,15 @@ Reuse these before inventing new ones.
   project's screenshot is the cover whenever the video isn't playing:
   cropped with `object-cover` + position, or contained on the screenshot's
   own background colour when a crop would cut its text.
+- **Reviews (`Opiniones`):** the real Google reviews, copied by hand into
+  `src/lib/reviews.ts` (rating, count, author, date) and the dictionaries
+  (the words, exactly as on Google; translated and marked as such in `en`).
+  Under the heading: five **brush stars** in brand green (one curved,
+  uneven star path, each tilted a little; never yellow or gold and never an
+  icon-set star), the rating as text («5,0 de 5 en Google, con 2 reseñas») and
+  a text link to the Google profile. Each review is a `#FFFDF8` quote sheet
+  (`OpinionCard`) cut to five lines with «Leer más», the author and the month.
+  No stars on each card and no owner replies.
 - **Horizontal strips on mobile:** `useMarquee` for an auto-drifting loop,
   `useCarousel` for stepped carousels with arrows and dots.
 - **Talk pages (`src/components/charla/`):** a quiet static header (wordmark,
