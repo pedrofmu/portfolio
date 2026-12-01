@@ -10,7 +10,7 @@ export const en: Dictionary = {
   meta: {
     title: "Custom software for small businesses · Pedro Fernández",
     description:
-      "Freelance software developer based in Spain, working remotely with companies across Europe. Custom internal tools and AI. First call free.",
+      "Freelance developer based in Spain, working remotely across Europe. Custom software with hosting, GDPR compliance and maintenance. First call free.",
   },
   skipLink: "Skip to content",
   newTab: "(opens in a new tab)",
@@ -22,7 +22,7 @@ export const en: Dictionary = {
       casos: "Projects",
       opiniones: "Testimonials",
       "donde-me-has-visto": "Talks and articles",
-      proceso: "How I work",
+      proceso: "What I look after",
       "sobre-mi": "About me",
     },
     cta: "Tell me about your project",
@@ -31,8 +31,8 @@ export const en: Dictionary = {
     language: "Language",
   },
   hero: {
-    title: { start: "Digitalise your business and", highlight: "win back hours", end: "every week." },
-    lead: "I build custom internal systems and AI tools that solve your business’s problems. Remotely from Spain, on European time.",
+    title: { start: "Software certified", highlight: "by people", end: "" },
+    lead: "Custom tools at more competitive prices thanks to AI, with someone who answers for them: quality, compliance, backups and maintenance. Remotely from Spain, on European time.",
     primary: "Tell me about your project",
     secondary: "See case studies",
     resultsLabel: "Results from recent projects",
@@ -159,25 +159,29 @@ export const en: Dictionary = {
     },
   },
   proceso: {
-    title: "How I work",
-    lead: "You deal with me directly, from the first call to delivery.",
+    title: "What I look after",
+    lead: "A free call, a fixed quote in euros and versions you test as I build. And after delivery, I stay on.",
     cta: "Tell me about your project",
-    steps: [
+    items: [
       {
-        title: "You tell me what you need",
-        body: "We start with a free 30-minute video call to understand how you work and where the problem is. If I can’t help you, I’ll say so.",
+        title: "Quality checked by a person",
+        body: "I build with the help of AI, which is what keeps my prices competitive. But nothing reaches your team until I’ve reviewed and tested it myself, following proven best practices.",
       },
       {
-        title: "We agree on scope and price",
-        body: "I send you a proposal with what I’ll do, the timeline and a fixed quote in euros. We agree on it before any code is written.",
+        title: "Built to grow",
+        body: "Before writing any code I decide how the data, permissions and connections to the tools you already use fit together. That way the tool can take on more users and features without being rebuilt.",
       },
       {
-        title: "You test as we go",
-        body: "During development I show you versions you can use. We review them together to make sure the tool fits the way you work.",
+        title: "Legal compliance",
+        body: "I account for the rules that apply to your software: data protection (GDPR), accessibility (European Accessibility Act), Verifactu if it issues invoices in Spain, and the EU AI Act if it uses artificial intelligence.",
       },
       {
-        title: "We go live",
-        body: "I hand over the tool up and running and show your team how to use it. After delivery, I’m still available for support.",
+        title: "Hosting and backups",
+        body: "I run it on AWS or on your own servers, with automatic backups so that a failure never costs you your data.",
+      },
+      {
+        title: "Monthly maintenance",
+        body: "For a monthly fee I keep the tool up to date: updates, security patches and fixes. If something breaks, you talk to me, not to a support form.",
       },
     ],
   },

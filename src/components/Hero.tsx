@@ -10,7 +10,6 @@ import {
 import {
   m,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
@@ -69,7 +68,6 @@ type HeroProps = {
 };
 
 export default function Hero({ lang, t, nav }: HeroProps) {
-  const reduce = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
   const { scrollY } = useScroll();
   // Con `target` y este `offset` (la vista de salida), Motion enlaza el
@@ -143,8 +141,11 @@ export default function Hero({ lang, t, nav }: HeroProps) {
       </header>
 
       <m.div
-        style={reduce ? { opacity: heroOpacity } : { transform: heroTransform, opacity: heroOpacity }}
-        className="relative z-[1] mx-auto grid w-full max-w-[1320px] flex-1 grid-cols-[minmax(0,1.42fr)_minmax(310px,0.58fr)] content-start items-start gap-[clamp(48px,7vw,104px)] px-[clamp(20px,5vw,68px)] pt-[clamp(28px,7vh,84px)] pb-[clamp(72px,10vh,128px)] will-change-transform max-[900px]:grid-cols-1 max-[900px]:gap-10 max-[900px]:pt-12 max-[900px]:content-stretch max-[900px]:items-center max-[620px]:gap-7 max-[620px]:pt-8 max-[620px]:pb-8"
+        // Mismo `style` en el servidor y en el cliente (si dependiera de
+        // `useReducedMotion`, la hidratación no casaría): con movimiento
+        // reducido, el parallax lo anula `motion-reduce:transform-none!`.
+        style={{ transform: heroTransform, opacity: heroOpacity }}
+        className="motion-reduce:transform-none! relative z-[1] mx-auto grid w-full max-w-[1320px] flex-1 grid-cols-[minmax(0,1.42fr)_minmax(310px,0.58fr)] content-start items-start gap-[clamp(48px,7vw,104px)] px-[clamp(20px,5vw,68px)] pt-[clamp(28px,7vh,84px)] pb-[clamp(72px,10vh,128px)] will-change-transform max-[900px]:grid-cols-1 max-[900px]:gap-10 max-[900px]:pt-12 max-[900px]:content-stretch max-[900px]:items-center max-[620px]:gap-7 max-[620px]:pt-8 max-[620px]:pb-8"
       >
         <div className="min-w-0 max-w-[860px]">
           {/* Sin `fadeUp`: el h1 es el LCP, y con `opacity: 0` inicial no se

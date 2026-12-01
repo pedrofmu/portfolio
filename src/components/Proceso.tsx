@@ -29,11 +29,11 @@ export default function Proceso({ t }: { t: Dictionary["proceso"] }) {
           </a>
         </div>
 
-        <ol
+        <ul
           role="list"
           className="m-0 flex list-none flex-col gap-10 p-0 max-[620px]:gap-8"
         >
-          {t.steps.map((item) => (
+          {t.items.map((item) => (
             <li key={item.title}>
               <h3 className="mb-3 font-display text-[24px] leading-[1.2] font-semibold tracking-[-0.02em] text-balance">
                 {item.title}
@@ -43,7 +43,7 @@ export default function Proceso({ t }: { t: Dictionary["proceso"] }) {
               </p>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

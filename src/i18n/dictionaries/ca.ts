@@ -8,9 +8,9 @@ import type { Dictionary } from "./es";
 export const ca: Dictionary = {
   meta: {
     title: "Programari a mida per a pimes a Alcoi · Pedro Fernández",
-    /** 145 caracteres: «programador», Alcoi y las comarcas de alrededor, que Google resalta si se buscan. */
+    /** 152 caracteres: «programador», Alcoi y las comarcas de alrededor, que Google resalta si se buscan. */
     description:
-      "Programador freelance a Alcoi. Programari a mida i IA per a pimes de l’Alcoià, el Comtat, la Vall d’Albaida i Alacant. Primera telefonada gratis.",
+      "Programador freelance a Alcoi. Programari a mida i mantingut per a pimes de l’Alcoià, el Comtat, la Vall d’Albaida i Alacant. Primera telefonada gratis.",
   },
   skipLink: "Salta al contingut",
   newTab: "(s’obri en una pestanya nova)",
@@ -22,7 +22,7 @@ export const ca: Dictionary = {
       casos: "Projectes",
       opiniones: "Opinions",
       "donde-me-has-visto": "On m’has vist",
-      proceso: "Com treballe",
+      proceso: "De què m’encarregue",
       "sobre-mi": "Sobre mi",
     },
     cta: "Conta’m el teu cas",
@@ -31,8 +31,8 @@ export const ca: Dictionary = {
     language: "Idioma",
   },
   hero: {
-    title: { start: "Digitalitza la teua pime i", highlight: "recupera hores", end: "cada setmana." },
-    lead: "Des d’Alcoi, desenvolupe sistemes interns i eines amb IA a mida per a resoldre els problemes del teu negoci.",
+    title: { start: "Programari certificat", highlight: "per persones", end: "" },
+    lead: "Des d’Alcoi, eines a mida per a la teua pime, amb preus més competitius gràcies a la IA i amb algú que en respon: qualitat, legalitat, còpies i manteniment.",
     primary: "Conta’m el teu cas",
     secondary: "Veure casos d’èxit",
     resultsLabel: "Resultats de projectes recents",
@@ -161,25 +161,29 @@ export const ca: Dictionary = {
     },
   },
   proceso: {
-    title: "Com treballe",
-    lead: "Parles directament amb mi, des de la primera conversa fins a l’entrega.",
+    title: "De què m’encarregue",
+    lead: "Conversa gratuïta, pressupost tancat i versions que proves mentre programe. I després de l’entrega, me’n continue fent càrrec.",
     cta: "Conta’m el teu cas",
-    steps: [
+    items: [
       {
-        title: "Em contes què necessites",
-        body: "Comencem amb una conversa gratuïta de 30 minuts, per telèfon o en persona si eres prop d’Alcoi, per a entendre com treballeu i on està el problema. Si no et puc ajudar, t’ho dic.",
+        title: "Qualitat revisada per una persona",
+        body: "Programe amb ajuda de la IA, i per això els meus preus són més competitius. Però res no arriba al teu equip sense que jo ho haja revisat i provat, amb les bones pràctiques de sempre.",
       },
       {
-        title: "Acordem abast i preu",
-        body: "Et passe una proposta amb el que faré, els terminis i un pressupost tancat. Ho deixem acordat abans de començar a programar.",
+        title: "Una base que aguante el creixement",
+        body: "Abans de programar decidisc com s’organitzen les dades, els permisos i les connexions amb el que ja uses. Així l’eina admet més usuaris i més funcions sense haver de refer-la.",
       },
       {
-        title: "Proves els avanços",
-        body: "Durant el desenvolupament et mostre versions que pots usar. Les revisem junts per a comprovar que l’eina encaixa amb la vostra faena.",
+        title: "Legalitat i normativa",
+        body: "Tinc en compte les normes que afecten el teu programari: protecció de dades (RGPD i LOPDGDD), accessibilitat, Verifactu si emet factures i el Reglament europeu d’IA si usa intel·ligència artificial.",
       },
       {
-        title: "Ho posem en marxa",
-        body: "T’entregue l’eina funcionant i ensenye el teu equip a usar-la. Després de l’entrega, continue disponible per a donar-vos suport.",
+        title: "Allotjament i còpies de seguretat",
+        body: "El pose en marxa en AWS o en els teus propis servidors, amb còpies de seguretat automàtiques perquè una fallada no et coste les dades.",
+      },
+      {
+        title: "Manteniment mensual",
+        body: "Amb una quota mensual mantinc l’eina al dia: actualitzacions, pegats de seguretat i arranjaments. Si alguna cosa falla, parles amb mi, no amb un formulari de suport.",
       },
     ],
   },

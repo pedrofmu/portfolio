@@ -28,7 +28,7 @@ export const dynamic = "force-static";
 // Debe coincidir con `src/app/opengraph-image.alt.txt`, que es el que se usa
 // mientras la imagen sea un PNG estático.
 export const alt =
-  "Pedro Fernández Muñoz — Desarrollo de software a medida para pymes en Alcoy, Alicante";
+  "Pedro Fernández Muñoz — Software certificado por personas: desarrollo a medida para pymes en Alcoy, Alicante";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -79,28 +79,45 @@ export default function Image() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
+          {/* Titular del hero, con el mismo destacado: «por personas» en verde
+              y subrayado a pincel (Satori no aplica filtros SVG). */}
           <div
             style={{
-              fontSize: 40,
-              fontWeight: 600,
-              letterSpacing: 2,
-              textTransform: "uppercase",
-              color: "#0f7263",
-              marginBottom: 20,
+              display: "flex",
+              flexWrap: "wrap",
+              fontSize: 88,
+              fontWeight: 700,
+              lineHeight: 1.06,
+              color: "#171915",
+              maxWidth: 1000,
             }}
           >
-            Software a medida · Alcoy, Alicante
+            <span style={{ marginRight: 26 }}>Software certificado</span>
+            <div style={{ display: "flex", flexDirection: "column", color: "#0f7263" }}>
+              <span>por personas</span>
+              <svg width="524" height="18" viewBox="0 0 420 15" preserveAspectRatio="none">
+                <path
+                  d="M4 9.5C91 4.2 241 3.5 416 7.4"
+                  fill="none"
+                  stroke="#0f7263"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
           </div>
           <div
             style={{
-              fontSize: 76,
-              fontWeight: 700,
-              lineHeight: 1.05,
-              color: "#171915",
-              maxWidth: 940,
+              display: "flex",
+              marginTop: 30,
+              fontSize: 34,
+              lineHeight: 1.4,
+              color: "#5c5850",
+              maxWidth: 900,
             }}
           >
-            Digitaliza tu pyme y recupera horas cada semana.
+            Software a medida para pymes, con calidad, legalidad, copias y
+            mantenimiento.
           </div>
         </div>
 
@@ -115,9 +132,7 @@ export default function Image() {
             color: "#5c5850",
           }}
         >
-          <div style={{ display: "flex" }}>
-            Sistemas internos · Automatizaciones · IA
-          </div>
+          <div style={{ display: "flex" }}>Pedro Fernández, Alcoy (Alicante)</div>
           <div style={{ display: "flex", fontWeight: 600, color: "#0f7263" }}>
             {SITE.url.replace("https://", "")}
           </div>

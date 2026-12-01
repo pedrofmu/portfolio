@@ -3,7 +3,6 @@
 import type { CSSProperties } from "react";
 import {
   m,
-  useReducedMotion,
   useTransform,
   type MotionValue,
 } from "motion/react";
@@ -176,13 +175,11 @@ function Layer({
   layer,
   index,
   progress,
-  reduce,
   playState,
 }: {
   layer: (typeof LAYERS)[number];
   index: number;
   progress: MotionValue<number>;
-  reduce: boolean;
   playState: CSSProperties["animationPlayState"];
 }) {
   // Rango de entrada/salida con valores fijos: Motion lo convierte en una
@@ -194,7 +191,9 @@ function Layer({
   const sweep = { animationDelay: `${index * 300}ms`, animationPlayState: playState };
 
   return (
-    <m.div style={reduce ? undefined : { transform }} className="absolute inset-0 will-change-transform">
+    // Sin parallax con movimiento reducido, por CSS y no por JS: así el HTML
+    // del servidor y el del cliente coinciden al hidratar.
+    <m.div style={{ transform }} className="absolute inset-0 will-change-transform motion-reduce:transform-none!">
       <div style={sweep} className="ink-sweep absolute inset-y-0 left-0">
         <div style={sweep} className="ink-sweep-content absolute inset-y-0 left-0">
           <svg
@@ -243,7 +242,6 @@ export default function InkLandscape({
   progress: MotionValue<number>;
   paused: boolean;
 }) {
-  const reduce = useReducedMotion() ?? false;
   const playState = paused ? "paused" : "running";
 
   return (
@@ -286,7 +284,6 @@ export default function InkLandscape({
               layer={layer}
               index={index}
               progress={progress}
-              reduce={reduce}
               playState={playState}
             />
           </div>

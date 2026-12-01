@@ -8,12 +8,12 @@ export const es = {
     /** 60 caracteres: entra entero en el SERP. Primero el servicio, luego el nombre. */
     title: "Desarrollo de software a medida para pymes · Pedro Fernández",
     /**
-     * 146 caracteres: por debajo del corte del SERP. El título no lleva ciudad
+     * 153 caracteres: por debajo del corte del SERP. El título no lleva ciudad
      * (se trabaja con toda España); la señal local va aquí: «programador» y
      * «Alcoy», «Alicante» y «alrededores», que Google resalta si se buscan.
      */
     description:
-      "Programador freelance en Alcoy. Software a medida e IA para pymes de Alicante y alrededores, y en remoto para toda España. Primera llamada gratis.",
+      "Programador freelance en Alcoy. Software a medida y mantenido para pymes de Alicante y alrededores, y en remoto para toda España. Primera llamada gratis.",
   },
   skipLink: "Saltar al contenido",
   newTab: "(se abre en una pestaña nueva)",
@@ -25,7 +25,7 @@ export const es = {
       casos: "Proyectos",
       opiniones: "Opiniones",
       "donde-me-has-visto": "Dónde me has visto",
-      proceso: "Cómo trabajo",
+      proceso: "De qué me encargo",
       "sobre-mi": "Quién soy",
     },
     cta: "Cuéntame tu caso",
@@ -34,8 +34,8 @@ export const es = {
     language: "Idioma",
   },
   hero: {
-    title: { start: "Digitaliza tu pyme y", highlight: "recupera horas", end: "cada semana." },
-    lead: "Desarrollo sistemas internos y herramientas con IA a medida para resolver los problemas de tu negocio.",
+    title: { start: "Software certificado", highlight: "por personas", end: "" },
+    lead: "Herramientas a medida para tu pyme, con precios más competitivos gracias a la IA y con alguien que responde de ellas: calidad, legalidad, copias y mantenimiento.",
     primary: "Cuéntame tu caso",
     secondary: "Ver casos de éxito",
     resultsLabel: "Resultados de proyectos recientes",
@@ -166,25 +166,29 @@ export const es = {
     },
   },
   proceso: {
-    title: "Cómo trabajo",
-    lead: "Hablas directamente conmigo, desde la primera llamada hasta la entrega.",
+    title: "De qué me encargo",
+    lead: "Llamada gratis, presupuesto cerrado y versiones que pruebas mientras programo. Y después de la entrega, sigo a cargo.",
     cta: "Cuéntame tu caso",
-    steps: [
+    items: [
       {
-        title: "Me cuentas qué necesitas",
-        body: "Empezamos con una llamada gratuita de 30 minutos para entender cómo trabajáis y dónde está el problema. Si no te puedo ayudar, te lo digo.",
+        title: "Calidad revisada por una persona",
+        body: "Programo con ayuda de la IA, y por eso mis precios son más competitivos. Pero nada llega a tu equipo sin que yo lo haya revisado y probado, con las buenas prácticas de siempre.",
       },
       {
-        title: "Acordamos alcance y precio",
-        body: "Te paso una propuesta con lo que voy a hacer, los plazos y un presupuesto cerrado. Lo dejamos acordado antes de empezar a programar.",
+        title: "Una base que aguante el crecimiento",
+        body: "Antes de programar decido cómo se organizan los datos, los permisos y las conexiones con lo que ya usas. Así la herramienta admite más usuarios y más funciones sin tener que rehacerla.",
       },
       {
-        title: "Pruebas los avances",
-        body: "Durante el desarrollo te enseño versiones que puedes usar. Las revisamos juntos para comprobar que la herramienta encaja con vuestro trabajo.",
+        title: "Legalidad y normativa",
+        body: "Tengo en cuenta las normas que afectan a tu software: protección de datos (RGPD y LOPDGDD), accesibilidad, Verifactu si emite facturas y el Reglamento europeo de IA si usa inteligencia artificial.",
       },
       {
-        title: "Lo ponemos en marcha",
-        body: "Te entrego la herramienta funcionando y enseño a tu equipo a usarla. Después de la entrega, sigo disponible para daros soporte.",
+        title: "Hosting y copias de seguridad",
+        body: "Lo pongo en marcha en AWS o en tus propios servidores, con copias de seguridad automáticas para que un fallo no te cueste los datos.",
+      },
+      {
+        title: "Mantenimiento mensual",
+        body: "Con una cuota mensual mantengo la herramienta al día: actualizaciones, parches de seguridad y arreglos. Si algo falla, hablas conmigo, no con un formulario de soporte.",
       },
     ],
   },

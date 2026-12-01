@@ -64,8 +64,11 @@ don't add a second accent colour (no vermilion, no gold).
 - Sentence case everywhere. **No all-caps labels and no tracked-out
   eyebrows.** A small label is 13.5–15px semibold in sentence case.
 - The only highlighted phrase on the page is the hero's brush-underlined
-  "recupera horas". Don't add more single-word colour/italic accents to
-  headings.
+  "por personas" in "Software certificado por personas" (the positioning:
+  software anyone can build with AI, checked and looked after by a person).
+  Keep it short enough to fit on one line at 360px: the brush underline
+  spans the phrase's box, so a highlight that wraps gets a stroke wider than
+  its text. Don't add more single-word colour/italic accents to headings.
 
 ### Shape and depth
 
@@ -96,7 +99,7 @@ Reuse these before inventing new ones.
   neighbours never share a background and the reader can tell where one
   ends: `washi`, `paper` and `mist` rotate in that order after the hero
   (Servicios washi, Casos paper, Opiniones mist, Donde me has visto washi,
-  Cómo trabajo paper, Sobre mí mist), then the green Contacto and the
+  De qué me encargo paper, Sobre mí mist), then the green Contacto and the
   footer paper. Every toned section starts with a top `border-line`
   hairline. A new section takes the next tone in the rotation. A fill
   inside a toned section is a lighter paper laid on it (`paper` on `washi`,
@@ -226,7 +229,11 @@ Reuse these before inventing new ones.
   Don't swap to a different element without `initial` when motion is
   reduced: the server HTML ships the hidden `initial` style and React
   doesn't patch it on hydration. Keep the same `m.*` and show it with
-  `animate` and `duration: 0` (see `Reveal`).
+  `animate` and `duration: 0` (see `Reveal`). Never make a rendered `style`
+  depend on `useReducedMotion` either: it is `null` on the server and `true`
+  on the first client render, so hydration fails. Scroll-linked transforms
+  always pass the same `style` and are switched off in CSS with
+  `motion-reduce:transform-none!` (see the hero and `InkLandscape`).
 - **Auto-moving content pauses** on hover, touch and focus, and clones are
   `aria-hidden` and `inert`.
 - **Demo videos** play muted and looped, one at a time and only while on
