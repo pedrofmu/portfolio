@@ -74,6 +74,8 @@ function buildGraph(lang: Locale, t: Dictionary) {
         telephone: SITE.phone,
         image: `${SITE.url}/opengraph-image.png`,
         description: t.meta.description,
+        // El posicionamiento, tal cual lo dice el titular de la home.
+        slogan: [t.hero.title.start, t.hero.title.highlight, t.hero.title.end].filter(Boolean).join(" "),
         serviceType: jsonLd.serviceType,
         priceRange: "€€",
         founder: { "@id": personId },

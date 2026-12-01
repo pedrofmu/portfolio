@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import type { Metadata, Viewport } from "next";
 
 import { SITE } from "../lib/site";
@@ -13,15 +15,15 @@ export const viewport: Viewport = {
 /**
  * La imagen OG es un PNG estático en `src/app/` (ver `scripts/opengraph-image.tsx`).
  * Se declara a mano: un `openGraph` en un segmento hijo sustituye entero al del
- * padre, y con él la imagen que Next añade sola. El texto alternativo es el de
- * `opengraph-image.alt.txt`; va en castellano porque describe la imagen, que
- * está en castellano.
+ * padre, y con él la imagen que Next añade sola. El texto alternativo se lee de
+ * `opengraph-image.alt.txt` en el build, para que no se desincronice al cambiar
+ * la imagen; va en castellano porque describe la imagen, que está en castellano.
  */
 const OG_IMAGE = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "Pedro Fernández Muñoz — Desarrollo de software a medida para pymes en Alcoy, Alicante",
+  alt: readFileSync(path.join(process.cwd(), "src/app/opengraph-image.alt.txt"), "utf8").trim(),
 };
 
 /**
