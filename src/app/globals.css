@@ -52,49 +52,52 @@
 }
 
 /* Cuadro del hero (`HeroBackground`): el Barranc del Cinc, apoyado en el pie
-   del hero. Ocupa el ancho de la ventana a su proporción (2:1) y, como mínimo,
-   460 px de alto: en móvil se recorta por los lados, centrado en la peña.
-   Nunca pasa de la altura del hero (se recorta el cielo, que es papel liso).
+   del hero. Es una panorámica 3:1 cuyos dos tercios centrales son el cuadro
+   original (2:1); los lados lo continúan.
+   El original se pinta al ancho de la ventana y, como mínimo, a 460 px de
+   alto (en móvil se recorta por los lados, centrado en la peña); los lados
+   quedan fuera, salvo en las pantallas más anchas que 2:1 (abajo). Si el
+   hero es más bajo que el cuadro, se recorta el cielo, que es papel liso.
    El borde de arriba se funde con el papel; el de fondo es el del cuadro. Sus
    primeros 460 px solo tienen cielo y niebla en la parte alta, así que el
-   texto del hero, en móvil, deja libre el hueco de abajo (`pb` en `Hero`). */
+   texto del hero, en móvil, deja libre el hueco de abajo (`pb` en `Hero`).
+   El ancho sale de la proporción del `<img>` (atributos `width`/`height`). */
 .hero-painting {
   position: absolute;
   bottom: 0;
-  left: 0;
-  width: 100%;
+  left: 50%;
+  width: auto;
   max-width: none;
-  height: min(100%, max(50vw, 460px));
-  object-fit: cover;
-  object-position: 50% 100%;
-  /* El marcador de posición en línea, encuadrado igual que el cuadro. */
-  background: 50% 100% / cover no-repeat;
+  height: max(min(100%, max(50vw, 460px)), 50vw);
+  transform: translateX(-50%);
+  /* El marcador de posición en línea, a la medida del cuadro. */
+  background: 0 0 / 100% 100% no-repeat;
   -webkit-mask-image: linear-gradient(transparent, #000 20%);
   mask-image: linear-gradient(transparent, #000 20%);
 }
+/* Móvil y tablet: el original, más alto que 2:1 de ancho, se encuadra al 58 %
+   (la peña). Con la panorámica, eso es `left: 58%` y desplazar el cuadro
+   (2 × 0,58 + 0,5) / 3 = 55,333 % de su propio ancho. */
 @media (max-width: 920px) {
   .hero-painting {
-    object-position: 58% 100%;
-    background-position: 58% 100%;
+    left: 58%;
+    transform: translateX(-55.333%);
   }
 }
 /* Escritorios muy anchos y bajos: escalado por el ancho, las crestas subirían
-   por detrás del texto. Ahí se escala por la altura, centrado, y los lados se
+   por detrás del texto. Ahí se escala por la altura, centrado, y los lados de
+   la panorámica llenan el ancho hasta unas 2,5:1; más allá, sus bordes se
    funden con el papel. (Un móvil en horizontal tiene la misma proporción,
    pero ahí manda el hueco que deja el texto, como en vertical.) */
 @media (min-aspect-ratio: 19/10) and (min-width: 1200px) {
   .hero-painting {
-    left: 50%;
-    width: auto;
     height: 86%;
-    aspect-ratio: 2;
-    transform: translateX(-50%);
     -webkit-mask-image:
       linear-gradient(transparent, #000 20%),
-      linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+      linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
     mask-image:
       linear-gradient(transparent, #000 20%),
-      linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+      linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
   }

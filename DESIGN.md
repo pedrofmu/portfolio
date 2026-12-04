@@ -137,16 +137,26 @@ Reuse these before inventing new ones.
   `filter="url(#ink-edge)"`).
 - **Hero painting (`HeroBackground`):** the Barranc del Cinc (Alcoy) in ink
   on paper, the one raster image used as decoration. It is server-rendered
-  as a `<picture>` (AVIF + WebP at 640–1774px, `fetchPriority="high"`) with
-  a 24px inline placeholder as its background, so the page never waits for
-  it. `scripts/hero-image.mjs` builds the files from
-  `scripts/assets/barranc-del-cinc.png`: it maps the painting's paper to
-  `paper` and flattens the paper grain (codecs turn grain into visible
-  blocks in the sky). Sizing lives in `.hero-painting` (`globals.css`):
-  full width at its 2:1 ratio, at least 460px tall (phones crop the sides,
-  centred on the crag), never taller than the hero; on very wide, short
-  desktops it scales by height, centred, with the sides faded into the
-  paper. Its top edge always fades into the paper. On phones (and short
+  as a `<picture>` (AVIF + WebP, widths from 640px up to the source width,
+  capped at 3840px, `fetchPriority="high"`) with a 24px inline placeholder
+  as its background, so the page never waits for it. `scripts/hero-image.mjs`
+  builds the files from `scripts/assets/barranc-del-cinc.png` at high
+  quality (AVIF q74, WebP q88) and writes `src/components/heroPainting.json`
+  (widths, size, placeholder), which `HeroBackground` reads. It measures the
+  painting's paper and maps it to `paper`, and flattens the paper grain
+  (codecs turn grain into visible blocks in the sky). The source is a 3:1
+  panorama: its middle two thirds are the original 2:1 painting and the
+  sides continue it (Font Roja ridges, a viaduct and mill chimneys on the
+  left; Mariola and Montcabrer on the right), generated and blended at the
+  seams, then upscaled 2× (5320×1774) with Upscayl's `high-fidelity-4x`
+  model. `scripts/assets/barranc-del-cinc-1x.png` is the panorama before
+  upscaling (edit that one, then upscale again) and
+  `barranc-del-cinc-original.png` the 2:1 original. Sizing lives in `.hero-painting` (`globals.css`): the original
+  part spans the window width at 2:1, at least 460px tall (phones crop the
+  sides, centred on the crag), and the sides stay off-screen; on very wide,
+  short desktops it scales by height, centred, and the panorama's sides fill
+  the width (its outer edges fade into the paper beyond about 2.5:1). Its
+  top edge always fades into the paper. On phones (and short
   landscape screens) the hero text leaves the bottom band free (`pb` in
   `Hero`), so the buttons never cover the crag; the hero grows instead. A
   new hero painting goes through the same script and keeps the sky clear

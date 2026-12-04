@@ -3,26 +3,23 @@
  * con una bandada que lo cruza de vez en cuando. Es HTML del servidor y CSS,
  * sin JS: se ve tal cual llega la página.
  *
- * El cuadro sale de `scripts/hero-image.mjs` (anchos, formatos y el papel
- * igualado al de la página). Mientras llega, el `<img>` lleva de fondo una
- * versión de 24 px en línea, así que nunca aparece de golpe sobre el papel.
+ * El cuadro sale de `scripts/hero-image.mjs`, que también escribe
+ * `heroPainting.json` (anchos, tamaño y marcador de posición). Mientras llega,
+ * el `<img>` lleva de fondo una versión de 24 px en línea, así que nunca
+ * aparece de golpe sobre el papel.
  */
 
-const SRC = "/assets/hero/barranc-del-cinc";
-const WIDTHS = [640, 960, 1280, 1774];
-const srcSet = (format: "avif" | "webp") =>
-  WIDTHS.map((width) => `${SRC}-${width}.${format} ${width}w`).join(", ");
+import painting from "./heroPainting.json";
 
-/** Marcador de posición que imprime `scripts/hero-image.mjs`. */
-const PLACEHOLDER =
-  "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAwCdASoYAAwAPu1iqU2ppaQiMAgBMB2JZwDImCHcpJbnlLS2KUWAAP7xyfOYrTJoiqtOhf0f7EKU8I8aTESj0ltTfDMtlz5dAAAA";
+const srcSet = (format: "avif" | "webp") =>
+  painting.widths.map((width) => `${painting.src}-${width}.${format} ${width}w`).join(", ");
 
 /**
- * Ancho al que se pinta el cuadro (`.hero-painting`, en globals.css): el de la
- * ventana o, cuando lo estira la altura mínima (móvil y tablet en vertical),
- * el doble de esa altura, que es 2:1.
+ * Ancho al que se pinta la panorámica (`.hero-painting`, en globals.css): tres
+ * veces la altura del cuadro, que es la mitad del ancho de la ventana o, en
+ * móvil y tablet en vertical, la altura mínima de 460 px.
  */
-const SIZES = "(max-width: 920px) 920px, 100vw";
+const SIZES = "(max-width: 920px) 1380px, 150vw";
 
 // Pájaros de la bandada: posición dentro del grupo, tamaño, ritmo de aleteo
 // y del vaivén propio, para que no se muevan como un bloque.
@@ -66,12 +63,12 @@ export default function HeroBackground() {
         {/* Sin next/image: la exportación estática no optimiza imágenes y el
             cuadro necesita `<picture>` con AVIF y WebP. */}
         <img
-          src={`${SRC}-1280.webp`}
+          src={`${painting.src}-1280.webp`}
           alt=""
-          width={1774}
-          height={887}
+          width={painting.width}
+          height={painting.height}
           fetchPriority="high"
-          style={{ backgroundImage: `url(${PLACEHOLDER})` }}
+          style={{ backgroundImage: `url(${painting.placeholder})` }}
           className="hero-painting"
         />
       </picture>
