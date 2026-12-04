@@ -6,8 +6,8 @@ strokes, a square seal, slightly tilted paper slips) take the place of
 generic UI chrome. It should read as calm, crafted and specific. It should
 never read as a SaaS template.
 
-The hero (`src/components/Hero.tsx` + `src/components/InkLandscape.tsx`) is the
-reference implementation. When in doubt, match it.
+The hero (`src/components/Hero.tsx` + `src/components/HeroBackground.tsx`) is
+the reference implementation. When in doubt, match it.
 
 ## Principles
 
@@ -17,7 +17,8 @@ reference implementation. When in doubt, match it.
 2. **Ink, not colour.** Everything besides the accent is ink: charcoal text,
    grey-green washes. The brand green is the only colour, and it is used for
    action and emphasis, not decoration.
-3. **One memorable thing per view.** The landscape is the hero's moment.
+3. **One memorable thing per view.** The Barranc del Cinc painting is the
+   hero's moment.
    Other sections stay quiet: one accent at most (a seal, a brush stroke, a
    tilted print, the contact ridge).
 4. **Hand-made over generic.** If an icon or mark is needed, draw it as a
@@ -134,9 +135,25 @@ Reuse these before inventing new ones.
 - **Brush marks:** inline SVG paths with round caps, uneven lengths and a
   slight curve (see the `MobileNavigation` icons and the hero underline with
   `filter="url(#ink-edge)"`).
+- **Hero painting (`HeroBackground`):** the Barranc del Cinc (Alcoy) in ink
+  on paper, the one raster image used as decoration. It is server-rendered
+  as a `<picture>` (AVIF + WebP at 640–1774px, `fetchPriority="high"`) with
+  a 24px inline placeholder as its background, so the page never waits for
+  it. `scripts/hero-image.mjs` builds the files from
+  `scripts/assets/barranc-del-cinc.png`: it maps the painting's paper to
+  `paper` and flattens the paper grain (codecs turn grain into visible
+  blocks in the sky). Sizing lives in `.hero-painting` (`globals.css`):
+  full width at its 2:1 ratio, at least 460px tall (phones crop the sides,
+  centred on the crag), never taller than the hero; on very wide, short
+  desktops it scales by height, centred, with the sides faded into the
+  paper. Its top edge always fades into the paper. On phones (and short
+  landscape screens) the hero text leaves the bottom band free (`pb` in
+  `Hero`), so the buttons never cover the crag; the hero grows instead. A
+  new hero painting goes through the same script and keeps the sky clear
+  where the text sits.
 - **Ink ridges:** `src/lib/inkRidge.ts` (`ridgePoints` + `toPath`) draws
-  deterministic mountain ridges that are safe for SSR. The hero uses four
-  animated layers; Contacto uses two static silhouettes. Reuse it for any
+  deterministic mountain ridges that are safe for SSR. Contacto uses two
+  static silhouettes. Reuse it for any
   new landscape motif instead of drawing new mountains by hand. Static
   ridges at the foot of a section use `ridgeFrame` for their `viewBox` and
   a height of `max(<design height>, <heightVw>vw)`: with a fixed maximum
@@ -197,18 +214,18 @@ Reuse these before inventing new ones.
 
 ## Motion
 
-- **One orchestrated moment.** The hero landscape brushes in once, far to
-  near. Other sections use at most the existing `Reveal` fade. Don't add
+- **One orchestrated moment.** The hero text settles in once (CSS
+  `animate-fade-up`, the headline's brush underline, the result slips); the
+  painting itself is still. Other sections use at most the existing `Reveal`
+  fade. Don't add
   entrance animations to every element or hover effects to every card.
-- **Ambient motion is slow and natural:** mist drifting over 50–70s, a
-  flock crossing every ~46s, a carousel drifting at ~28px/s. Nothing pulses,
+- **Ambient motion is slow and natural:** a flock crossing the hero's sky
+  every ~46s (CSS only, no JS), a carousel drifting at ~28px/s. Nothing pulses,
   glows or follows the cursor.
-- **Animate `transform` and `opacity` only.** The landscape's SVG filters
-  are the most expensive paint on the site: anything that repaints them per
-  frame (mask-position, clip-path, SVG attributes, animated SVG children
-  over them) makes the hero stutter. The hero sweep moves a masked window
-  with `transform`, and each bird wing is its own `<svg>` so its flap is a
-  compositor transform.
+- **Animate `transform` and `opacity` only.** Anything that repaints per
+  frame (mask-position, clip-path, SVG attributes, filters) makes the page
+  stutter. Each bird wing is its own `<svg>` so its flap is a compositor
+  transform.
 - **Scroll-linked motion goes through Motion's accelerated path:**
   `useScroll({ target, offset })` with a preset offset, then
   `useTransform(progress, [0, 1], [...])` into `opacity` or a `transform`
@@ -218,32 +235,14 @@ Reuse these before inventing new ones.
 - **Above-the-fold entrances use CSS** (`animate-fade-up`, `animate-card-in`)
   so they run before hydration; Motion `initial` would keep them invisible
   until the JS loads.
-- **The hero plays in one go, after a loading screen.** An inline script
-  (`src/lib/heroWait.ts`) sets `data-hero-wait` on `<html>` until the hero's
-  HTML is fully parsed, its fonts have loaded and React has hydrated it (6 s
-  at most). Until then the loading screen covers the page and every CSS
-  animation inside `#inicio` waits on its first frame (`globals.css`), so they
-  all start in the same frame instead of one ridge at a time as a slow
-  connection delivers the HTML. The hero is painted underneath meanwhile, so
-  the ink filters are already rasterised at the reveal: don't hide it with
-  `visibility` or `display`. New hero motion gets this for free as a CSS
-  animation; don't start hero motion from JS while the attribute is set.
-- **The loading screen is the wordmark on paper with one small brush stroke**
-  (`body::before` and `body::after` in `globals.css`). The wordmark is still;
-  beneath it a short brand-green stroke (44px) draws itself left to right,
-  rests and is wiped away, every 2 s. That stroke is the only loading
-  indicator on the site: no spinner, no pulse, no dots, no progress bar. It
-  is a paper-coloured cover sliding over a painted stroke, so only
-  `transform` animates and it stays smooth while the page is busy loading.
-  With reduced motion only the wordmark shows. For the first second the
-  screen is plain paper: the wordmark and stroke appear only if loading takes
-  longer (`data-loader-logo`), so a fast load never flashes the logo. The
-  1 s count carries over from `/` to the language page, so a logo already
-  showing doesn't blink on the redirect. The screen fades out (0.25 s)
-  as the hero starts. `/` shows it too while it redirects, so it continues
-  into the language page. The wordmark is a traced outline, not text, so it
-  never shows a fallback font; retrace it if the logo font changes. Without
-  JS it never appears.
+- **No loading screen.** The hero is server HTML, CSS and a small image, so
+  the page shows as soon as it arrives: no cover, no wait for fonts or
+  hydration. The hero stays a server component; only its interactive bits
+  (`MobileNavigation`, `LanguageSwitcher`, the tablet strip in
+  `HeroResults`) hydrate. Don't add JS-driven hero motion or parallax, and
+  don't reintroduce a loader. `/` hides its language picker with
+  `data-redirect` while it redirects (plain paper, no animation; the picker
+  shows after 4 s if the navigation never happens).
 - **Start with CSS:** use CSS keyframes in `globals.css`, not SMIL, which
   waits for the `load` event.
 - **Always respect `prefers-reduced-motion`.** The global rule in
@@ -256,7 +255,7 @@ Reuse these before inventing new ones.
   depend on `useReducedMotion` either: it is `null` on the server and `true`
   on the first client render, so hydration fails. Scroll-linked transforms
   always pass the same `style` and are switched off in CSS with
-  `motion-reduce:transform-none!` (see the hero and `InkLandscape`).
+  `motion-reduce:transform-none!`.
 - **Auto-moving content pauses** on hover, touch and focus, and clones are
   `aria-hidden` and `inert`.
 - **Demo videos** play muted and looped, one at a time and only while on
@@ -323,8 +322,9 @@ Reuse these before inventing new ones.
   everything.
 - All-caps eyebrows, tracked labels, monospace data labels.
 - A second accent colour, or a second green.
-- Raster images for decoration. Decorative art is SVG generated in code;
-  photos are reserved for real people and real projects.
+- Raster images for decoration, except the hero painting. Other decorative
+  art is SVG generated in code; photos are reserved for real people and real
+  projects.
 
 ## Checklist for a new page or section
 
