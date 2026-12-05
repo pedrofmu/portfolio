@@ -131,7 +131,7 @@ export default function Hero({ lang, t, nav, casos }: HeroProps) {
               href="#contacto"
               className="inline-flex items-center justify-center rounded-[13px] bg-brand px-7 py-[15px] text-[16px] font-bold text-cream no-underline shadow-[0_12px_30px_rgba(15,114,99,0.2)] ink-button hover:text-cream max-[620px]:flex-[1_1_140px] max-[620px]:px-3.5 max-[620px]:whitespace-nowrap max-[620px]:py-[14px] max-[620px]:text-[15px]"
             >
-              <InkButtonLabel>{t.primary}</InkButtonLabel>
+              <InkButtonLabel touchArrow>{t.primary}</InkButtonLabel>
             </a>
           </div>
         </div>

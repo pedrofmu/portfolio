@@ -123,15 +123,25 @@ export function InkLabel({ children, arrow }: InkLabelProps) {
  * Texto de un botón primario grande (`ink-button`) con el cruce de flechas:
  * en reposo, una flecha a pincel a la derecha; al pasar el ratón entra otra
  * por la izquierda, el texto se desplaza y la de la derecha sale. Solo con
- * ratón (en táctil no hay flechas). No va en los botones compactos de la
- * barra superior y del menú: no hay sitio.
+ * ratón (en táctil no hay flechas, salvo con `touchArrow`: la de reposo se
+ * queda fija; solo en el botón principal del hero). No va en los botones
+ * compactos de la barra superior y del menú: no hay sitio.
  */
-export function InkButtonLabel({ children }: { children: ReactNode }) {
+export function InkButtonLabel({
+  children,
+  touchArrow = false,
+}: {
+  children: ReactNode;
+  touchArrow?: boolean;
+}) {
   return (
     <>
       <BrushArrow className="ink-button-arrow ink-button-arrow-in" width={15} />
       <span className="ink-button-label">{children}</span>
-      <BrushArrow className="ink-button-arrow ink-button-arrow-out" width={15} />
+      <BrushArrow
+        className={`ink-button-arrow ink-button-arrow-out${touchArrow ? " ink-button-arrow-touch" : ""}`}
+        width={15}
+      />
     </>
   );
 }

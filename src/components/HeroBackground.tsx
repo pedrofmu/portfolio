@@ -97,6 +97,12 @@ export default function HeroBackground() {
           className="hero-painting"
         />
       </picture>
+
+      {/* Pie del cuadro, como la firma en una esquina. Es un nombre propio:
+          igual en los tres idiomas. */}
+      <p className="absolute right-[clamp(20px,5vw,68px)] bottom-[clamp(10px,1.6vw,18px)] on-painting m-0 font-body text-[13.5px] font-semibold italic text-[#3E4641] max-[620px]:text-[12.5px]">
+        Barranc del Cinc, Alcoy
+      </p>
     </div>
   );
 }

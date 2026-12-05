@@ -124,7 +124,8 @@ Reuse these before inventing new ones.
   right of the text; on hover or focus a second one slides in from the left,
   the text shifts 12px right and the first leaves through the edge
   (`transform`, 600ms, no bounce). Only with a mouse: on touch screens there
-  are no arrows. Not in the compact TopBar and mobile-menu buttons (no
+  are no arrows, except on the hero's «Cuéntame tu caso» (`touchArrow`),
+  which keeps the resting arrow, still, beside its text. Not in the compact TopBar and mobile-menu buttons (no
   room). It needs at least 26px of side padding.
   Secondary = `border border-[#CBC4B4] bg-cream/70` with brand on hover and
   `active:scale-[0.97]`, no lift. On green backgrounds, invert: cream fill,
@@ -168,7 +169,15 @@ Reuse these before inventing new ones.
   limestone with peach/ochre streaks on the crag, sage pines, cream and ochre
   apartment blocks with terracotta roofs. It must be recognisable to people
   from Alcoy: paint only what the real view has, never invented landmarks
-  (no mill chimneys, viaducts or made-up peaks). It is server-rendered
+  (no mill chimneys, viaducts or made-up peaks). It carries a caption in
+  the bottom-right corner, like a signature: "Barranc del Cinc, Alcoy"
+  (a proper name, the same in every language), 13.5px (12.5px on phones)
+  semibold italic `#3E4641`, aligned with the page padding. It is the only
+  italic outside quotes. Text laid on the painting (this caption and the
+  demo print's «Ver proyectos») takes `.on-painting`: a tight halo of
+  `paper` around the letters (stacked `text-shadow`, `drop-shadow` on its
+  brush marks), as if the paint were thinner there. Without it the ink is
+  lost in the limestone and the roofs. It is server-rendered
   as a `<picture>` (AVIF + WebP, widths from 640px up to the source width,
   capped at 3840px, `fetchPriority="high"`) with a 24px inline placeholder
   as its background, so the page never waits for it. `scripts/hero-image.mjs`
@@ -252,19 +261,22 @@ Reuse these before inventing new ones.
   Each cover is the `INICIO` frame, the first view of the app,
   `<id>-<es|en>-portada.webp` (~10–40kB, ffmpeg at the `INICIO` second),
   never the large Casos screenshot. Inside the video, near its bottom
-  centre, a small translucent slip (`rgba(255,253,248,0.72)` with a
-  `rgba(214,207,191,0.7)` hairline, no blur, no shadow) holds one 28px
+  centre, a small slip of nearly opaque paper (`rgba(255,253,248,0.9)` with a
+  `rgba(214,207,191,0.7)` hairline, no blur, no shadow: the video must not
+  show through) holds one 28px
   brush tick per demo, the current one in brand. No project name: it made
   the slip long. With a mouse the slip only shows while hovering the print
   or when a keyboard focus is inside it (`.hero-demo-picker`, a 200ms
-  fade); on touch screens, which have no hover, it is always visible. Each tick is a button (a group «Elegir demo», each named
+  fade); on touch screens, which have no hover, it is not shown at all (it
+  would sit on the video all the time, and the demos follow each other on
+  their own). Each tick is a button (a group «Elegir demo», each named
   after its project, `aria-current` on the one playing), 40×28px with an
   `after` that stretches its hit area to 44px tall. Choosing a demo starts
   it, even if paused, because it is the visitor's own gesture.
   The whole print is the pause button (a real `<button>` whose name is
   «Pausar vídeo» / «Reproducir vídeo», described by the demo's
   `videoLabel`), a `#FFFDF8` 6px frame with a 10px corner, so the video
-  inside is rounded at 4px, concentric with it; a 48px square of the same translucent paper with the
+  inside is rounded at 4px, concentric with it; a 48px square of the same paper with the
   brush play/pause icon shows in its centre when paused and on hover or
   focus while playing. The `<video>`s are `aria-hidden` and
   `tabIndex={-1}` (Chrome would otherwise stop on each). Under it,

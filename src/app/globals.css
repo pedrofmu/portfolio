@@ -266,11 +266,43 @@
     }
   }
 
+  /* «Cuéntame tu caso» del hero (`InkButtonLabel touchArrow`): en táctil no
+     hay cruce, pero la flecha de reposo se queda, fija, junto al texto. */
+  @media not (hover: hover) {
+    .ink-button-arrow-touch {
+      display: block;
+      margin-left: 9px;
+    }
+  }
+
+  /* Texto sobre el cuadro del hero («Ver proyectos», el pie): un halo de
+     papel alrededor de las letras, como si ahí la pintura fuera más fina.
+     Sin él, la tinta se pierde en la caliza y los tejados. */
+  .on-painting {
+    --halo: var(--color-paper);
+    text-shadow:
+      0 0 1px var(--halo),
+      0 0 2px var(--halo),
+      0 0 3px var(--halo),
+      0 0 4px var(--halo),
+      0 0 7px var(--halo),
+      0 0 11px var(--halo),
+      0 0 16px var(--halo),
+      0 0 24px var(--halo);
+  }
+  .on-painting .ink-link-label::after {
+    box-shadow: 0 0 4px 2px var(--halo);
+  }
+  .on-painting svg {
+    filter: drop-shadow(0 0 1.5px var(--halo)) drop-shadow(0 0 3px var(--halo))
+      drop-shadow(0 0 7px var(--halo));
+  }
+
   /* Selector de demo del hero (`HeroDemo`): con ratón, solo al pasar por la
-     lámina o al llegar con el teclado. En pantallas táctiles no hay hover y
-     se queda siempre visible, o no habría forma de elegir demo. Con
-     `:has(:focus-visible)` y no `:focus-within`: un clic con el ratón en la
-     lámina no lo deja fijo. */
+     lámina o al llegar con el teclado. En pantallas táctiles no se muestra
+     (lo oculta su propia clase en `HeroDemo`: aquí perdería contra `flex`).
+     Con `:has(:focus-visible)` y no `:focus-within`: un clic con el ratón en
+     la lámina no lo deja fijo. */
   @media (hover: hover) {
     .hero-demo-picker {
       opacity: 0;

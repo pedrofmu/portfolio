@@ -171,7 +171,7 @@ export default function HeroDemo({ lang, t }: { lang: Locale; t: HeroDemoTextos 
           {/* Parada se ve siempre; en marcha, solo al pasar el ratón o con el foco. */}
           <span
             aria-hidden="true"
-            className={`absolute top-1/2 left-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[11px] border border-[rgba(214,207,191,0.7)] bg-[rgba(255,253,248,0.72)] text-charcoal transition-opacity duration-200 ${
+            className={`absolute top-1/2 left-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[11px] border border-[rgba(214,207,191,0.7)] bg-[rgba(255,253,248,0.9)] text-charcoal transition-opacity duration-200 ${
               quiere
                 ? "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
                 : ""
@@ -184,15 +184,17 @@ export default function HeroDemo({ lang, t }: { lang: Locale; t: HeroDemoTextos 
           {t.items[caso].videoLabel}
         </span>
 
-        {/* Por qué demo va, en un papelito translúcido sobre el vídeo: un
+        {/* Por qué demo va, en un papelito casi opaco sobre el vídeo: un
             trazo por demo, y cada trazo es un botón que la pone. El área de
             pulsación crece por arriba y por abajo (`after`) hasta 44px de alto
             sin agrandar el papelito. Con ratón solo asoma al pasar por la
-            lámina o con el foco del teclado (`.hero-demo-picker`). */}
+            lámina o con el foco del teclado (`.hero-demo-picker`). En táctil
+            no se muestra: sin hover estaría siempre encima del vídeo, y las
+            demos ya se suceden solas. */}
         <div
           role="group"
           aria-label={t.pick}
-          className="hero-demo-picker absolute bottom-[14px] left-1/2 flex -translate-x-1/2 rotate-[0.8deg] items-center rounded-[5px] border border-[rgba(214,207,191,0.7)] bg-[rgba(255,253,248,0.72)] px-1"
+          className="hero-demo-picker absolute bottom-[14px] left-1/2 flex -translate-x-1/2 rotate-[0.8deg] items-center rounded-[5px] border border-[rgba(214,207,191,0.7)] bg-[rgba(255,253,248,0.9)] px-1 [@media_not_(hover:hover)]:hidden"
         >
           {ORDEN.map((id, index) => (
             <button
@@ -227,7 +229,7 @@ export default function HeroDemo({ lang, t }: { lang: Locale; t: HeroDemoTextos 
       <div className="mt-4 flex justify-center min-[901px]:absolute min-[901px]:inset-x-0 min-[901px]:top-full">
         <CasoLink
           caso={caso}
-          className="inline-flex min-h-11 items-center text-[15px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
+          className="on-painting inline-flex min-h-11 items-center text-[15px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
         >
           <InkLabel arrow="internal">{t.seeProjects}</InkLabel>
         </CasoLink>
