@@ -1,5 +1,5 @@
 /**
- * Fondo del hero: el Barranc del Cinc, en Alcoy, pintado en tinta sobre papel,
+ * Fondo del hero: el Barranc del Cinc, en Alcoy, pintado en gouache sobre papel,
  * y quieto: lo único que se mueve en el hero es la lámina de demos. Es HTML
  * del servidor y CSS, sin JS: se ve tal cual llega la página.
  *
@@ -31,7 +31,7 @@ const PANORAMA_SIZES = "150vw";
 
 /**
  * Marcadores de posición: globals.css elige uno u otro con la misma consulta.
- * En móvil, encima del de 24 px va el avance del recorte (960 px, ~7 kB): el
+ * En móvil, encima del de 24 px va el avance del recorte (960 px, ~16 kB): el
  * LCP es ese avance, y el cuadro nítido, del mismo tamaño, se pinta encima
  * cuando llega.
  */

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Fondo del hero: el cuadro en tinta de Alcoy, en `public/assets/hero/`.
+ * Fondo del hero: el cuadro de Alcoy (gouache), en `public/assets/hero/`.
  *
  * - `barranc-del-cinc-<ancho>.avif|webp`: el cuadro a varios anchos, para el
  *   `srcset` de `HeroBackground`.
@@ -132,7 +132,7 @@ const centre = await encodeSet(
   info.height,
 );
 
-// Avance del recorte para móvil: 960 px a poca calidad (unos 7 kB). Va de
+// Avance del recorte para móvil: 960 px a poca calidad (unos 16 kB). Va de
 // fondo del `<img>` y llega mucho antes que el cuadro nítido, que se pinta
 // encima. Mide lo mismo que el cuadro en pantalla, así que el LCP es el
 // avance (el cuadro nítido no es mayor). Por debajo de ~0,05 bits por píxel
