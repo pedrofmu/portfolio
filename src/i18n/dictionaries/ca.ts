@@ -34,20 +34,9 @@ export const ca: Dictionary = {
     title: { start: "Programari certificat", highlight: "per persones", end: "" },
     lead: "Des d’Alcoi, eines a mida per a la teua pime, amb preus més competitius gràcies a la IA i amb algú que en respon: qualitat, legalitat, còpies i manteniment.",
     primary: "Conta’m el teu cas",
-    secondary: "Veure casos d’èxit",
-    resultsLabel: "Resultats de projectes recents",
-    resultPrefix: "Cas d’èxit:",
-    results: {
-      biocultura: {
-        title: "Tota la gestió de l’esdeveniment en un sol lloc",
-        project: "Intranet BioCultura",
-      },
-      "signature-recognition": {
-        title: "Signatures comprovades des d’una foto",
-        project: "Signature recognition",
-      },
-      apcoatings: { title: "Nous clients potencials des del xatbot", project: "APCoatings" },
-    },
+    demoLabel: "Demostracions de projectes recents",
+    seeProjects: "Veure projectes",
+    demoPick: "Triar demostració",
   },
   servicios: {
     title: "Serveis",

@@ -1,7 +1,7 @@
 import type { Locale } from "../i18n/config";
 import type { Dictionary } from "../i18n";
 import HeroBackground from "./HeroBackground";
-import HeroResults from "./HeroResults";
+import HeroDemo, { type HeroDemoTextos } from "./HeroDemo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { SECTION_IDS } from "./sections";
 import MobileNavigation from "./MobileNavigation";
@@ -14,14 +14,31 @@ type HeroProps = {
   lang: Locale;
   t: Dictionary["hero"];
   nav: Dictionary["nav"];
+  /** Nombres, descripciones y botón de los vídeos: los mismos que en Casos. */
+  casos: Dictionary["casos"];
 };
+
+/** Solo lo que necesita la lámina de demos, para no mandar todo Casos al cliente otra vez. */
+const demoTextos = (t: Dictionary["hero"], casos: Dictionary["casos"]): HeroDemoTextos => ({
+  label: t.demoLabel,
+  seeProjects: t.seeProjects,
+  pick: t.demoPick,
+  pause: casos.pause,
+  play: casos.play,
+  items: Object.fromEntries(
+    Object.entries(casos.items).map(([id, item]) => [
+      id,
+      { name: item.name, videoLabel: item.videoLabel },
+    ]),
+  ) as HeroDemoTextos["items"],
+});
 
 /**
  * Hero de la home. Es un componente de servidor: el fondo (`HeroBackground`)
- * es una imagen y CSS, y solo el menú, el selector de idioma y la tira de
- * casos de tablet (`HeroResults`) se hidratan.
+ * es una imagen y CSS, y solo el menú, el selector de idioma y la lámina de
+ * demos (`HeroDemo`) se hidratan.
  */
-export default function Hero({ lang, t, nav }: HeroProps) {
+export default function Hero({ lang, t, nav, casos }: HeroProps) {
   return (
     <section
       id="inicio"
@@ -31,8 +48,7 @@ export default function Hero({ lang, t, nav }: HeroProps) {
       <HeroBackground />
 
       <header
-        style={fadeUp(0)}
-        className="animate-fade-up relative z-[2] mx-auto flex w-full max-w-[1320px] items-center justify-between px-[clamp(20px,5vw,68px)] py-[clamp(18px,2.2vw,26px)]"
+        className="relative z-[2] mx-auto flex w-full max-w-[1320px] items-center justify-between px-[clamp(20px,5vw,68px)] py-[clamp(18px,2.2vw,26px)]"
       >
         <a
           href="#inicio"
@@ -61,11 +77,12 @@ export default function Hero({ lang, t, nav }: HeroProps) {
         </div>
       </header>
 
-      {/* En móvil (también en horizontal), `pb` deja libre la franja de abajo
-          para la peña del cuadro: con un texto largo o una pantalla baja, el
-          hero crece en lugar de taparla con los botones. */}
+      {/* En una columna (tablet y móvil, también en horizontal), `pb` deja
+          libre la franja de abajo para la peña del cuadro: con la lámina de
+          demos, un texto largo o una pantalla baja, el hero crece en lugar de
+          taparla. */}
       <div
-        className="relative z-[1] mx-auto grid w-full max-w-[1320px] flex-1 grid-cols-[minmax(0,1.42fr)_minmax(310px,0.58fr)] content-start items-start gap-[clamp(48px,7vw,104px)] px-[clamp(20px,5vw,68px)] pt-[clamp(28px,7vh,84px)] pb-[clamp(72px,10vh,128px)] max-[900px]:grid-cols-1 max-[900px]:gap-10 max-[900px]:pt-12 max-[900px]:content-stretch max-[900px]:items-center max-[620px]:content-start max-[620px]:items-start max-[620px]:gap-7 max-[620px]:pt-10 max-[620px]:pb-[290px] [@media(max-width:900px)_and_(max-height:500px)]:pb-[270px]"
+        className="relative z-[1] mx-auto grid w-full max-w-[1320px] flex-1 grid-cols-[minmax(0,1fr)_clamp(360px,29vw,430px)] content-start items-center gap-[clamp(40px,5vw,80px)] px-[clamp(20px,5vw,68px)] pt-[clamp(28px,7vh,84px)] pb-[clamp(72px,10vh,128px)] max-[900px]:grid-cols-1 max-[900px]:gap-10 max-[900px]:pt-12 max-[900px]:pb-[270px] max-[620px]:gap-7 max-[620px]:pt-10 max-[620px]:pb-[250px] [@media(max-width:900px)_and_(max-height:500px)]:pb-[270px]"
       >
         <div className="min-w-0 max-w-[860px]">
           {/* Sin `fadeUp`: el h1 es el LCP y se pinta en cuanto llega, sin
@@ -115,35 +132,10 @@ export default function Hero({ lang, t, nav }: HeroProps) {
             >
               {t.primary}
             </a>
-            <a
-              href="#casos"
-              className="inline-flex items-center justify-center rounded-[13px] border border-[#CBC4B4] bg-cream/70 px-7 py-[15px] text-[16px] font-bold text-charcoal no-underline transition duration-200 hover:-translate-y-0.5 hover:border-brand hover:bg-cream hover:text-brand max-[620px]:flex-[1_1_140px] max-[620px]:px-3.5 max-[620px]:whitespace-nowrap max-[620px]:py-[14px] max-[620px]:text-[15px]"
-            >
-              {t.secondary}
-            </a>
           </div>
         </div>
 
-        <HeroResults t={t} />
-      </div>
-
-      <div className="pointer-events-none absolute right-0 bottom-5 left-0 z-[1] flex justify-center text-[#758078] max-[620px]:hidden [@media(max-width:900px)_and_(max-height:500px)]:hidden">
-        <svg
-          className="animate-bobble"
-          width="19"
-          height="19"
-          viewBox="0 0 20 20"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M4 7.5 10 13.5 16 7.5"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <HeroDemo lang={lang} t={demoTextos(t, casos)} />
       </div>
     </section>
   );

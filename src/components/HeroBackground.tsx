@@ -1,47 +1,55 @@
 /**
  * Fondo del hero: el Barranc del Cinc, en Alcoy, pintado en tinta sobre papel,
- * con una bandada que lo cruza de vez en cuando. Es HTML del servidor y CSS,
- * sin JS: se ve tal cual llega la página.
+ * y quieto: lo único que se mueve en el hero es la lámina de demos. Es HTML
+ * del servidor y CSS, sin JS: se ve tal cual llega la página.
  *
  * El cuadro sale de `scripts/hero-image.mjs`, que también escribe
- * `heroPainting.json` (anchos, tamaño y marcador de posición). Mientras llega,
- * el `<img>` lleva de fondo una versión de 24 px en línea, así que nunca
- * aparece de golpe sobre el papel.
+ * `heroPainting.json` (anchos, tamaño y marcador de posición de la panorámica
+ * y del recorte central). Mientras llega, el `<img>` lleva de fondo una
+ * versión de 24 px en línea, así que nunca aparece de golpe sobre el papel.
  */
 
+import type { CSSProperties } from "react";
+import { preload } from "react-dom";
 import painting from "./heroPainting.json";
 
-const srcSet = (format: "avif" | "webp") =>
-  painting.widths.map((width) => `${painting.src}-${width}.${format} ${width}w`).join(", ");
+type ImageSet = (typeof painting)["panorama"];
+
+const srcSet = (set: ImageSet, format: "avif" | "webp") =>
+  set.widths.map((width) => `${set.src}-${width}.${format} ${width}w`).join(", ");
 
 /**
- * Ancho al que se pinta la panorámica (`.hero-painting`, en globals.css): tres
- * veces la altura del cuadro, que es la mitad del ancho de la ventana o, en
- * móvil y tablet en vertical, la altura mínima de 460 px.
+ * Hasta 920 px (móvil y tablet en vertical) solo se ve el cuadro original, así
+ * que se sirve el recorte central (2:1) y no se bajan los lados. Se pinta a
+ * dos veces su altura, que ahí es como mucho 460 px. Por encima, la
+ * panorámica entera (3:1), a tres veces la mitad del ancho de la ventana.
+ * Coincide con las reglas de `.hero-painting`, en globals.css.
  */
-const SIZES = "(max-width: 920px) 1380px, 150vw";
+const CENTRE_MEDIA = "(max-width: 920px)";
+const CENTRE_SIZES = "920px";
+const PANORAMA_SIZES = "150vw";
 
-// Pájaros de la bandada: posición dentro del grupo, tamaño, ritmo de aleteo
-// y del vaivén propio, para que no se muevan como un bloque.
-const BIRDS = [
-  { x: 0, y: 16, s: 1, flap: 0.86, bob: 3.1, d: 0 },
-  { x: 30, y: 4, s: 0.86, flap: 0.78, bob: 3.7, d: 0.21 },
-  { x: 54, y: 22, s: 0.9, flap: 0.92, bob: 2.8, d: 0.37 },
-  { x: 80, y: 0, s: 0.72, flap: 0.74, bob: 4.2, d: 0.12 },
-  { x: 102, y: 14, s: 0.78, flap: 0.83, bob: 3.4, d: 0.5 },
-  { x: 128, y: 26, s: 0.62, flap: 0.7, bob: 3.9, d: 0.29 },
-];
-
-// Cada ala es una media luna que sale del cuerpo (0, 0) hacia la punta, en
-// su propio <svg> con la caja ajustada al trazo. El aleteo la gira sobre el
-// cuerpo con CSS: al ser un `transform` de una caja HTML lo anima el
-// compositor, sin repintar nada de debajo en cada batida.
-const WINGS = [
-  ["wing-left", "-14 -6 14 8", "M0 0Q-6 -6 -14 -3Q-7 -1.6 0 2Z", -14],
-  ["wing-right", "0 -6 14 8", "M0 0Q6 -6 14 -3Q7 -1.6 0 2Z", 0],
-] as const;
+/**
+ * Marcadores de posición: globals.css elige uno u otro con la misma consulta.
+ * En móvil, encima del de 24 px va el avance del recorte (960 px, ~7 kB): el
+ * LCP es ese avance, y el cuadro nítido, del mismo tamaño, se pinta encima
+ * cuando llega.
+ */
+const placeholders = {
+  "--hero-placeholder": `url(${painting.panorama.placeholder})`,
+  "--hero-placeholder-centre": `url(${painting.centre.placeholder})`,
+  "--hero-preview-centre": `image-set(url(${painting.centre.preview}.avif) type("image/avif"), url(${painting.centre.preview}.webp) type("image/webp"))`,
+} as CSSProperties;
 
 export default function HeroBackground() {
+  // El avance es un fondo CSS: sin esto no se pediría hasta aplicar el CSS.
+  preload(`${painting.centre.preview}.avif`, {
+    as: "image",
+    type: "image/avif",
+    media: CENTRE_MEDIA,
+    fetchPriority: "high",
+  });
+
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
       {/* Filtro del subrayado a pincel del titular. No puede ir con
@@ -58,55 +66,37 @@ export default function HeroBackground() {
       </svg>
 
       <picture>
-        <source type="image/avif" srcSet={srcSet("avif")} sizes={SIZES} />
-        <source type="image/webp" srcSet={srcSet("webp")} sizes={SIZES} />
+        {(["avif", "webp"] as const).map((format) => (
+          <source
+            key={`centre-${format}`}
+            media={CENTRE_MEDIA}
+            type={`image/${format}`}
+            srcSet={srcSet(painting.centre, format)}
+            sizes={CENTRE_SIZES}
+            width={painting.centre.width}
+            height={painting.centre.height}
+          />
+        ))}
+        {(["avif", "webp"] as const).map((format) => (
+          <source
+            key={format}
+            type={`image/${format}`}
+            srcSet={srcSet(painting.panorama, format)}
+            sizes={PANORAMA_SIZES}
+          />
+        ))}
         {/* Sin next/image: la exportación estática no optimiza imágenes y el
-            cuadro necesita `<picture>` con AVIF y WebP. */}
+            cuadro necesita `<picture>` con recortes, AVIF y WebP. */}
         <img
-          src={`${painting.src}-1280.webp`}
+          src={`${painting.panorama.src}-1280.webp`}
           alt=""
-          width={painting.width}
-          height={painting.height}
+          width={painting.panorama.width}
+          height={painting.panorama.height}
           fetchPriority="high"
-          style={{ backgroundImage: `url(${painting.placeholder})` }}
+          style={placeholders}
           className="hero-painting"
         />
       </picture>
-
-      <div className="flock absolute top-[10%] left-0 max-[900px]:top-[8%]">
-        {/* Mismo encuadre que un viewBox de 172 × 56 a 150 px de ancho (130 en móvil). */}
-        <div className="relative h-[56px] w-[172px] origin-top-left scale-[0.872] max-[620px]:scale-[0.756]">
-          {BIRDS.map((bird) => (
-            <div
-              key={bird.x}
-              style={{ left: bird.x + 18, top: bird.y + 16, scale: bird.s }}
-              className="absolute origin-top-left"
-            >
-              <div
-                className="bird-bob"
-                style={{ animationDuration: `${bird.bob}s`, animationDelay: `-${bird.d * 4}s` }}
-              >
-                {WINGS.map(([side, viewBox, d, left]) => (
-                  <svg
-                    key={side}
-                    viewBox={viewBox}
-                    width="14"
-                    height="8"
-                    style={{
-                      left,
-                      animationDuration: `${bird.flap}s`,
-                      animationDelay: `-${bird.d}s`,
-                    }}
-                    className={`${side} absolute -top-1.5 overflow-visible`}
-                  >
-                    <path d={d} fill="#26312C" fillOpacity="0.82" />
-                  </svg>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }

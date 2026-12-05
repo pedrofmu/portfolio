@@ -36,7 +36,6 @@
   --shadow-soft: 0 1px 0 rgba(36, 49, 44, 0.05), 0 26px 40px -26px rgba(31, 42, 38, 0.45);
 
   /* Hero motion keyframes */
-  --animate-bobble: bobble 2.2s ease-in-out infinite;
   --animate-fade-up: fadeUp 0.5s cubic-bezier(0.22, 0.61, 0.21, 1) both;
   --animate-card-in: cardIn 0.5s cubic-bezier(0.22, 0.61, 0.21, 1) both;
   /* Subrayado del titular: se traza con el pincel tras el texto. */
@@ -71,17 +70,19 @@
   height: max(min(100%, max(50vw, 460px)), 50vw);
   transform: translateX(-50%);
   /* El marcador de posición en línea, a la medida del cuadro. */
-  background: 0 0 / 100% 100% no-repeat;
+  background: var(--hero-placeholder) 0 0 / 100% 100% no-repeat;
   -webkit-mask-image: linear-gradient(transparent, #000 20%);
   mask-image: linear-gradient(transparent, #000 20%);
 }
-/* Móvil y tablet: el original, más alto que 2:1 de ancho, se encuadra al 58 %
-   (la peña). Con la panorámica, eso es `left: 58%` y desplazar el cuadro
-   (2 × 0,58 + 0,5) / 3 = 55,333 % de su propio ancho. */
+/* Móvil y tablet: `HeroBackground` sirve solo el cuadro original (2:1, el
+   recorte central), más alto que la mitad del ancho, y se encuadra al 58 %
+   (la peña). */
 @media (max-width: 920px) {
   .hero-painting {
     left: 58%;
-    transform: translateX(-55.333%);
+    transform: translateX(-58%);
+    /* El avance del recorte (lo que cuenta como LCP) sobre el de 24 px. */
+    background-image: var(--hero-preview-centre), var(--hero-placeholder-centre);
   }
 }
 /* Escritorios muy anchos y bajos: escalado por el ancho, las crestas subirían
@@ -100,78 +101,6 @@
       linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
-  }
-}
-
-/* La bandada surge de la nada junto al borde izquierdo, cruza en ~22 s y
-   desaparece hasta la siguiente pasada. */
-.flock {
-  animation: flock 46s linear 0.6s infinite both;
-  will-change: transform, opacity;
-}
-@keyframes flock {
-  0% {
-    opacity: 0;
-    transform: translate(1vw, 6px) rotate(-2deg);
-  }
-  7% {
-    opacity: 1;
-  }
-  12% {
-    transform: translate(22vw, -14px) rotate(1deg);
-  }
-  24% {
-    transform: translate(48vw, 4px) rotate(-1deg);
-  }
-  36% {
-    transform: translate(74vw, -10px) rotate(2deg);
-  }
-  48%,
-  100% {
-    opacity: 1;
-    transform: translate(100vw, -22px) rotate(-1deg);
-  }
-}
-
-/* Aleteo: cada ala gira sobre el cuerpo, de alas en V a batida hacia abajo. */
-.wing-left,
-.wing-right {
-  animation: wingLeft 0.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-}
-.wing-left {
-  transform-origin: 100% 60%;
-}
-.wing-right {
-  transform-origin: 0% 60%;
-  animation-name: wingRight;
-}
-@keyframes wingLeft {
-  from {
-    transform: rotate(38deg) scaleX(0.82);
-  }
-  to {
-    transform: rotate(-30deg) scaleX(0.92);
-  }
-}
-@keyframes wingRight {
-  from {
-    transform: rotate(-38deg) scaleX(0.82);
-  }
-  to {
-    transform: rotate(30deg) scaleX(0.92);
-  }
-}
-
-/* Vaivén propio de cada pájaro dentro de la bandada. */
-.bird-bob {
-  animation: birdBob 3.4s ease-in-out infinite alternate;
-}
-@keyframes birdBob {
-  from {
-    transform: translate(0, -2px);
-  }
-  to {
-    transform: translate(3px, 3px);
   }
 }
 
@@ -219,15 +148,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@keyframes bobble {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(7px);
   }
 }
 

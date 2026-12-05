@@ -1,0 +1,348 @@
+- generic [active] [ref=f1e1]:
+  - link "Saltar al contenido" [ref=f1e2] [cursor=pointer]:
+    - /url: "#contenido"
+  - generic [ref=f1e4]:
+    - link "pedrofm." [ref=f1e5] [cursor=pointer]:
+      - /url: "#inicio"
+    - navigation "Secciones" [ref=f1e6]:
+      - link "Servicios" [ref=f1e7] [cursor=pointer]:
+        - /url: "#servicios"
+      - link "Proyectos" [ref=f1e8] [cursor=pointer]:
+        - /url: "#casos"
+      - link "Reseñas" [ref=f1e9] [cursor=pointer]:
+        - /url: "#opiniones"
+      - link "Dónde me has visto" [ref=f1e10] [cursor=pointer]:
+        - /url: "#donde-me-has-visto"
+      - link "De qué me encargo" [ref=f1e11] [cursor=pointer]:
+        - /url: "#proceso"
+      - link "Quién soy" [ref=f1e12] [cursor=pointer]:
+        - /url: "#sobre-mi"
+    - generic [ref=f1e13]:
+      - 'button "Idioma: Español" [ref=f1e15] [cursor=pointer]':
+        - generic [ref=f1e16]: "Idioma:"
+        - generic [ref=f1e17]: Español
+      - link "Cuéntame tu caso" [ref=f1e20] [cursor=pointer]:
+        - /url: "#contacto"
+  - main [ref=f1e21]:
+    - region "Software certificado por personas" [ref=f1e22]:
+      - generic [ref=f1e23]:
+        - link "pedrofm, volver al inicio" [ref=f1e24] [cursor=pointer]:
+          - /url: "#inicio"
+          - text: pedrofm.
+        - generic [ref=f1e25]:
+          - navigation "Secciones" [ref=f1e26]:
+            - link "Servicios" [ref=f1e27] [cursor=pointer]:
+              - /url: "#servicios"
+            - link "Proyectos" [ref=f1e28] [cursor=pointer]:
+              - /url: "#casos"
+            - link "Reseñas" [ref=f1e29] [cursor=pointer]:
+              - /url: "#opiniones"
+            - link "Dónde me has visto" [ref=f1e30] [cursor=pointer]:
+              - /url: "#donde-me-has-visto"
+            - link "De qué me encargo" [ref=f1e31] [cursor=pointer]:
+              - /url: "#proceso"
+            - link "Quién soy" [ref=f1e32] [cursor=pointer]:
+              - /url: "#sobre-mi"
+          - 'button "Idioma: Español" [ref=f1e34] [cursor=pointer]':
+            - generic [ref=f1e35]: "Idioma:"
+            - generic [ref=f1e36]: Español
+      - generic [ref=f1e39]:
+        - generic [ref=f1e40]:
+          - heading [level=1] [ref=f1e41]:
+            - text: Software certificado
+            - generic [ref=f1e42]: por personas
+          - paragraph [ref=f1e45]: "Herramientas a medida para tu pyme, con precios más competitivos gracias a la IA y con alguien que responde de ellas: calidad, legalidad, copias y mantenimiento."
+          - generic [ref=f1e46]:
+            - link "Cuéntame tu caso" [ref=f1e47] [cursor=pointer]:
+              - /url: "#contacto"
+            - link "Ver casos de éxito" [ref=f1e48] [cursor=pointer]:
+              - /url: "#casos"
+        - complementary "Resultados de proyectos recientes" [ref=f1e49]:
+          - list [ref=f1e51]:
+            - listitem [ref=f1e52]:
+              - 'link "Caso de éxito: Toda la gestión del evento en un solo sitio Intranet BioCultura" [ref=f1e53] [cursor=pointer]':
+                - /url: "#caso-biocultura"
+                - generic [ref=f1e57]:
+                  - generic [ref=f1e58]: "Caso de éxito:"
+                  - paragraph [ref=f1e59]: Toda la gestión del evento en un solo sitio
+                  - paragraph [ref=f1e60]: Intranet BioCultura
+            - listitem [ref=f1e61]:
+              - 'link "Caso de éxito: Firmas comprobadas desde una foto Signature recognition" [ref=f1e62] [cursor=pointer]':
+                - /url: "#caso-signature-recognition"
+                - generic [ref=f1e66]:
+                  - generic [ref=f1e67]: "Caso de éxito:"
+                  - paragraph [ref=f1e68]: Firmas comprobadas desde una foto
+                  - paragraph [ref=f1e69]: Signature recognition
+            - listitem [ref=f1e70]:
+              - 'link "Caso de éxito: Nuevos leads desde el chatbot APCoatings" [ref=f1e71] [cursor=pointer]':
+                - /url: "#caso-apcoatings"
+                - generic [ref=f1e75]:
+                  - generic [ref=f1e76]: "Caso de éxito:"
+                  - paragraph [ref=f1e77]: Nuevos leads desde el chatbot
+                  - paragraph [ref=f1e78]: APCoatings
+    - region "Servicios" [ref=f1e79]:
+      - generic [ref=f1e80]:
+        - generic [ref=f1e81]:
+          - heading "Servicios" [level=2] [ref=f1e82]
+          - paragraph [ref=f1e83]: Lo que más hago para pymes, cada servicio a medida de cómo trabajáis.
+        - generic [ref=f1e84]:
+          - region "Gestión de tu empresa" [ref=f1e85]:
+            - heading "Gestión de tu empresa" [level=3] [ref=f1e86]
+            - list [ref=f1e87]:
+              - listitem [ref=f1e88]:
+                - generic [ref=f1e94]:
+                  - heading "CRM" [level=4] [ref=f1e95]
+                  - paragraph [ref=f1e96]: Clientes y presupuestos en un solo sitio.
+              - listitem [ref=f1e97]:
+                - generic [ref=f1e103]:
+                  - heading "ERP" [level=4] [ref=f1e104]
+                  - paragraph [ref=f1e105]: Pedidos, stock y facturas conectados.
+              - listitem [ref=f1e106]:
+                - generic [ref=f1e110]:
+                  - heading "Tiendas online" [level=4] [ref=f1e111]
+                  - paragraph [ref=f1e112]: Vende por internet sin duplicar trabajo.
+              - listitem [ref=f1e113]:
+                - generic [ref=f1e119]:
+                  - heading "Cuadros de mando" [level=4] [ref=f1e120]
+                  - paragraph [ref=f1e121]: Toda tu información en un panel, al día.
+                  - link "Ver el caso de BioCultura" [ref=f1e122] [cursor=pointer]:
+                    - /url: "#caso-biocultura"
+          - region "Automatización e IA" [ref=f1e123]:
+            - heading "Automatización e IA" [level=3] [ref=f1e124]
+            - list [ref=f1e125]:
+              - listitem [ref=f1e126]:
+                - generic [ref=f1e132]:
+                  - heading "Automatizaciones" [level=4] [ref=f1e133]
+                  - paragraph [ref=f1e134]: Las tareas repetitivas se hacen solas.
+              - listitem [ref=f1e135]:
+                - generic [ref=f1e140]:
+                  - heading "Agentes de IA" [level=4] [ref=f1e141]
+                  - paragraph [ref=f1e142]: Un asistente que hace trabajo, no solo responde.
+              - listitem [ref=f1e143]:
+                - generic [ref=f1e149]:
+                  - heading "Chatbots" [level=4] [ref=f1e150]
+                  - paragraph [ref=f1e151]: Respuestas a tus clientes a cualquier hora.
+                  - link "Ver el caso de APCoatings" [ref=f1e152] [cursor=pointer]:
+                    - /url: "#caso-apcoatings"
+              - listitem [ref=f1e153]:
+                - generic [ref=f1e159]:
+                  - heading "Digitalizar documentos" [level=4] [ref=f1e160]
+                  - paragraph [ref=f1e161]: Del papel a datos con una foto.
+                  - link "Ver el caso de Signature recognition" [ref=f1e162] [cursor=pointer]:
+                    - /url: "#caso-signature-recognition"
+          - region "Tu software" [ref=f1e163]:
+            - heading "Tu software" [level=3] [ref=f1e164]
+            - list [ref=f1e165]:
+              - listitem [ref=f1e166]:
+                - generic [ref=f1e170]:
+                  - heading "Mantener y escalar tu app hecha con IA" [level=4] [ref=f1e171]
+                  - paragraph [ref=f1e172]: Lo que ya funciona, listo para usarse en serio.
+              - listitem [ref=f1e173]:
+                - generic [ref=f1e176]:
+                  - heading "Soluciones específicas" [level=4] [ref=f1e177]
+                  - paragraph [ref=f1e178]: Para lo que no encaja en ninguna caja.
+    - region "Casos reales de digitalización de pymes" [ref=f1e179]:
+      - generic [ref=f1e180]:
+        - heading "Casos reales de digitalización de pymes" [level=2] [ref=f1e182]
+        - generic [ref=f1e184]:
+          - article [ref=f1e185]:
+            - heading [level=3] [ref=f1e186]:
+              - button "Intranet BioCultura Toda la gestión del evento en un solo sitio." [disabled] [expanded] [ref=f1e187]:
+                - generic [ref=f1e188]:
+                  - generic [ref=f1e189]: Intranet BioCultura
+                  - generic [ref=f1e190]: Toda la gestión del evento en un solo sitio.
+            - region "Intranet BioCultura Toda la gestión del evento en un solo sitio." [ref=f1e191]:
+              - generic [ref=f1e192]:
+                - term [ref=f1e193]: Antes
+                - definition [ref=f1e194]: En VidaSana, las propuestas de actividades llegaban por correo y a una web anticuada. Todo el equipo compartía una cuenta y los ponentes salían duplicados.
+                - term [ref=f1e195]: Ahora
+                - definition [ref=f1e196]: Un formulario público recoge las propuestas y un panel privado sirve para revisarlas, validarlas y publicarlas, con una cuenta por persona, filtros y exportación a Excel.
+              - generic [ref=f1e197]:
+                - button "Leer el caso completo" [ref=f1e198] [cursor=pointer]
+                - link "Ver el proyecto en LinkedIn (se abre en una pestaña nueva)" [ref=f1e201] [cursor=pointer]:
+                  - /url: https://www.linkedin.com/posts/pedro-fern%C3%A1ndez-mu%C3%B1oz-4148a9287_saas-intranet-gestiaejndeeventos-ugcPost-7480987992707284992-JmTG/
+                  - text: Ver el proyecto en LinkedIn
+                  - generic [ref=f1e204]: (se abre en una pestaña nueva)
+              - figure [ref=f1e205]:
+                - 'generic "Vídeo sin sonido: una actividad pasa de la propuesta al programa de BioCultura." [ref=f1e207]'
+                - button "Pausar vídeo" [ref=f1e208] [cursor=pointer]
+          - article [ref=f1e211]:
+            - heading [level=3] [ref=f1e212]:
+              - button "Chatbot APCoatings Las visitas a la web se convierten en leads cualificados." [ref=f1e213] [cursor=pointer]:
+                - generic [ref=f1e214]:
+                  - generic [ref=f1e215]: Chatbot APCoatings
+                  - generic [ref=f1e216]: Las visitas a la web se convierten en leads cualificados.
+          - article [ref=f1e219]:
+            - heading [level=3] [ref=f1e220]:
+              - button "Signature recognition Firmas comprobadas desde una foto, sin revisión manual." [ref=f1e221] [cursor=pointer]:
+                - generic [ref=f1e222]:
+                  - generic [ref=f1e223]: Signature recognition
+                  - generic [ref=f1e224]: Firmas comprobadas desde una foto, sin revisión manual.
+    - region "Lo que dicen quienes ya trabajan conmigo" [ref=f1e228]:
+      - generic [ref=f1e229]:
+        - generic [ref=f1e230]:
+          - heading "Lo que dicen quienes ya trabajan conmigo" [level=2] [ref=f1e231]
+          - paragraph [ref=f1e232]:
+            - generic [ref=f1e233]:
+              - generic [ref=f1e234]: 5,0 de 5 en Google, con 2 reseñas
+              - link "Ver las reseñas en Google (se abre en una pestaña nueva)" [ref=f1e247] [cursor=pointer]:
+                - /url: https://www.google.com/maps?cid=9853283715183780050
+                - text: Ver las reseñas en Google
+                - generic [ref=f1e250]: (se abre en una pestaña nueva)
+        - generic [ref=f1e251]:
+          - figure "Antonio Pablo Miralles Abad diciembre de 2026" [ref=f1e252]:
+            - text: “
+            - blockquote [ref=f1e253]:
+              - generic [ref=f1e254]: Quiero agradecer a Pedro el gran trabajo que ha hecho desarrollando el asistente de la web de AP Coatings. No me ofreció una solución genérica, escuchó cómo funciona nuestro negocio, qué preguntas nos hacen los clientes y cómo queríamos atenderlos, y lo trasladó todo al proyecto.
+              - generic [ref=f1e255]: El asistente responde de forma clara y profesional, atiende las consultas a cualquier hora y nos ha ahorrado mucho tiempo en el día a día. Se nota que detrás hay alguien que no solo domina la parte técnica, sino que también se pone en la piel del cliente.
+              - generic [ref=f1e256]: Además del trabajo bien hecho, destaco su cercanía y su paciencia con los ajustes. Es un técnico en quien se puede confiar.
+              - generic [ref=f1e257]: Lo recomiendo sin dudarlo a cualquier empresa que quiera dar el paso hacia la automatización y la inteligencia artificial con alguien que de verdad entienda su negocio.
+              - generic [ref=f1e258]: ¡Gracias, Pedro!
+              - text: Antonio Miralles – AP Coatings
+            - generic [ref=f1e259]:
+              - strong [ref=f1e260]: Antonio Pablo Miralles Abad
+              - time [ref=f1e261]: diciembre de 2026
+          - figure "Guille García noviembre de 2026" [ref=f1e262]:
+            - text: “
+            - blockquote [ref=f1e263]:
+              - generic [ref=f1e264]: Una muy buena experiencia con Pedro. Muy profesional y con unos resultados excelentes, añadiendo a mi aplicación justo lo que necesitaba para mi empresa.
+              - text: Si necesitas un desarrollo a medida en tiempos y precios razonables no lo dudes y cuenta con él.
+            - generic [ref=f1e265]:
+              - strong [ref=f1e266]: Guille García
+              - time [ref=f1e267]: noviembre de 2026
+    - region "Charlas, artículos y otras apariciones" [ref=f1e268]:
+      - generic [ref=f1e269]:
+        - heading "Charlas, artículos y otras apariciones" [level=2] [ref=f1e271]
+        - generic [ref=f1e272]:
+          - region "Dónde me has visto" [ref=f1e273]:
+            - link "Pedro Fernández dando la charla «IA sin humo» en BioCultura Madrid 2026 Charla BioCultura Madrid 2026 · IA sin humo Ver los recursos de la charla" [ref=f1e274] [cursor=pointer]:
+              - /url: /ia-sin-humo-biocultura-madrid-2026/
+              - img "Pedro Fernández dando la charla «IA sin humo» en BioCultura Madrid 2026" [ref=f1e275]
+              - generic [ref=f1e276]:
+                - paragraph [ref=f1e277]: Charla
+                - heading "BioCultura Madrid 2026 · IA sin humo" [level=3] [ref=f1e278]
+                - generic [ref=f1e279]: Ver los recursos de la charla
+            - link "Pedro Fernández, autor de los artículos publicados en Medium Artículos Escribo sobre informática en Medium Leer en medium.com/@pedrofm (se abre en una pestaña nueva)" [ref=f1e280] [cursor=pointer]:
+              - /url: https://medium.com/@pedrofm
+              - img "Pedro Fernández, autor de los artículos publicados en Medium" [ref=f1e281]
+              - generic [ref=f1e282]:
+                - paragraph [ref=f1e283]: Artículos
+                - heading "Escribo sobre informática en Medium" [level=3] [ref=f1e284]
+                - generic [ref=f1e285]: Leer en medium.com/@pedrofm
+              - generic [ref=f1e288]: (se abre en una pestaña nueva)
+            - link "Ponencia de Pedro Fernández en BioCultura Madrid 2025 Ponencia BioCultura Madrid 2025 · La IA en los procesos de certificación Ver la ponencia en LinkedIn (se abre en una pestaña nueva)" [ref=f1e289] [cursor=pointer]:
+              - /url: https://www.linkedin.com/feed/update/urn:li:activity:7392583558046855168/
+              - img "Ponencia de Pedro Fernández en BioCultura Madrid 2025" [ref=f1e290]
+              - generic [ref=f1e291]:
+                - paragraph [ref=f1e292]: Ponencia
+                - heading "BioCultura Madrid 2025 · La IA en los procesos de certificación" [level=3] [ref=f1e293]
+                - generic [ref=f1e294]: Ver la ponencia en LinkedIn
+              - generic [ref=f1e297]: (se abre en una pestaña nueva)
+            - link "Pedro Fernández en el segundo puesto del podio de CV Skills 2025, modalidad Cloud Computing Competición CV Skills 2025 · 2.º puesto en Cloud Computing Ver en LinkedIn (se abre en una pestaña nueva)" [ref=f1e298] [cursor=pointer]:
+              - /url: https://www.linkedin.com/posts/pedro-fern%C3%A1ndez-mu%C3%B1oz-4148a9287_cvskills2025-activity-7314586832254513152-YHW3
+              - img "Pedro Fernández en el segundo puesto del podio de CV Skills 2025, modalidad Cloud Computing" [ref=f1e299]
+              - generic [ref=f1e300]:
+                - paragraph [ref=f1e301]: Competición
+                - heading "CV Skills 2025 · 2.º puesto en Cloud Computing" [level=3] [ref=f1e302]
+                - generic [ref=f1e303]: Ver en LinkedIn
+              - generic [ref=f1e306]: (se abre en una pestaña nueva)
+          - generic [ref=f1e307]:
+            - button "Aparición anterior" [disabled] [ref=f1e308]
+            - generic [ref=f1e311]:
+              - 'button "Ir a la aparición 1: BioCultura Madrid 2026 · IA sin humo" [ref=f1e312] [cursor=pointer]'
+              - 'button "Ir a la aparición 2: Escribo sobre informática en Medium" [ref=f1e313] [cursor=pointer]'
+              - 'button "Ir a la aparición 3: BioCultura Madrid 2025 · La IA en los procesos de certificación" [ref=f1e314] [cursor=pointer]'
+              - 'button "Ir a la aparición 4: CV Skills 2025 · 2.º puesto en Cloud Computing" [ref=f1e315] [cursor=pointer]'
+            - button "Aparición siguiente" [ref=f1e316]
+    - region "De qué me encargo" [ref=f1e319]:
+      - generic [ref=f1e320]:
+        - generic [ref=f1e321]:
+          - heading "De qué me encargo" [level=2] [ref=f1e322]
+          - paragraph [ref=f1e323]: Llamada gratis, presupuesto cerrado y versiones que pruebas mientras programo. Y después de la entrega, sigo a cargo.
+          - link "Cuéntame tu caso" [ref=f1e324] [cursor=pointer]:
+            - /url: "#contacto"
+        - list [ref=f1e325]:
+          - listitem [ref=f1e326]:
+            - heading "Calidad revisada por una persona" [level=3] [ref=f1e327]
+            - paragraph [ref=f1e328]: Programo con ayuda de la IA, y por eso mis precios son más competitivos. Pero nada llega a tu equipo sin que yo lo haya revisado y probado, con las buenas prácticas de siempre.
+          - listitem [ref=f1e329]:
+            - heading "Una base que aguante el crecimiento" [level=3] [ref=f1e330]
+            - paragraph [ref=f1e331]: Antes de programar decido cómo se organizan los datos, los permisos y las conexiones con lo que ya usas. Así la herramienta admite más usuarios y más funciones sin tener que rehacerla.
+          - listitem [ref=f1e332]:
+            - heading "Legalidad y normativa" [level=3] [ref=f1e333]
+            - paragraph [ref=f1e334]: "Tengo en cuenta las normas que afectan a tu software: protección de datos (RGPD y LOPDGDD), accesibilidad, Verifactu si emite facturas y el Reglamento europeo de IA si usa inteligencia artificial."
+          - listitem [ref=f1e335]:
+            - heading "Hosting y copias de seguridad" [level=3] [ref=f1e336]
+            - paragraph [ref=f1e337]: Lo pongo en marcha en AWS o en tus propios servidores, con copias de seguridad automáticas para que un fallo no te cueste los datos.
+          - listitem [ref=f1e338]:
+            - heading "Mantenimiento mensual" [level=3] [ref=f1e339]
+            - paragraph [ref=f1e340]: "Con una cuota mensual mantengo la herramienta al día: actualizaciones, parches de seguridad y arreglos. Si algo falla, hablas conmigo, no con un formulario de soporte."
+    - region "Pedro Fernández Muñoz" [ref=f1e341]:
+      - generic [ref=f1e342]:
+        - img "Retrato de Pedro Fernández Muñoz" [ref=f1e344]
+        - generic [ref=f1e345]:
+          - heading "Pedro Fernández Muñoz" [level=2] [ref=f1e346]
+          - paragraph [ref=f1e347]: "Soy Pedro, programador y desarrollador de software freelance en Alcoy (Alicante). Trabajo con pymes de toda España, en remoto o en persona, para digitalizar sus operaciones: menos trabajo manual, menos errores y herramientas que de verdad se usan."
+          - paragraph [ref=f1e348]: "Cuando trabajas conmigo, hablas siempre con la misma persona: quien entiende tu problema es quien lo programa. Sin comerciales de por medio, sin proyectos que pasan por cinco manos."
+          - paragraph [ref=f1e349]:
+            - strong [ref=f1e350]: "Garantía técnica:"
+            - text: titulado en Administración de Sistemas y certificado por AWS. Desarrollo con Next.js, React, Laravel, Go, TypeScript y Node.js, con infraestructura en AWS o en tus propios servidores.
+          - link "LinkedIn (se abre en una pestaña nueva)" [ref=f1e351] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/pedro-fern%C3%A1ndez-mu%C3%B1oz-4148a9287/
+            - text: LinkedIn
+            - generic [ref=f1e354]: (se abre en una pestaña nueva)
+    - region "Cuéntame tu caso" [ref=f1e355]:
+      - generic [ref=f1e356]:
+        - heading "Cuéntame tu caso" [level=2] [ref=f1e358]
+        - paragraph [ref=f1e360]: Valoración y presupuesto del proyecto gratuitos y sin compromiso. Te digo claro si te puedo ayudar.
+        - generic [ref=f1e361]:
+          - 'link "Escríbeme: hola@pedrofm.dev" [ref=f1e362] [cursor=pointer]':
+            - /url: mailto:hola@pedrofm.dev
+          - link "WhatsApp (se abre en una pestaña nueva)" [ref=f1e363] [cursor=pointer]:
+            - /url: https://wa.me/34673314676
+            - text: WhatsApp
+            - generic [ref=f1e364]: (se abre en una pestaña nueva)
+        - generic [ref=f1e365]: Respuesta en menos de 24 h · Español · Valencià · English
+  - contentinfo [ref=f1e366]:
+    - generic [ref=f1e367]:
+      - generic [ref=f1e368]:
+        - generic [ref=f1e369]:
+          - generic [ref=f1e370]: pedrofm.
+          - paragraph [ref=f1e371]: Desarrollo de software a medida para pymes de toda España. Desde Alcoy (Alicante), en remoto.
+        - generic [ref=f1e372]:
+          - heading "Contacto" [level=2] [ref=f1e373]
+          - link "hola@pedrofm.dev" [ref=f1e374] [cursor=pointer]:
+            - /url: mailto:hola@pedrofm.dev
+          - link "+34 673 31 46 76" [ref=f1e375] [cursor=pointer]:
+            - /url: tel:+34673314676
+          - link "pedrofm.dev (se abre en una pestaña nueva)" [ref=f1e376] [cursor=pointer]:
+            - /url: https://pedrofm.dev
+            - text: pedrofm.dev
+            - generic [ref=f1e377]: (se abre en una pestaña nueva)
+          - link "LinkedIn (se abre en una pestaña nueva)" [ref=f1e378] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/pedro-fern%C3%A1ndez-mu%C3%B1oz-4148a9287/
+            - text: LinkedIn
+            - generic [ref=f1e379]: (se abre en una pestaña nueva)
+          - navigation "Idioma" [ref=f1e380]:
+            - list [ref=f1e381]:
+              - listitem [ref=f1e382]:
+                - link "Español" [ref=f1e383] [cursor=pointer]:
+                  - /url: /es/
+              - listitem [ref=f1e384]:
+                - link "Valencià" [ref=f1e385] [cursor=pointer]:
+                  - /url: /ca/
+              - listitem [ref=f1e386]:
+                - link "English" [ref=f1e387] [cursor=pointer]:
+                  - /url: /en/
+        - generic [ref=f1e388]:
+          - heading "Aviso legal y privacidad" [level=2] [ref=f1e389]
+          - paragraph [ref=f1e390]:
+            - text: "Responsable: Pedro Fernández Muñoz (Alcoy, Alicante). Este sitio no utiliza cookies de seguimiento ni formularios que almacenen datos. Los datos personales que me facilites por email, teléfono o WhatsApp se utilizan únicamente para responder a tu consulta y preparar una propuesta, conforme al RGPD (UE) 2016/679 y a la LOPDGDD 3/2018. No se ceden a terceros ni se usan con fines publicitarios. Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a"
+            - link "hola@pedrofm.dev" [ref=f1e391] [cursor=pointer]:
+              - /url: mailto:hola@pedrofm.dev
+            - text: .
+      - generic [ref=f1e392]:
+        - generic [ref=f1e393]: © 2026 Pedro Fernández Muñoz · Alcoy, Alicante
+        - link "Volver arriba" [ref=f1e394] [cursor=pointer]:
+          - /url: "#inicio"
+          - text: Volver arriba ↑

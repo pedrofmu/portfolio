@@ -51,7 +51,7 @@ hard-code a new colour without adding it here first.
 | Focus | `#3F9C8A` | `:focus-visible` outline (3px, offset 4px) |
 
 Landscape ink (far → near): `#7D8C87`, `#5F6F69`, `#3D4B45`, `#1F2A26`.
-Birds and brush marks: `#26312C` at ~0.8 opacity.
+Brush marks: `#26312C` at ~0.8 opacity.
 
 There is **one green**. Don't reintroduce `#1E6B4B` or any other green, and
 don't add a second accent colour (no vermilion, no gold).
@@ -127,8 +127,7 @@ Reuse these before inventing new ones.
   and `translate="no"` that remembers the choice and keeps the section being
   read.
 - **Paper slip card:** `rounded-[6px] border border-[#D6CFBF]
-  bg-[rgba(251,248,242,0.93)] shadow-soft`, optional tilt. See the hero
-  result cards.
+  bg-[rgba(251,248,242,0.93)] shadow-soft`, optional tilt.
 - **Seal:** a small square hanko (`h-8 w-8 rounded-[5px] border-[1.5px]
   border-brand/70 bg-[#E3EEE7] -rotate-3`) holding a brush check. Use it for
   "done / result" markers instead of round check badges.
@@ -151,7 +150,12 @@ Reuse these before inventing new ones.
   seams, then upscaled 2× (5320×1774) with Upscayl's `high-fidelity-4x`
   model. `scripts/assets/barranc-del-cinc-1x.png` is the panorama before
   upscaling (edit that one, then upscale again) and
-  `barranc-del-cinc-original.png` the 2:1 original. Sizing lives in `.hero-painting` (`globals.css`): the original
+  `barranc-del-cinc-original.png` the 2:1 original. Up to 920px (where the
+  sides are off-screen) `<source media>` serves the centre crop (2:1)
+  instead of the panorama, and a 960px low-quality preview of it (~7kB,
+  preloaded, as the `<img>` background) paints first: it is the LCP, and
+  the sharp image, the same size, paints over it. Keep the preview above
+  ~0.05 bits per pixel or Chrome ignores it as an LCP candidate. Sizing lives in `.hero-painting` (`globals.css`): the original
   part spans the window width at 2:1, at least 460px tall (phones crop the
   sides, centred on the crag), and the sides stay off-screen; on very wide,
   short desktops it scales by height, centred, and the panorama's sides fill
@@ -199,6 +203,36 @@ Reuse these before inventing new ones.
   project's screenshot is the cover whenever the video isn't playing:
   cropped with `object-cover` + position, or contained on the screenshot's
   own background colour when a crop would cut its text.
+- **Hero demo print (`HeroDemo`):** the hero's right column (below the
+  button on tablet and phones) is one large square video print (column
+  `clamp(360px,29vw,430px)`, so on desktop the headline mostly stacks on
+  three lines; up to 420px when it drops below), centred vertically on the
+  text block from the h1 to the button («Ver proyectos» hangs under it,
+  outside the box, so it doesn't shift that centre), that plays the three
+  demos in turn (BioCultura, Signature
+  recognition, APCoatings) and starts after the page's `load`, so it never
+  competes with the painting or the headline. On page load the first
+  demo skips its title card (`INICIO`, through a `#t=` fragment): a second
+  headline in the video would fight the h1 right then. Every change of demo
+  (when one ends or a tick is chosen) starts from 0, title card included.
+  Each cover is the `INICIO` frame, the first view of the app,
+  `<id>-<es|en>-portada.webp` (~10–40kB, ffmpeg at the `INICIO` second),
+  never the large Casos screenshot. Inside the video, near its bottom
+  centre, a small translucent slip (`rgba(255,253,248,0.72)` with a
+  `rgba(214,207,191,0.7)` hairline, no blur, no shadow) holds one 28px
+  brush tick per demo, the current one in brand. No project name: it made
+  the slip long. Each tick is a button (a group «Elegir demo», each named
+  after its project, `aria-current` on the one playing), 40×28px with an
+  `after` that stretches its hit area to 44px tall. Choosing a demo starts
+  it, even if paused, because it is the visitor's own gesture.
+  The whole print is the pause button (a real `<button>` whose name is
+  «Pausar vídeo» / «Reproducir vídeo», described by the demo's
+  `videoLabel`), a `#FFFDF8` 6px frame with a 10px corner, so the video
+  inside is rounded at 4px, concentric with it; a 48px square of the same translucent paper with the
+  brush play/pause icon shows in its centre when paused and on hover or
+  focus while playing. The `<video>`s are `aria-hidden` and
+  `tabIndex={-1}` (Chrome would otherwise stop on each). Under it,
+  centred, a text link «Ver proyectos» opens the demo being shown in Casos.
 - **Reviews (`Opiniones`):** the real Google reviews, copied by hand into
   `src/lib/reviews.ts` (rating, count, author, date) and the dictionaries
   (the words, exactly as on Google; translated and marked as such in `en`).
@@ -225,17 +259,17 @@ Reuse these before inventing new ones.
 ## Motion
 
 - **One orchestrated moment.** The hero text settles in once (CSS
-  `animate-fade-up`, the headline's brush underline, the result slips); the
-  painting itself is still. Other sections use at most the existing `Reveal`
+  `animate-fade-up`, the headline's brush underline, the demo print); the
+  painting itself is still, and the demo print is the hero's only motion. Other sections use at most the existing `Reveal`
   fade. Don't add
   entrance animations to every element or hover effects to every card.
-- **Ambient motion is slow and natural:** a flock crossing the hero's sky
-  every ~46s (CSS only, no JS), a carousel drifting at ~28px/s. Nothing pulses,
-  glows or follows the cursor.
+- **Ambient motion is slow and natural:** a carousel drifting at ~28px/s.
+  Nothing pulses, glows or follows the cursor. Don't add ambient motion to
+  the hero (the flock of birds was removed so nothing competes with the
+  demo print).
 - **Animate `transform` and `opacity` only.** Anything that repaints per
   frame (mask-position, clip-path, SVG attributes, filters) makes the page
-  stutter. Each bird wing is its own `<svg>` so its flap is a compositor
-  transform.
+  stutter.
 - **Scroll-linked motion goes through Motion's accelerated path:**
   `useScroll({ target, offset })` with a preset offset, then
   `useTransform(progress, [0, 1], [...])` into `opacity` or a `transform`
@@ -248,8 +282,8 @@ Reuse these before inventing new ones.
 - **No loading screen.** The hero is server HTML, CSS and a small image, so
   the page shows as soon as it arrives: no cover, no wait for fonts or
   hydration. The hero stays a server component; only its interactive bits
-  (`MobileNavigation`, `LanguageSwitcher`, the tablet strip in
-  `HeroResults`) hydrate. Don't add JS-driven hero motion or parallax, and
+  (`MobileNavigation`, `LanguageSwitcher`, the demo print in `HeroDemo`)
+  hydrate. Don't add JS-driven hero motion or parallax, and
   don't reintroduce a loader. `/` hides its language picker with
   `data-redirect` while it redirects (plain paper, no animation; the picker
   shows after 4 s if the navigation never happens).
@@ -268,8 +302,9 @@ Reuse these before inventing new ones.
   `motion-reduce:transform-none!`.
 - **Auto-moving content pauses** on hover, touch and focus, and clones are
   `aria-hidden` and `inert`.
-- **Demo videos** play muted and looped, one at a time and only while on
-  screen, with a visible «Pausar vídeo» button. With reduced motion they
+- **Demo videos** play muted, one at a time and only while on screen, and
+  can always be paused: in Casos they loop, with a visible «Pausar vídeo»
+  button; in the hero they play in turn and the print itself is the button. With reduced motion they
   don't autoplay: the cover shows with «Reproducir vídeo». Opening another
   case settles its print in with `animate-print-in`, an answer to the click
   and not an entrance.
@@ -306,7 +341,7 @@ Reuse these before inventing new ones.
 - Typography per language: curly apostrophes (’), a non-breaking space
   between a number and its unit (`24\u00a0h`).
 - Plain, direct, from the client's point of view ("Cuéntame tu caso", "Ver
-  casos de éxito"). CTAs say what happens.
+  proyectos"). CTAs say what happens.
 - One job per text element. Before adding a line, ask whether removing it
   would lose anything. If not, leave it out.
 - No arrows appended to button text, no "WORD — fragment" labels, no middle

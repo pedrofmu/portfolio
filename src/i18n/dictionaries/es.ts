@@ -49,20 +49,9 @@ export const es = {
     title: { start: "Software certificado", highlight: "por personas", end: "" },
     lead: "Herramientas a medida para tu pyme, con precios más competitivos gracias a la IA y con alguien que responde de ellas: calidad, legalidad, copias y mantenimiento.",
     primary: "Cuéntame tu caso",
-    secondary: "Ver casos de éxito",
-    resultsLabel: "Resultados de proyectos recientes",
-    resultPrefix: "Caso de éxito:",
-    results: {
-      biocultura: {
-        title: "Toda la gestión del evento en un solo sitio",
-        project: "Intranet BioCultura",
-      },
-      "signature-recognition": {
-        title: "Firmas comprobadas desde una foto",
-        project: "Signature recognition",
-      },
-      apcoatings: { title: "Nuevos leads desde el chatbot", project: "APCoatings" },
-    },
+    demoLabel: "Demos de proyectos recientes",
+    seeProjects: "Ver proyectos",
+    demoPick: "Elegir demo",
   },
   servicios: {
     title: "Servicios",

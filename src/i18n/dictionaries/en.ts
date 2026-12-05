@@ -34,20 +34,9 @@ export const en: Dictionary = {
     title: { start: "Software certified", highlight: "by people", end: "" },
     lead: "Custom tools at more competitive prices thanks to AI, with someone who answers for them: quality, compliance, backups and maintenance. Remotely from Spain, on European time.",
     primary: "Tell me about your project",
-    secondary: "See case studies",
-    resultsLabel: "Results from recent projects",
-    resultPrefix: "Case study:",
-    results: {
-      biocultura: {
-        title: "All event management in one place",
-        project: "BioCultura intranet",
-      },
-      "signature-recognition": {
-        title: "Signatures checked from a photo",
-        project: "Signature recognition",
-      },
-      apcoatings: { title: "New leads from the chatbot", project: "APCoatings" },
-    },
+    demoLabel: "Demos of recent projects",
+    seeProjects: "See projects",
+    demoPick: "Choose a demo",
   },
   servicios: {
     title: "Services",

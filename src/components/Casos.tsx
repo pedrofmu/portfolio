@@ -28,7 +28,7 @@ const suscribirReducir = (onChange: () => void) => {
 
 /** Como `useReducedMotion`, pero hidrata con `false`, igual que el HTML del
  * servidor, y se corrige justo después: de ello depende el texto del botón. */
-function useReducirMovimiento() {
+export function useReducirMovimiento() {
   return useSyncExternalStore(
     suscribirReducir,
     () => window.matchMedia(REDUCIR_MOVIMIENTO).matches,
@@ -81,7 +81,37 @@ const casos: Caso[] = [
  * Demo sin sonido, cuadrada, en `public/assets/casos/`. Hay una por idioma de
  * grabación (`<id>-es.mp4`, `<id>-en.mp4`) porque los rótulos van en el vídeo.
  */
-const videoSrc = (id: CasoId, lang: Locale) => `/assets/casos/${id}-${VIDEO_LOCALE[lang]}.mp4`;
+export const videoSrc = (id: CasoId, lang: Locale) =>
+  `/assets/casos/${id}-${VIDEO_LOCALE[lang]}.mp4`;
+
+/** Primer rótulo de la demo (`<id>-<idioma>-portada.webp`, ~10–50 kB): la
+ * portada del hero, que no puede cargar las capturas grandes de Casos. */
+export const videoPoster = (id: CasoId, lang: Locale) =>
+  `/assets/casos/${id}-${VIDEO_LOCALE[lang]}-portada.webp`;
+
+/** Icono a pincel del botón del vídeo: dos trazos (pausar) o un triángulo (reproducir). */
+export function PlayPauseIcon({ playing }: { playing: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      {playing ? (
+        <path
+          d="M6.6 4.4c.3 3.8.2 7.4-.2 11.1M13.5 4.1c.3 3.9.3 7.7-.1 11.5"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+      ) : (
+        <path
+          d="M6.2 4.2c3.3 1.6 6.3 3.6 8.6 5.9-2.4 2.1-5.3 3.9-8.4 5.6-.4-3.8-.5-7.6-.2-11.5Z"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
+    </svg>
+  );
+}
 
 function Chevron({ className = "" }: { className?: string }) {
   return (
@@ -195,24 +225,7 @@ function CasoVideo({ caso, src, label, t, activo }: CasoVideoProps) {
         onClick={alternar}
         className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-[14.5px] font-semibold text-ink-soft transition-colors duration-200 hover:text-green"
       >
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          {quiere ? (
-            <path
-              d="M6.6 4.4c.3 3.8.2 7.4-.2 11.1M13.5 4.1c.3 3.9.3 7.7-.1 11.5"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-            />
-          ) : (
-            <path
-              d="M6.2 4.2c3.3 1.6 6.3 3.6 8.6 5.9-2.4 2.1-5.3 3.9-8.4 5.6-.4-3.8-.5-7.6-.2-11.5Z"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          )}
-        </svg>
+        <PlayPauseIcon playing={quiere} />
         {quiere ? t.pause : t.play}
       </button>
     </figure>
