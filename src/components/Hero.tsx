@@ -5,6 +5,7 @@ import HeroDemo, { type HeroDemoTextos } from "./HeroDemo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { SECTION_IDS } from "./sections";
 import MobileNavigation from "./MobileNavigation";
+import { InkButtonLabel } from "./ui";
 
 /** Retraso de `animate-fade-up`. La entrada va con CSS: arranca en cuanto se
  * pinta el HTML, sin esperar a que cargue el JS. */
@@ -128,9 +129,9 @@ export default function Hero({ lang, t, nav, casos }: HeroProps) {
           >
             <a
               href="#contacto"
-              className="inline-flex items-center justify-center rounded-[13px] bg-brand px-7 py-[15px] text-[16px] font-bold text-cream no-underline shadow-[0_12px_30px_rgba(15,114,99,0.2)] transition duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:text-cream max-[620px]:flex-[1_1_140px] max-[620px]:px-3.5 max-[620px]:whitespace-nowrap max-[620px]:py-[14px] max-[620px]:text-[15px]"
+              className="inline-flex items-center justify-center rounded-[13px] bg-brand px-7 py-[15px] text-[16px] font-bold text-cream no-underline shadow-[0_12px_30px_rgba(15,114,99,0.2)] ink-button hover:text-cream max-[620px]:flex-[1_1_140px] max-[620px]:px-3.5 max-[620px]:whitespace-nowrap max-[620px]:py-[14px] max-[620px]:text-[15px]"
             >
-              {t.primary}
+              <InkButtonLabel>{t.primary}</InkButtonLabel>
             </a>
           </div>
         </div>

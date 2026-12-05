@@ -1,7 +1,7 @@
 import type { Dictionary } from "../i18n";
 import CasoLink from "./CasoLink";
 import ServicioIcon from "./ServicioIcon";
-import { Section, containerClass } from "./ui";
+import { InkLabel, Section, containerClass } from "./ui";
 
 export default function Servicios({ t }: { t: Dictionary["servicios"] }) {
   return (
@@ -46,9 +46,9 @@ export default function Servicios({ t }: { t: Dictionary["servicios"] }) {
                       {service.caso && (
                         <CasoLink
                           caso={service.caso.id}
-                          className="mt-0.5 inline-flex min-h-11 items-center text-[15px] font-semibold text-green underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-green-dark hover:decoration-current"
+                          className="mt-0.5 inline-flex min-h-11 items-center text-[15px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
                         >
-                          {service.caso.label}
+                          <InkLabel arrow="internal">{service.caso.label}</InkLabel>
                         </CasoLink>
                       )}
                     </div>

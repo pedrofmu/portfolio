@@ -10,6 +10,7 @@ import {
 } from "../i18n/config";
 import { getDictionary } from "../i18n";
 import { SITE } from "../lib/site";
+import { InkButtonLabel } from "../components/ui";
 
 /**
  * 404 de todo el sitio (GitHub Pages sirve `404.html` para cualquier ruta que
@@ -64,9 +65,9 @@ export default function GlobalNotFound() {
                 <p className="mt-5 text-[17px] leading-[1.6] text-[#4F5852]">{t.body}</p>
                 <a
                   href={localePath(locale)}
-                  className="mt-8 inline-flex items-center justify-center rounded-[13px] bg-brand px-7 py-[15px] text-[16px] font-bold text-cream no-underline shadow-[0_12px_30px_rgba(15,114,99,0.2)] transition duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:text-cream"
+                  className="mt-8 inline-flex items-center justify-center rounded-[13px] bg-brand px-7 py-[15px] text-[16px] font-bold text-cream no-underline shadow-[0_12px_30px_rgba(15,114,99,0.2)] ink-button hover:text-cream"
                 >
-                  {t.cta}
+                  <InkButtonLabel>{t.cta}</InkButtonLabel>
                 </a>
               </div>
             </main>

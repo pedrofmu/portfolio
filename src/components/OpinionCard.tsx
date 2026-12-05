@@ -97,9 +97,9 @@ export default function OpinionCard({
         aria-controls={quoteId}
         aria-expanded={expanded}
         onClick={() => setExpanded((v) => !v)}
-        className="mt-[6px] min-h-[38px] cursor-pointer self-start border-0 bg-transparent py-[6px] text-[14px] font-semibold text-green underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-green-dark hover:decoration-current"
+        className="mt-[6px] min-h-[38px] cursor-pointer self-start border-0 bg-transparent py-[6px] text-[14px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
       >
-        <span>{expanded ? less : more}</span>
+        <span className="ink-link-label">{expanded ? less : more}</span>
         <span className="sr-only">
           {toggleSuffix} {author}
         </span>

@@ -42,6 +42,11 @@
   --animate-brush: brush 0.6s cubic-bezier(0.22, 0.61, 0.21, 1) 0.3s both;
   /* Lámina de Casos: se posa sobre el papel al abrir otro caso. */
   --animate-print-in: printIn 0.45s cubic-bezier(0.22, 0.61, 0.21, 1) both;
+  /* Texto de un caso al abrirlo: solo opacidad (un `transform` haría del
+     panel el bloque contenedor de la lámina, que va en `absolute`). */
+  --animate-fade-in: fadeIn 0.35s cubic-bezier(0.22, 0.61, 0.21, 1) both;
+  /* Fichas de menú (idioma, ☰): caen un poco desde su esquina al abrirse. */
+  --animate-menu-in: menuIn 0.18s cubic-bezier(0.22, 0.61, 0.21, 1) both;
 }
 
 /* `/` mientras redirige al idioma (lo pone su script): solo el papel, para
@@ -148,6 +153,195 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+@layer components {
+  /* Botón primario: al pasar el ratón (o con el foco del teclado), una mancha
+     de tinta más oscura se extiende desde el centro, como una gota en el
+     papel; al irse, se desvanece. Al pulsar, el botón cede un poco. Solo
+     `transform`, `scale` y `opacity`. La tinta es `--ink` (por defecto
+     `brand-dark`, el mismo tono que tenía el hover). El círculo mide 1,5
+     veces el ancho del botón, así que a escala 1 cubre hasta las esquinas. */
+  .ink-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition:
+      scale 160ms cubic-bezier(0.22, 0.61, 0.21, 1),
+      color 200ms ease-out;
+  }
+  .ink-button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: 150%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ink, var(--color-brand-dark));
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+    /* Al salir: se desvanece y, ya invisible, vuelve a encogerse. */
+    transition:
+      opacity 280ms ease-out,
+      transform 0s linear 280ms;
+    pointer-events: none;
+  }
+  .ink-button:focus-visible::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    transition:
+      opacity 160ms ease-out,
+      transform 600ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  @media (hover: hover) {
+    .ink-button:hover::before {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      transition:
+        opacity 160ms ease-out,
+        transform 600ms cubic-bezier(0.19, 1, 0.22, 1);
+    }
+  }
+  .ink-button:active {
+    scale: 0.97;
+  }
+  /* Sin tinta: el botón crema de Contacto está sobre la sección verde, y la
+     mancha (verde) lo fundiría con el fondo. Conserva las flechas y la
+     pulsación. */
+  .ink-button-plain::before {
+    content: none;
+  }
+
+  /* Cruce de flechas (`InkButtonLabel`): solo con ratón. En reposo el texto
+     va 12 px a la izquierda y la flecha de salida a la derecha; al pasar, el
+     texto va 12 px a la derecha, entra la otra flecha y la primera sale por
+     el borde (el botón recorta con `overflow: hidden`). Pide un relleno
+     lateral de al menos 26 px. */
+  .ink-button-arrow {
+    display: none;
+  }
+  @media (hover: hover) {
+    .ink-button-arrow {
+      display: block;
+      position: absolute;
+      top: calc(50% - 5.4px);
+      pointer-events: none;
+      transition: transform 600ms cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .ink-button-arrow-in {
+      left: 16px;
+      transform: translateX(-44px);
+    }
+    .ink-button-arrow-out {
+      right: 16px;
+    }
+    .ink-button-label {
+      transform: translateX(-12px);
+      transition: transform 600ms cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .ink-button:is(:hover, :focus-visible) .ink-button-arrow-in {
+      transform: none;
+    }
+    .ink-button:is(:hover, :focus-visible) .ink-button-arrow-out {
+      transform: translateX(44px);
+    }
+    .ink-button:is(:hover, :focus-visible) .ink-button-label {
+      transform: translateX(12px);
+    }
+  }
+
+  /* Selector de demo del hero (`HeroDemo`): con ratón, solo al pasar por la
+     lámina o al llegar con el teclado. En pantallas táctiles no hay hover y
+     se queda siempre visible, o no habría forma de elegir demo. Con
+     `:has(:focus-visible)` y no `:focus-within`: un clic con el ratón en la
+     lámina no lo deja fijo. */
+  @media (hover: hover) {
+    .hero-demo-picker {
+      opacity: 0;
+      transition: opacity 200ms ease-out;
+    }
+    .hero-demo:hover .hero-demo-picker,
+    .hero-demo:has(:focus-visible) .hero-demo-picker {
+      opacity: 1;
+    }
+  }
+
+  /* Enlace de texto: el subrayado se traza de izquierda a derecha al pasar el
+     ratón y se retira por la derecha al salir. Va en la etiqueta
+     (`InkLabel`), no en el enlace, para que mida lo que el texto aunque el
+     enlace tenga 44 px de alto. Los internos llevan una flecha a pincel que
+     aparece con él; los externos, la ↗ que se desplaza en diagonal. */
+  .ink-link,
+  .ink-link-label {
+    position: relative;
+  }
+  .ink-link-label::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.12em;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+  }
+  /* Fuera del flujo: no ocupa sitio ni descentra un enlace centrado. */
+  .ink-link-arrow {
+    position: absolute;
+    top: calc(50% - 5px);
+    left: calc(100% + 6px);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition:
+      opacity 200ms ease-out,
+      transform 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .ink-link-external {
+    transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .ink-link:focus-visible .ink-link-label::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .ink-link:focus-visible .ink-link-arrow {
+    opacity: 1;
+    transform: none;
+  }
+  .ink-link:focus-visible .ink-link-external {
+    transform: translate(2px, -2px);
+  }
+  @media (hover: hover) {
+    .ink-link:hover .ink-link-label::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .ink-link:hover .ink-link-arrow {
+      opacity: 1;
+      transform: none;
+    }
+    .ink-link:hover .ink-link-external {
+      transform: translate(2px, -2px);
+    }
   }
 }
 

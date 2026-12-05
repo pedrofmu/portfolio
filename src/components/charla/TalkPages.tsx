@@ -1,7 +1,7 @@
 import Blocks from "./Blocks";
 import Rich, { linkClass } from "./Rich";
 import TalkShell from "./TalkShell";
-import { Section, SectionHeading, containerClass } from "../ui";
+import { InkButtonLabel, Section, SectionHeading, containerClass } from "../ui";
 import { ridgeFrame, ridgePoints, toPath, type RidgeShape } from "../../lib/inkRidge";
 import { SITE } from "../../lib/site";
 import { localePath, type Locale } from "../../i18n/config";
@@ -82,15 +82,15 @@ function CtaButtons({ lang, center = false }: { lang: Locale; center?: boolean }
       <div className={`flex flex-wrap gap-3 max-[620px]:flex-col ${center ? "justify-center" : ""}`}>
         <a
           href={`mailto:${SITE.email}`}
-          className="inline-flex items-center justify-center rounded-[13px] bg-brand px-7 py-[15px] text-[16px] font-bold whitespace-nowrap text-cream no-underline shadow-[0_12px_30px_rgba(15,114,99,0.2)] transition duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:text-cream"
+          className="inline-flex items-center justify-center rounded-[13px] bg-brand px-7 py-[15px] text-[16px] font-bold whitespace-nowrap text-cream no-underline shadow-[0_12px_30px_rgba(15,114,99,0.2)] ink-button hover:text-cream"
         >
-          {t.ui.emailCta}
+          <InkButtonLabel>{t.ui.emailCta}</InkButtonLabel>
         </a>
         <a
           href={`https://wa.me/${SITE.phone.replace(/\D/g, "")}`}
           target="_blank"
           rel="noopener"
-          className="inline-flex items-center justify-center rounded-[13px] border border-[#CBC4B4] bg-cream/70 px-7 py-[15px] text-[16px] font-bold whitespace-nowrap text-charcoal no-underline transition duration-200 hover:-translate-y-0.5 hover:border-brand hover:text-brand"
+          className="inline-flex items-center justify-center rounded-[13px] border border-[#CBC4B4] bg-cream/70 px-7 py-[15px] text-[16px] font-bold whitespace-nowrap text-charcoal no-underline transition duration-200 hover:border-brand hover:text-brand active:scale-[0.97]"
         >
           {t.ui.whatsappCta}
           <span className="sr-only"> {newTab}</span>

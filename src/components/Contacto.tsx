@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import Reveal from "./Reveal";
+import { InkButtonLabel } from "./ui";
 import { ridgeFrame, ridgePoints, toPath, type RidgeShape } from "../lib/inkRidge";
 import { SITE } from "../lib/site";
 import { LOCALES, LOCALE_NAMES, type Locale } from "../i18n/config";
@@ -91,15 +92,17 @@ export default function Contacto({ lang, t, newTab }: ContactoProps) {
         >
           <a
             href={`mailto:${SITE.email}`}
-            className="inline-flex items-center gap-[10px] rounded-[13px] bg-cream px-[26px] py-[15px] text-[16px] font-bold text-brand-dark no-underline transition-transform duration-200 hover:-translate-y-0.5 hover:text-brand-dark max-[620px]:justify-center"
+            className="inline-flex items-center gap-[10px] rounded-[13px] bg-cream px-[26px] py-[15px] text-[16px] font-bold text-brand-dark no-underline ink-button ink-button-plain hover:text-brand-dark max-[620px]:justify-center"
           >
-            {t.email} {SITE.email}
+            <InkButtonLabel>
+              {t.email} {SITE.email}
+            </InkButtonLabel>
           </a>
           <a
             href="https://wa.me/34673314676"
             target="_blank"
             rel="noopener"
-            className="inline-flex items-center gap-[10px] rounded-[13px] border-[1.5px] border-[rgba(251,248,242,0.55)] bg-transparent px-[26px] py-[15px] text-[16px] font-bold text-cream no-underline transition duration-200 hover:-translate-y-0.5 hover:border-cream hover:text-cream max-[620px]:justify-center"
+            className="inline-flex items-center gap-[10px] rounded-[13px] border-[1.5px] border-[rgba(251,248,242,0.55)] bg-transparent px-[26px] py-[15px] text-[16px] font-bold text-cream no-underline transition duration-200 hover:border-cream hover:text-cream active:scale-[0.97] max-[620px]:justify-center"
           >
             WhatsApp
             <span className="sr-only"> {newTab}</span>

@@ -66,6 +66,76 @@ export function ExternalArrow({ className = "" }: { className?: string }) {
   );
 }
 
+/**
+ * Flecha a pincel: un trazo algo curvo y una punta desigual. La usan los
+ * enlaces internos (`.ink-link-arrow`) y los botones primarios
+ * (`.ink-button-arrow`).
+ */
+function BrushArrow({ className, width = 14 }: { className: string; width?: number }) {
+  return (
+    <svg
+      width={width}
+      height={(width * 10) / 14}
+      viewBox="0 0 14 10"
+      fill="none"
+      aria-hidden="true"
+      className={`shrink-0 ${className}`}
+    >
+      <path
+        d="M1.2 5.5c3.4-.6 7-.7 10.9-.4"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+      <path
+        d="M8.4 1.6c1.5 1.1 2.7 2.2 3.8 3.5-1.2 1.2-2.4 2.3-3.9 3.3"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+type InkLabelProps = {
+  children: ReactNode;
+  /** `internal`: flecha a pincel al pasar el ratón; `external`: la ↗. */
+  arrow?: "internal" | "external";
+};
+
+/**
+ * Texto de un enlace con el subrayado que se traza al pasar el ratón. El
+ * enlace (o botón) lleva la clase `ink-link`; las dos clases viven en
+ * `globals.css`.
+ */
+export function InkLabel({ children, arrow }: InkLabelProps) {
+  return (
+    <>
+      <span className="ink-link-label">{children}</span>
+      {arrow === "internal" ? <BrushArrow className="ink-link-arrow" /> : null}
+      {arrow === "external" ? <ExternalArrow className="ink-link-external shrink-0" /> : null}
+    </>
+  );
+}
+
+/**
+ * Texto de un botón primario grande (`ink-button`) con el cruce de flechas:
+ * en reposo, una flecha a pincel a la derecha; al pasar el ratón entra otra
+ * por la izquierda, el texto se desplaza y la de la derecha sale. Solo con
+ * ratón (en táctil no hay flechas). No va en los botones compactos de la
+ * barra superior y del menú: no hay sitio.
+ */
+export function InkButtonLabel({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <BrushArrow className="ink-button-arrow ink-button-arrow-in" width={15} />
+      <span className="ink-button-label">{children}</span>
+      <BrushArrow className="ink-button-arrow ink-button-arrow-out" width={15} />
+    </>
+  );
+}
+
 type SectionHeadingProps = {
   title: string;
   titleId?: string;

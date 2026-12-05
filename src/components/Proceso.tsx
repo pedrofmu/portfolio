@@ -1,5 +1,5 @@
 import type { Dictionary } from "../i18n";
-import { containerClass } from "./ui";
+import { InkLabel, containerClass } from "./ui";
 
 export default function Proceso({ t }: { t: Dictionary["proceso"] }) {
   return (
@@ -23,9 +23,9 @@ export default function Proceso({ t }: { t: Dictionary["proceso"] }) {
           </p>
           <a
             href="#contacto"
-            className="mt-6 inline-flex min-h-11 items-center text-[17px] font-semibold text-green underline decoration-green/40 decoration-2 underline-offset-[6px] transition-colors duration-200 hover:text-green-dark hover:decoration-green-dark active:translate-y-px"
+            className="mt-6 inline-flex min-h-11 items-center text-[17px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
           >
-            {t.cta}
+            <InkLabel arrow="internal">{t.cta}</InkLabel>
           </a>
         </div>
 

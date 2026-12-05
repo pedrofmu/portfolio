@@ -108,14 +108,40 @@ Reuse these before inventing new ones.
   `green-wash` band, which clashes with washi and disappears on mist. Talk pages still
   alternate `paper` and `white` (= sheet `#FFFDF8`).
 - **Buttons:** primary = `bg-brand text-cream rounded-[13px] px-7 py-[15px]
-  font-bold` with a `shadow-[0_12px_30px_rgba(15,114,99,0.2)]` and
-  `hover:-translate-y-0.5 hover:bg-brand-dark`. Secondary = `border
-  border-[#CBC4B4] bg-cream/70` with brand on hover. On green backgrounds,
-  invert: cream fill, or a cream outline at 55% opacity.
-- **Text links:** `text-green font-semibold`, underline appears on hover
-  (`decoration-transparent → decoration-current`). External links use
-  `ExternalArrow` plus an sr-only `newTab` from the dictionary ("(se abre en
-  una pestaña nueva)").
+  font-bold` with a `shadow-[0_12px_30px_rgba(15,114,99,0.2)]` and the
+  `ink-button` class (`globals.css`): on hover or keyboard focus a drop of
+  darker ink (`--ink`, default `brand-dark`) spreads from the centre and
+  fills the button (`scale`, ~600ms, no bounce); on leaving it fades out. On
+  press it gives way (`scale: 0.97`). No lift. Every primary uses it (hero,
+  TopBar, mobile menu, 404, talk pages). On green, the cream email button in
+  Contacto takes `ink-button-plain` instead: no ink and no colour change
+  (green ink would melt it into the section), only the arrow swap and the
+  press.
+  The full-size primaries (hero, Contacto email, 404, talk pages) wrap their
+  text in `InkButtonLabel` for the arrow swap: at rest a brush arrow sits
+  right of the text; on hover or focus a second one slides in from the left,
+  the text shifts 12px right and the first leaves through the edge
+  (`transform`, 600ms, no bounce). Only with a mouse: on touch screens there
+  are no arrows. Not in the compact TopBar and mobile-menu buttons (no
+  room). It needs at least 26px of side padding.
+  Secondary = `border border-[#CBC4B4] bg-cream/70` with brand on hover and
+  `active:scale-[0.97]`, no lift. On green backgrounds, invert: cream fill,
+  or a cream outline at 55% opacity. Icon buttons (☰, carousel arrows) give
+  way a little more on press (`active:scale-[0.94]`).
+- **Text links:** `text-green font-semibold no-underline` with the
+  `ink-link` class and the text inside `InkLabel` (`ui.tsx`): on hover or
+  focus a 1.5px underline is drawn left to right under the text and leaves
+  to the right (`scaleX`, 320ms). Internal links that take you somewhere on
+  the page («Ver proyectos», a service's case, Proceso's CTA) use
+  `arrow="internal"`: a brush arrow → that appears beside the text on hover,
+  out of the flow so it never shifts a centred link. External links use
+  `arrow="external"` (`ExternalArrow`, which nudges diagonally) plus an
+  sr-only `newTab` from the dictionary ("(se abre en una pestaña nueva)").
+  Links that change state or language («Leer más», footer languages) and
+  footer contact links get the underline only (a bare `ink-link-label`
+  span). Not in the top nav, which only changes colour. Links inside
+  running text (talk pages' `Rich`) keep the native underline: the drawn
+  one can't follow a wrapped line.
 - **Language switcher (`LanguageSwitcher`):** discreet, never a flag or a
   code. The current language's own name (sentence case, `#5E6B64`, 14px
   semibold) plus a brush chevron, 44px tall, sitting before the ☰ button on
@@ -221,7 +247,9 @@ Reuse these before inventing new ones.
   centre, a small translucent slip (`rgba(255,253,248,0.72)` with a
   `rgba(214,207,191,0.7)` hairline, no blur, no shadow) holds one 28px
   brush tick per demo, the current one in brand. No project name: it made
-  the slip long. Each tick is a button (a group «Elegir demo», each named
+  the slip long. With a mouse the slip only shows while hovering the print
+  or when a keyboard focus is inside it (`.hero-demo-picker`, a 200ms
+  fade); on touch screens, which have no hover, it is always visible. Each tick is a button (a group «Elegir demo», each named
   after its project, `aria-current` on the one playing), 40×28px with an
   `after` that stretches its hit area to 44px tall. Choosing a demo starts
   it, even if paused, because it is the visitor's own gesture.
@@ -300,6 +328,13 @@ Reuse these before inventing new ones.
   on the first client render, so hydration fails. Scroll-linked transforms
   always pass the same `style` and are switched off in CSS with
   `motion-reduce:transform-none!`.
+- **Answers to the visitor:** primary buttons fill with ink, text links
+  draw their underline, buttons give way on press, menus (language, ☰)
+  drop in from their corner (`animate-menu-in`, 180ms) and a case's text
+  fades in when it opens (`animate-fade-in`, opacity only: a transform would
+  make the panel the containing block of the absolute print). The TopBar
+  slides in in 0.3s with a static shadow (it hides far enough up that the
+  shadow never peeks in).
 - **Auto-moving content pauses** on hover, touch and focus, and clones are
   `aria-hidden` and `inert`.
 - **Demo videos** play muted, one at a time and only while on screen, and
@@ -345,7 +380,9 @@ Reuse these before inventing new ones.
 - One job per text element. Before adding a line, ask whether removing it
   would lose anything. If not, leave it out.
 - No arrows appended to button text, no "WORD — fragment" labels, no middle
-  dot meta strings for decoration.
+  dot meta strings for decoration. The exceptions are the brush arrows of
+  internal text links and of the full-size primary buttons (see Buttons and
+  Text links): they are marks, not part of the copy.
 
 ## Layout and responsiveness
 

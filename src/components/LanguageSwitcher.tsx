@@ -59,7 +59,7 @@ export default function LanguageSwitcher({ lang, label, hrefs }: LanguageSwitche
       {open ? (
         <ul
           id={listId}
-          className="absolute top-[calc(100%+8px)] right-0 z-50 m-0 w-44 list-none rounded-[8px] border border-[#D6CFBF] bg-cream p-2 shadow-soft"
+          className="animate-menu-in absolute top-[calc(100%+8px)] right-0 z-50 m-0 w-44 origin-top-right list-none rounded-[8px] border border-[#D6CFBF] bg-cream p-2 shadow-soft"
         >
           {LOCALES.map((locale) => (
             <li key={locale}>

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Dictionary } from "../i18n";
 import Reveal from "./Reveal";
-import { ExternalArrow, Section, containerClass } from "./ui";
+import { InkLabel, Section, containerClass } from "./ui";
 import retrato from "../../public/assets/pedro-fernandez.webp";
 
 type SobreMiProps = {
@@ -46,10 +46,9 @@ export default function SobreMi({ t, newTab }: SobreMiProps) {
             href="https://www.linkedin.com/in/pedro-fern%C3%A1ndez-mu%C3%B1oz-4148a9287/"
             target="_blank"
             rel="noopener"
-            className="group inline-flex items-center gap-[6px] text-[15px] font-semibold text-green underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-green-dark hover:decoration-current"
+            className="inline-flex items-center gap-[6px] text-[15px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
           >
-            LinkedIn
-            <ExternalArrow className="group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
+            <InkLabel arrow="external">LinkedIn</InkLabel>
             <span className="sr-only"> {newTab}</span>
           </a>
         </div>

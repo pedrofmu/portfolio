@@ -4,7 +4,7 @@ import { GOOGLE_REVIEWS } from "../lib/reviews";
 import { SITE } from "../lib/site";
 import OpinionCard from "./OpinionCard";
 import Reveal from "./Reveal";
-import { ExternalArrow, Section, SectionHeading, containerClass } from "./ui";
+import { InkLabel, Section, SectionHeading, containerClass } from "./ui";
 
 type OpinionesProps = {
   lang: Locale;
@@ -85,10 +85,9 @@ export default function Opiniones({ lang, t, newTab }: OpinionesProps) {
                   href={SITE.googleBusinessProfile}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex min-h-11 items-center gap-[6px] text-[15px] font-semibold text-green underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-green-dark hover:decoration-current"
+                  className="inline-flex min-h-11 items-center gap-[6px] text-[15px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
                 >
-                  {t.profileLink}
-                  <ExternalArrow className="group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
+                  <InkLabel arrow="external">{t.profileLink}</InkLabel>
                   <span className="sr-only"> {newTab}</span>
                 </a>
               ) : null}

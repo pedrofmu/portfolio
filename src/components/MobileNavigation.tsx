@@ -21,7 +21,7 @@ export default function MobileNavigation({ t }: { t: Dictionary["nav"] }) {
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((isOpen) => !isOpen)}
-        className="grid h-11 w-11 cursor-pointer place-items-center rounded-[12px] border border-[#CBC4B4] bg-cream/80 text-charcoal shadow-[0_1px_0_rgba(36,49,44,0.05)] transition-colors duration-200 hover:border-brand hover:text-brand aria-expanded:border-brand aria-expanded:text-brand"
+        className="grid h-11 w-11 cursor-pointer place-items-center rounded-[12px] border border-[#CBC4B4] bg-cream/80 text-charcoal shadow-[0_1px_0_rgba(36,49,44,0.05)] transition-[color,border-color,scale] duration-200 hover:border-brand hover:text-brand active:scale-[0.94] aria-expanded:border-brand aria-expanded:text-brand"
       >
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           {open ? (
@@ -44,7 +44,7 @@ export default function MobileNavigation({ t }: { t: Dictionary["nav"] }) {
         <nav
           id={menuId}
           aria-label={t.label}
-          className="absolute top-[calc(100%+8px)] right-0 z-50 max-h-[calc(100svh-78px)] w-[min(20rem,calc(100vw-40px))] overflow-y-auto rounded-[8px] border border-[#D6CFBF] bg-cream p-2 shadow-soft"
+          className="animate-menu-in absolute top-[calc(100%+8px)] right-0 z-50 origin-top-right max-h-[calc(100svh-78px)] w-[min(20rem,calc(100vw-40px))] overflow-y-auto rounded-[8px] border border-[#D6CFBF] bg-cream p-2 shadow-soft"
         >
           <div className="flex flex-col">
             {SECTION_IDS.map((id) => (
@@ -61,7 +61,7 @@ export default function MobileNavigation({ t }: { t: Dictionary["nav"] }) {
           <a
             href="#contacto"
             onClick={() => setOpen(false)}
-            className="mt-2 flex min-h-11 items-center justify-center rounded-[10px] bg-brand px-4 text-[15px] font-bold text-cream no-underline transition-colors duration-200 hover:bg-brand-dark hover:text-cream"
+            className="mt-2 flex min-h-11 items-center justify-center rounded-[10px] bg-brand px-4 text-[15px] font-bold text-cream no-underline ink-button hover:text-cream"
           >
             {t.cta}
           </a>

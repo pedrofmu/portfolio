@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import type { Locale } from "../i18n/config";
 import CasoLink from "./CasoLink";
+import { InkLabel } from "./ui";
 import { PlayPauseIcon, useReducirMovimiento, videoPoster, videoSrc, type CasoId } from "./Casos";
 
 /** Demos del hero, en el orden en que se reproducen. */
@@ -133,7 +134,7 @@ export default function HeroDemo({ lang, t }: { lang: Locale; t: HeroDemoTextos 
       aria-label={t.label}
       className="relative w-full justify-self-end max-[900px]:mt-2 max-[900px]:max-w-[420px] max-[900px]:justify-self-start"
     >
-      <div ref={figureRef} className="relative -rotate-1 max-[620px]:-rotate-[0.6deg]">
+      <div ref={figureRef} className="hero-demo relative -rotate-1 max-[620px]:-rotate-[0.6deg]">
         {/* La lámina entera es el botón de pausa (WCAG 2.2.2): se pulsa con el
             dedo, el ratón, Intro o Espacio. Su nombre dice lo que hará y la
             descripción, qué enseña la demo que suena. Esquina de 10px con
@@ -186,11 +187,12 @@ export default function HeroDemo({ lang, t }: { lang: Locale; t: HeroDemoTextos 
         {/* Por qué demo va, en un papelito translúcido sobre el vídeo: un
             trazo por demo, y cada trazo es un botón que la pone. El área de
             pulsación crece por arriba y por abajo (`after`) hasta 44px de alto
-            sin agrandar el papelito. */}
+            sin agrandar el papelito. Con ratón solo asoma al pasar por la
+            lámina o con el foco del teclado (`.hero-demo-picker`). */}
         <div
           role="group"
           aria-label={t.pick}
-          className="absolute bottom-[14px] left-1/2 flex -translate-x-1/2 rotate-[0.8deg] items-center rounded-[5px] border border-[rgba(214,207,191,0.7)] bg-[rgba(255,253,248,0.72)] px-1"
+          className="hero-demo-picker absolute bottom-[14px] left-1/2 flex -translate-x-1/2 rotate-[0.8deg] items-center rounded-[5px] border border-[rgba(214,207,191,0.7)] bg-[rgba(255,253,248,0.72)] px-1"
         >
           {ORDEN.map((id, index) => (
             <button
@@ -225,9 +227,9 @@ export default function HeroDemo({ lang, t }: { lang: Locale; t: HeroDemoTextos 
       <div className="mt-4 flex justify-center min-[901px]:absolute min-[901px]:inset-x-0 min-[901px]:top-full">
         <CasoLink
           caso={caso}
-          className="inline-flex min-h-11 items-center text-[15px] font-semibold text-green underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-green-dark hover:decoration-current"
+          className="inline-flex min-h-11 items-center text-[15px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
         >
-          {t.seeProjects}
+          <InkLabel arrow="internal">{t.seeProjects}</InkLabel>
         </CasoLink>
       </div>
     </aside>

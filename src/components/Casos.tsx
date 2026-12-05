@@ -5,7 +5,7 @@ import Image, { type StaticImageData } from "next/image";
 import { VIDEO_LOCALE, type Locale } from "../i18n/config";
 import type { Dictionary } from "../i18n";
 import Reveal from "./Reveal";
-import { ExternalArrow, Section, SectionHeading, containerClass } from "./ui";
+import { InkLabel, Section, SectionHeading, containerClass } from "./ui";
 import casoApcoatings from "../../public/assets/caso-apcoatings.webp";
 import casoBiocultura from "../../public/assets/caso-intranet-biocultura.webp";
 import casoSignatureRecognition from "../../public/assets/caso-signature-recognition.webp";
@@ -336,7 +336,7 @@ export default function Casos({ lang, t, newTab }: CasosProps) {
                     role="region"
                     aria-labelledby={botonId}
                     hidden={!abierto}
-                    className="flex flex-col pb-9 max-[620px]:pb-8"
+                    className="animate-fade-in flex flex-col pb-9 max-[620px]:pb-8"
                   >
                     <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-5 gap-y-3.5 text-[16px] leading-[1.62]">
                       <dt className="text-[14.5px] font-semibold text-muted">{t.before}</dt>
@@ -362,15 +362,14 @@ export default function Casos({ lang, t, newTab }: CasosProps) {
                         href={caso.linkHref}
                         target="_blank"
                         rel="noopener"
-                        className="group/link inline-flex min-h-11 items-center gap-[6px] text-[15px] font-semibold text-green underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-green-dark hover:decoration-current"
+                        className="inline-flex min-h-11 items-center gap-[6px] text-[15px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
                       >
-                        {texto.linkLabel}
-                        <ExternalArrow className="group-hover/link:translate-x-[2px] group-hover/link:-translate-y-[2px]" />
+                        <InkLabel arrow="external">{texto.linkLabel}</InkLabel>
                         <span className="sr-only"> {newTab}</span>
                       </a>
                     </div>
 
-                    <div id={completoId} hidden={!verCompleto} className="mt-4">
+                    <div id={completoId} hidden={!verCompleto} className="animate-fade-in mt-4">
                       {texto.detail.map((parrafo) => (
                         <p
                           key={parrafo}

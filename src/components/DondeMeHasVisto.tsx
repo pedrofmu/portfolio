@@ -141,7 +141,7 @@ export default function DondeMeHasVisto({ lang, t, newTab }: DondeMeHasVistoProp
               aria-label={t.prev}
               disabled={atStart}
               onClick={prev}
-              className="grid h-11 w-11 place-items-center rounded-[10px] border border-[#CBC4B4] bg-cream/80 text-ink transition-colors duration-200 hover:not-disabled:border-[rgba(30,107,75,0.7)] hover:not-disabled:text-green disabled:cursor-default disabled:opacity-[0.35]"
+              className="grid h-11 w-11 place-items-center rounded-[10px] border border-[#CBC4B4] bg-cream/80 text-ink transition-[color,border-color,scale] duration-200 hover:not-disabled:border-[rgba(30,107,75,0.7)] hover:not-disabled:text-green active:not-disabled:scale-[0.94] disabled:cursor-default disabled:opacity-[0.35]"
             >
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path
@@ -170,7 +170,7 @@ export default function DondeMeHasVisto({ lang, t, newTab }: DondeMeHasVistoProp
               aria-label={t.next}
               disabled={atEnd}
               onClick={next}
-              className="grid h-11 w-11 place-items-center rounded-[10px] border border-[#CBC4B4] bg-cream/80 text-ink transition-colors duration-200 hover:not-disabled:border-[rgba(30,107,75,0.7)] hover:not-disabled:text-green disabled:cursor-default disabled:opacity-[0.35]"
+              className="grid h-11 w-11 place-items-center rounded-[10px] border border-[#CBC4B4] bg-cream/80 text-ink transition-[color,border-color,scale] duration-200 hover:not-disabled:border-[rgba(30,107,75,0.7)] hover:not-disabled:text-green active:not-disabled:scale-[0.94] disabled:cursor-default disabled:opacity-[0.35]"
             >
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path

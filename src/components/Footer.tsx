@@ -31,28 +31,28 @@ export default function Footer({ lang, t, language, newTab, hrefs }: FooterProps
             <h2 className="m-0 text-[14px] font-semibold text-[#5C6B64]">
               {t.contact}
             </h2>
-            <a href={`mailto:${SITE.email}`} className="text-[14.5px] font-semibold no-underline">
-              {SITE.email}
+            <a href={`mailto:${SITE.email}`} className="ink-link self-start text-[14.5px] font-semibold no-underline">
+              <span className="ink-link-label">{SITE.email}</span>
             </a>
-            <a href="tel:+34673314676" className="text-[14.5px] font-semibold no-underline">
-              +34 673 31 46 76
+            <a href="tel:+34673314676" className="ink-link self-start text-[14.5px] font-semibold no-underline">
+              <span className="ink-link-label">+34 673 31 46 76</span>
             </a>
             <a
               href="https://pedrofm.dev"
               target="_blank"
               rel="noopener"
-              className="text-[14.5px] font-semibold no-underline"
+              className="ink-link self-start text-[14.5px] font-semibold no-underline"
             >
-              pedrofm.dev
+              <span className="ink-link-label">pedrofm.dev</span>
               <span className="sr-only"> {newTab}</span>
             </a>
             <a
               href={SITE.linkedin}
               target="_blank"
               rel="noopener"
-              className="text-[14.5px] font-semibold no-underline"
+              className="ink-link self-start text-[14.5px] font-semibold no-underline"
             >
-              LinkedIn
+              <span className="ink-link-label">LinkedIn</span>
               <span className="sr-only"> {newTab}</span>
             </a>
             {/* Los idiomas de trabajo son también los de la web: cada uno lleva a
@@ -65,9 +65,9 @@ export default function Footer({ lang, t, language, newTab, hrefs }: FooterProps
                       locale={locale}
                       current={locale === lang}
                       href={hrefs?.[locale]}
-                      className="inline-flex min-h-11 items-center text-[13.5px] font-semibold text-green underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-green-dark hover:decoration-current aria-[current=page]:text-[#5F6E67]"
+                      className="inline-flex min-h-11 items-center text-[13.5px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark aria-[current=page]:text-[#5F6E67]"
                     >
-                      {LOCALE_NAMES[locale]}
+                      <span className="ink-link-label">{LOCALE_NAMES[locale]}</span>
                     </LanguageLink>
                   </li>
                 ))}
@@ -89,8 +89,8 @@ export default function Footer({ lang, t, language, newTab, hrefs }: FooterProps
         </div>
         <div className="flex flex-wrap justify-between gap-[10px] border-t border-[#E2DAC9] pt-5 text-[13px] text-[#5F6E67] max-[620px]:flex-col max-[620px]:items-start">
           <div>© 2026 {SITE.legalName} · {t.place}</div>
-          <a href="#inicio" className="font-semibold no-underline">
-            {t.backToTop} <span aria-hidden="true">↑</span>
+          <a href="#inicio" className="ink-link font-semibold no-underline">
+            <span className="ink-link-label">{t.backToTop}</span> <span aria-hidden="true">↑</span>
           </a>
         </div>
       </div>
