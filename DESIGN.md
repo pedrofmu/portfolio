@@ -234,8 +234,8 @@ Reuse these before inventing new ones.
   the seal for the result. Labels in the demos are small body text in
   `muted`: no monospace, no `key: value` strings. Demos are `aria-hidden`
   (the step's text carries the meaning). From 1024px: page-scroll sticky
-  scroll, each step `min-h-[80svh]`, the active one (nearest the viewport
-  centre, tracked with `useScroll` + `useMotionValueEvent`) at full opacity
+  scroll, each step `min-h-[55svh]` (so the neighbours show, greyed, while
+  the active demo plays), the active one (nearest the viewport centre, tracked with `useScroll` + `useMotionValueEvent`) at full opacity
   and the rest at 0.3, the demo in a `sticky top-0 h-svh` column swapping
   with `AnimatePresence mode="wait"` (opacity + 24px), four thin progress
   strokes under it, and a click on a problem scrolls to it. Never a

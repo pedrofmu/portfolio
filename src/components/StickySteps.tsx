@@ -97,7 +97,7 @@ function Desktop({ steps }: { steps: StickyStep[] }) {
             key={s.id}
             animate={{ opacity: i === active ? 1 : 0.3 }}
             transition={reduce ? { duration: 0 } : { duration: 0.35, ease: EASE }}
-            className="flex min-h-[80svh] flex-col justify-center"
+            className="flex min-h-[55svh] flex-col justify-center"
           >
             <h3 className={TITLE}>
               <button
