@@ -7,7 +7,7 @@ import type { Dictionary } from "./es";
  */
 export const ca: Dictionary = {
   meta: {
-    title: "Programari a mida per a pimes a Alcoi · Pedro Fernández",
+    title: "Programari a mida per a pimes a Alcoi · Pedro Fernández Muñoz",
     /** 152 caracteres: «programador», Alcoi y las comarcas de alrededor, que Google resalta si se buscan. */
     description:
       "Programador freelance a Alcoi. Programari a mida i mantingut per a pimes de l’Alcoià, el Comtat, la Vall d’Albaida i Alacant. Primera telefonada gratis.",
@@ -294,7 +294,7 @@ export const ca: Dictionary = {
     /** `<h1>` del listado. */
     title: "Articles i xarrades",
     /** `<title>` del listado: 60 caracteres como mucho. */
-    metaTitle: "Blog: articles i xarrades · Pedro Fernández",
+    metaTitle: "Blog: articles i xarrades · Pedro Fernández Muñoz",
     description: "Articles i xarrades de Pedro Fernández Muñoz, programador freelance a Alcoi: IA per a pimes, React, Go, Docker i administració de servidors.",
     intro: "El que aprenc programant i el que conte en xarrades.",
     /** Listado de un idioma sin artículos propios: los que están en inglés, en su propio bloque. */

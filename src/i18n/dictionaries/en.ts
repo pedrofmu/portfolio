@@ -8,7 +8,7 @@ import type { Dictionary } from "./es";
  */
 export const en: Dictionary = {
   meta: {
-    title: "Custom software for small businesses · Pedro Fernández",
+    title: "Custom software for small businesses · Pedro Fernández Muñoz",
     description:
       "Freelance developer based in Spain, working remotely across Europe. Custom software with hosting, GDPR compliance and maintenance. First call free.",
   },
@@ -292,7 +292,7 @@ export const en: Dictionary = {
     /** `<h1>` del listado. */
     title: "Articles and talks",
     /** `<title>` del listado: 60 caracteres como mucho. */
-    metaTitle: "Blog: articles and talks · Pedro Fernández",
+    metaTitle: "Blog: articles and talks · Pedro Fernández Muñoz",
     description: "Articles and talks by Pedro Fernández Muñoz, a freelance developer in Alcoy, Spain: AI for small businesses, React, Go, Docker and server administration.",
     intro: "What I learn while building software, and what I share in talks.",
     /** Listado de un idioma sin artículos propios: los que están en inglés, en su propio bloque. */

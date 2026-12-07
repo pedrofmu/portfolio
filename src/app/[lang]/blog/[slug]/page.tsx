@@ -53,7 +53,7 @@ function coverImage(post: Post) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await resolve(params);
-  const title = `${post.seoTitle ?? post.title} · Pedro Fernández`;
+  const title = `${post.seoTitle ?? post.title} · ${SITE.legalName}`;
   const paths = postPaths(post);
   const image = coverImage(post) ?? OG_IMAGE;
   const others = Object.keys(paths).filter((lang) => lang !== post.lang) as Post["lang"][];

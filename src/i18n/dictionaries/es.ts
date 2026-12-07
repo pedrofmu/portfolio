@@ -18,7 +18,7 @@ type Servicio = {
 export const es = {
   meta: {
     /** 60 caracteres: entra entero en el SERP. Primero el servicio, luego el nombre. */
-    title: "Desarrollo de software a medida para pymes · Pedro Fernández",
+    title: "Desarrollo de software a medida para pymes · Pedro Fernández Muñoz",
     /**
      * 153 caracteres: por debajo del corte del SERP. El título no lleva ciudad
      * (se trabaja con toda España); la señal local va aquí: «programador» y
@@ -317,7 +317,7 @@ export const es = {
     /** `<h1>` del listado. */
     title: "Artículos y charlas",
     /** `<title>` del listado: 60 caracteres como mucho. */
-    metaTitle: "Blog: artículos y charlas · Pedro Fernández",
+    metaTitle: "Blog: artículos y charlas · Pedro Fernández Muñoz",
     description: "Artículos y charlas de Pedro Fernández Muñoz, programador freelance en Alcoy: IA para pymes, React, Go, Docker y administración de servidores.",
     intro: "Lo que aprendo programando y lo que cuento en charlas.",
     /** Listado de un idioma sin artículos propios: los que están en inglés, en su propio bloque. */

@@ -4,6 +4,7 @@ import { parse as parseYaml } from "yaml";
 
 import { LOCALES, hasLocale, localePath, type Locale } from "../i18n/config";
 import { blogPath, postPath } from "./blogRoutes";
+import { SITE } from "./site";
 
 /**
  * Blog: un fichero Markdown por entrada en `src/content/blog/<idioma>/<slug>.md`,
@@ -27,7 +28,7 @@ export type PostEvent = {
 
 export type Post = {
   title: string;
-  /** `<title>` si `title` no cabe en 60 caracteres con « · Pedro Fernández». */
+  /** `<title>` si `title` no cabe en 66 caracteres con « · Pedro Fernández Muñoz» (Google corta hacia los 60: como mucho se pierde «Muñoz»). */
   seoTitle?: string;
   /** 140-160 caracteres: la meta description. */
   description: string;
@@ -80,8 +81,8 @@ function readPost(lang: Locale, file: string): Post {
   if (data.type !== "articulo" && data.type !== "charla") fail(file, "type debe ser articulo o charla");
   if (data.cover && !data.coverAlt) fail(file, "una portada necesita coverAlt");
   if (data.type === "charla" && !data.event) fail(file, "una charla necesita event");
-  if (`${data.seoTitle ?? data.title} · Pedro Fernández`.length > 60)
-    fail(file, "el <title> pasa de 60 caracteres: añade un seoTitle más corto");
+  if (`${data.seoTitle ?? data.title} · ${SITE.legalName}`.length > 66)
+    fail(file, "el <title> pasa de 66 caracteres: añade un seoTitle más corto");
 
   const prose = body.replace(/```[\s\S]*?```/g, "");
   const words = prose.split(/\s+/).filter(Boolean).length;
