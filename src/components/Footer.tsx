@@ -1,5 +1,5 @@
 import { SITE } from "../lib/site";
-import { LOCALES, LOCALE_NAMES, type Locale } from "../i18n/config";
+import { LOCALES, LOCALE_NAMES, localePath, type Locale } from "../i18n/config";
 import type { Dictionary } from "../i18n";
 import LanguageLink from "./LanguageLink";
 
@@ -37,14 +37,8 @@ export default function Footer({ lang, t, language, newTab, hrefs }: FooterProps
             <a href="tel:+34673314676" className="ink-link self-start text-[14.5px] font-semibold no-underline">
               <span className="ink-link-label">+34 673 31 46 76</span>
             </a>
-            <a
-              href="https://pedrofm.dev"
-              target="_blank"
-              rel="noopener"
-              className="ink-link self-start text-[14.5px] font-semibold no-underline"
-            >
+            <a href={localePath(lang)} className="ink-link self-start text-[14.5px] font-semibold no-underline">
               <span className="ink-link-label">pedrofm.dev</span>
-              <span className="sr-only"> {newTab}</span>
             </a>
             <a
               href={SITE.linkedin}

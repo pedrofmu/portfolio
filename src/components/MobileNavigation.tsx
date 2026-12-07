@@ -6,7 +6,8 @@ import type { Dictionary } from "../i18n";
 import { SECTION_IDS } from "./sections";
 import { useDismiss } from "./useDismiss";
 
-export default function MobileNavigation({ t }: { t: Dictionary["nav"] }) {
+/** `blogHref`: el blog del idioma, el único enlace del menú que sale de la home. */
+export default function MobileNavigation({ t, blogHref }: { t: Dictionary["nav"]; blogHref: string }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -57,6 +58,12 @@ export default function MobileNavigation({ t }: { t: Dictionary["nav"] }) {
                 {t.sections[id]}
               </a>
             ))}
+            <a
+              href={blogHref}
+              className="flex min-h-11 items-center rounded-[6px] px-3 text-[15px] font-semibold text-charcoal no-underline transition-colors duration-200 hover:bg-green-wash hover:text-brand"
+            >
+              {t.blog}
+            </a>
           </div>
           <a
             href="#contacto"

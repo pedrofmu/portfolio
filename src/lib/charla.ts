@@ -1,11 +1,10 @@
 import { LOCALES, type Locale } from "../i18n/config";
 
 /**
- * Charla «IA sin humo» (BioCultura Madrid 2026). La URL sin idioma es la del
- * QR de las diapositivas y sirve el castellano, sin redirigir: es el idioma de
- * la charla y de su público. Valenciano e inglés cuelgan de su idioma
- * (`/ca/…`, `/en/…`). `/es/…` no se enlaza nunca: Firebase la redirige a la
- * URL sin idioma (ver `firebase.json`).
+ * Charla «IA sin humo» (BioCultura Madrid 2026). Cada idioma cuelga de su
+ * prefijo, como el resto de la web (`/es/…`, `/ca/…`, `/en/…`). La URL sin
+ * idioma es la del QR de las diapositivas: Firebase la redirige con un 301 a
+ * la versión en castellano (ver `firebase.json`), igual que sus subpáginas.
  */
 export const TALK_SLUG = "ia-sin-humo-biocultura-madrid-2026";
 
@@ -27,7 +26,7 @@ export const isTalkResource = (value: string): value is TalkResource =>
 
 /** Ruta de la página principal de la charla o de un recurso, con barra final. */
 export function talkPath(lang: Locale, resource?: TalkResource) {
-  const base = lang === "es" ? `/${TALK_SLUG}/` : `/${lang}/${TALK_SLUG}/`;
+  const base = `/${lang}/${TALK_SLUG}/`;
   return resource ? `${base}${resource}/` : base;
 }
 
@@ -44,3 +43,6 @@ export const TALK_DOWNLOADS = "/descargas/ia-sin-humo";
 
 /** Fecha de la última revisión del contenido (datos legales incluidos). */
 export const TALK_UPDATED = "2026-11-24";
+
+/** Slug de la entrada del blog sobre la charla: el mismo en los tres idiomas. */
+export const TALK_POST_SLUG = "ia-sin-humo-biocultura-2026";

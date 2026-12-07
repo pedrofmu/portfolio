@@ -42,9 +42,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Servicios t={t.servicios} />
         <Casos lang={lang} t={t.casos} newTab={t.newTab} />
         <Opiniones lang={lang} t={t.opiniones} newTab={t.newTab} />
-        <DondeMeHasVisto lang={lang} t={t.apariciones} newTab={t.newTab} />
         <Proceso t={t.proceso} />
         <SobreMi t={t.sobreMi} newTab={t.newTab} />
+        <DondeMeHasVisto lang={lang} t={t.apariciones} newTab={t.newTab} />
         <Contacto lang={lang} t={t.contacto} newTab={t.newTab} />
       </main>
       <Footer lang={lang} t={t.footer} language={t.nav.language} newTab={t.newTab} />

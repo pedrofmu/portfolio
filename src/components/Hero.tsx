@@ -4,6 +4,7 @@ import HeroBackground from "./HeroBackground";
 import HeroDemo, { type HeroDemoTextos } from "./HeroDemo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { SECTION_IDS } from "./sections";
+import { blogPath } from "../lib/blogRoutes";
 import MobileNavigation from "./MobileNavigation";
 import { InkButtonLabel } from "./ui";
 
@@ -72,9 +73,15 @@ export default function Hero({ lang, t, nav, casos }: HeroProps) {
                 {nav.sections[id]}
               </a>
             ))}
+            <a
+              href={blogPath(lang)}
+              className="text-[13.5px] font-semibold tracking-[0.02em] text-[#5E6B64] no-underline transition-colors duration-200 hover:text-brand"
+            >
+              {nav.blog}
+            </a>
           </nav>
           <LanguageSwitcher lang={lang} label={nav.language} />
-          <MobileNavigation t={nav} />
+          <MobileNavigation t={nav} blogHref={blogPath(lang)} />
         </div>
       </header>
 

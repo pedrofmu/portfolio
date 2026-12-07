@@ -3,6 +3,7 @@ import type { Dictionary } from "../i18n";
 import Reveal from "./Reveal";
 import { InkLabel, Section, containerClass } from "./ui";
 import retrato from "../../public/assets/pedro-fernandez.webp";
+import { SITE } from "../lib/site";
 
 type SobreMiProps = {
   t: Dictionary["sobreMi"];
@@ -12,7 +13,7 @@ type SobreMiProps = {
 
 export default function SobreMi({ t, newTab }: SobreMiProps) {
   return (
-    <Section id="sobre-mi" tone="mist" labelledBy="sobre-mi-title">
+    <Section id="sobre-mi" tone="paper" labelledBy="sobre-mi-title">
       <Reveal
         className={`${containerClass} grid grid-cols-[minmax(280px,0.8fr)_minmax(320px,1.2fr)] items-center gap-[clamp(42px,7vw,76px)] max-[820px]:grid-cols-1`}
       >
@@ -43,12 +44,12 @@ export default function SobreMi({ t, newTab }: SobreMiProps) {
             <strong className="text-ink-soft">{t.credentialsLabel}</strong> {t.credentials}
           </p>
           <a
-            href="https://www.linkedin.com/in/pedro-fern%C3%A1ndez-mu%C3%B1oz-4148a9287/"
+            href={SITE.linkedin}
             target="_blank"
             rel="noopener"
             className="inline-flex items-center gap-[6px] text-[15px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
           >
-            <InkLabel arrow="external">LinkedIn</InkLabel>
+            <InkLabel arrow="external">{t.linkedin}</InkLabel>
             <span className="sr-only"> {newTab}</span>
           </a>
         </div>

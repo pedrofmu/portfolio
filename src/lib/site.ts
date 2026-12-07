@@ -102,3 +102,13 @@ export const SITE = {
   /** Idiomas de trabajo (BCP-47), declarados como atributo profesional. */
   languages: ["es", "ca", "en"],
 } as const;
+
+/**
+ * JS en línea, al principio de cada página: fuera de pedrofm.dev (los dominios
+ * por defecto de Firebase, `*.web.app` y `*.firebaseapp.com`, y los canales de
+ * preview) añade `<meta name="robots" content="noindex">`. Con exportación
+ * estática Firebase no puede mandar cabeceras según el host, y Google aplica
+ * la directiva más restrictiva si hay dos. La canónica, siempre absoluta a
+ * pedrofm.dev, es la primera defensa; esto es la segunda.
+ */
+export const NOINDEX_OTHER_HOSTS_JS = `(function(){var h=location.hostname;if(h!==${JSON.stringify(new URL(SITE.url).hostname)}&&h!=="localhost"&&h!=="127.0.0.1"){var m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.appendChild(m)}})()`;

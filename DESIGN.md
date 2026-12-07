@@ -101,9 +101,10 @@ Reuse these before inventing new ones.
   `src/components/ui.tsx`. Each home section sets a `tone` so that two
   neighbours never share a background and the reader can tell where one
   ends: `washi`, `paper` and `mist` rotate in that order after the hero
-  (Servicios washi, Casos paper, Opiniones mist, Donde me has visto washi,
-  De qué me encargo paper, Sobre mí mist), then the green Contacto and the
-  footer paper. Every toned section starts with a top `border-line`
+  (Servicios washi, Casos paper, Opiniones mist, De qué me encargo washi,
+  Sobre mí paper, Donde me has visto mist), then the green Contacto and the
+  footer paper. «Donde me has visto» is not in the nav (the menu holds the
+  other sections plus «Blog»). Every toned section starts with a top `border-line`
   hairline. A new section takes the next tone in the rotation. A fill
   inside a toned section is a lighter paper laid on it (`paper` on `washi`;
   `#FFFDF8` sheets on `mist`, as in Opiniones), never the cool
@@ -292,8 +293,33 @@ Reuse these before inventing new ones.
   No stars on each card and no owner replies.
 - **Horizontal strips on mobile:** `useMarquee` for an auto-drifting loop,
   `useCarousel` for stepped carousels with arrows and dots.
+- **Breadcrumbs (`Breadcrumbs`):** on blog and talk pages only, above the
+  `h1`: 14px semibold links in `#5E6B64` (brand on hover, 44px tall), a
+  muted `›` between them and the current page in `muted`, unlinked. It
+  renders its own `BreadcrumbList` JSON-LD from the same list.
+- **Blog (`src/components/blog/`, `src/content/blog/<lang>/*.md`):** the
+  same quiet header as the talk pages (wordmark, «Blog», language switcher)
+  and plain paper and ink. The index and «Sigue leyendo» are ruled lists
+  like the talk's resource index (type and date in small `muted` text, the
+  title in display type, the description in soft ink), never a card grid.
+  A post: breadcrumbs, `h1`, the description as lead, then type, date and
+  reading time as separate small items (no dot separators), a line in soft
+  ink saying the article is also on Medium (linked, for posts copied from
+  there; the listings say the same about the articles), the cover as an
+  image card (`rounded-lg`, hairline) and the body in `.blog-prose`
+  (`globals.css`): 70ch, native underlined links, brand list markers, no
+  italics. Code is the one place with monospace (the system stack: it is
+  code, not a data label), on a `#FFFDF8` sheet with a hairline, highlighted
+  by Shiki with an ink theme (charcoal, brand green for keywords,
+  `brand-dark` for strings, ink greys for the rest: no other colours). The
+  closing CTA is a short centred prompt on a sheet section with the primary
+  button. Technical articles are in English: the es and ca indexes list them
+  in their own block, with `lang` on each entry. «Blog» is the last item of
+  the hero nav, the TopBar and the mobile menu.
 - **Talk pages (`src/components/charla/`):** a quiet static header (wordmark,
-  the talk's name, language switcher; no TopBar), a hub whose one accent is
+  the talk's name, language switcher; no TopBar), breadcrumbs
+  (Inicio › Blog › IA sin humo › resource), a link back to the talk's blog
+  post next to «Ver más de Pedro», a hub whose one accent is
   two static mist ridges under the title, and resource pages that are plain
   paper and ink. Content is data, drawn by `Blocks`: ruled `defs` lists like
   the slides, a **copy sheet** (a sheet slip with its title, a compact
@@ -332,9 +358,7 @@ Reuse these before inventing new ones.
   hydration. The hero stays a server component; only its interactive bits
   (`MobileNavigation`, `LanguageSwitcher`, the demo print in `HeroDemo`)
   hydrate. Don't add JS-driven hero motion or parallax, and
-  don't reintroduce a loader. `/` hides its language picker with
-  `data-redirect` while it redirects (plain paper, no animation; the picker
-  shows after 4 s if the navigation never happens).
+  don't reintroduce a loader.
 - **Start with CSS:** use CSS keyframes in `globals.css`, not SMIL, which
   waits for the `load` event.
 - **Always respect `prefers-reduced-motion`.** The global rule in
@@ -367,15 +391,16 @@ Reuse these before inventing new ones.
 ## Copy
 
 - Three languages, each with its own URL (`/es/`, `/ca/`, `/en/`).
-  `/` picks one in the browser (saved choice → browser language → English)
-  and redirects; language pages never redirect. All copy lives in
+  Spanish is the main one: `/` is a 301 to `/es/` (in `firebase.json`) and
+  `/es/` is the `x-default` of every `hreflang`. Language pages never
+  redirect. All copy lives in
   `src/i18n/dictionaries/`: change a text in all three, and never hard-code a
   string in a component.
-- **Talk pages are the one exception to the URL rule.** A talk's QR code
-  points at a URL without a language (`/ia-sin-humo-biocultura-madrid-2026/`),
-  which serves Spanish directly, without redirecting; `ca` and `en` live under
-  their prefix (`/ca/ia-sin-humo-…/`), and `/es/ia-sin-humo-…` is a Firebase
-  redirect to the bare URL. Their copy lives apart from the home's, in
+- **Talk pages follow the same URL rule:** every language under its prefix
+  (`/es/ia-sin-humo-biocultura-madrid-2026/`, `/ca/…`, `/en/…`). The QR code
+  in the slides points at the bare URL (`/ia-sin-humo-biocultura-madrid-2026/`),
+  which Firebase 301s to the Spanish page, subpages included. Each talk has
+  a blog post that summarises it and links to its pages. Their copy lives apart from the home's, in
   `src/i18n/charla/` (texts) and `src/content/charla/<lang>/` (templates,
   the single source for the page and for the .docx that
   `scripts/charla-downloads.mjs` builds). Recommended skills are public ones,

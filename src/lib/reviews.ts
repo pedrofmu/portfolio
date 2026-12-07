@@ -8,8 +8,9 @@
  * diccionarios: en castellano tal cual está en Google, y en inglés traducido y
  * marcado como traducción.
  *
- * Sin JSON-LD (`aggregateRating` / `Review`): Google no admite reseñas sobre el
- * propio negocio publicadas en su web para resultados enriquecidos.
+ * En el JSON-LD de la home (`components/JsonLd.tsx`) solo va la de Antonio,
+ * como `review` con su texto, sin nota ni `aggregateRating`: Google no da
+ * estrellas por reseñas del propio negocio publicadas en su web.
  */
 export const GOOGLE_REVIEWS = {
   /** Nota media de la ficha, sobre 5. */

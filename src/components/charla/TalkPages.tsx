@@ -1,3 +1,4 @@
+import Breadcrumbs from "../Breadcrumbs";
 import Blocks from "./Blocks";
 import Rich, { linkClass } from "./Rich";
 import TalkShell from "./TalkShell";
@@ -8,7 +9,25 @@ import { localePath, type Locale } from "../../i18n/config";
 import { getDictionary } from "../../i18n";
 import { getTalkDictionary } from "../../i18n/charla";
 import type { TalkSection } from "../../i18n/charla/types";
-import { TALK_RESOURCES, type TalkResource } from "../../lib/charla";
+import { TALK_POST_SLUG, TALK_RESOURCES, talkPath, type TalkResource } from "../../lib/charla";
+import { blogPath, postPath } from "../../lib/blogRoutes";
+
+/** Inicio › Blog › IA sin humo (› recurso): el blog es la puerta de la charla en la web. */
+function TalkBreadcrumbs({ lang, resource }: { lang: Locale; resource?: TalkResource }) {
+  const { blog, nav } = getDictionary(lang);
+  const t = getTalkDictionary(lang);
+  return (
+    <Breadcrumbs
+      label={blog.breadcrumb}
+      items={[
+        { name: blog.home, href: localePath(lang) },
+        { name: nav.blog, href: blogPath(lang) },
+        { name: t.ui.talkTitle, href: talkPath(lang) },
+        ...(resource ? [{ name: t.ui.resourceNames[resource], href: talkPath(lang, resource) }] : []),
+      ]}
+    />
+  );
+}
 
 // Cabecera de la página principal: crestas en niebla al pie, como la portada
 // de las diapositivas. Estáticas: el momento animado del sitio es el hero.
@@ -96,9 +115,17 @@ function CtaButtons({ lang, center = false }: { lang: Locale; center?: boolean }
           <span className="sr-only"> {newTab}</span>
         </a>
       </div>
-      <a href={localePath(lang)} className={`${linkClass} inline-flex min-h-11 items-center text-[16px] max-[620px]:justify-center`}>
-        {t.ui.homeCta}
-      </a>
+      <div className={`flex flex-wrap gap-x-6 ${center ? "justify-center" : ""} max-[620px]:flex-col max-[620px]:items-center`}>
+        <a
+          href={postPath({ lang, slug: TALK_POST_SLUG })}
+          className={`${linkClass} inline-flex min-h-11 items-center text-[16px] max-[620px]:justify-center`}
+        >
+          {getDictionary(lang).blog.talkPost}
+        </a>
+        <a href={localePath(lang)} className={`${linkClass} inline-flex min-h-11 items-center text-[16px] max-[620px]:justify-center`}>
+          {t.ui.homeCta}
+        </a>
+      </div>
     </div>
   );
 }
@@ -168,7 +195,7 @@ export function TalkHome({ lang }: PageProps) {
       <section
         aria-labelledby="charla-title"
         style={{ paddingBottom: `max(clamp(120px, 14vw, 190px), calc(${FRAME.heightVw}vw + 32px))` }}
-        className="relative overflow-hidden bg-paper pt-[clamp(48px,8vw,96px)]"
+        className="relative overflow-hidden bg-paper pt-[clamp(28px,5vw,64px)]"
       >
         <svg
           viewBox={FRAME.viewBox}
@@ -182,6 +209,7 @@ export function TalkHome({ lang }: PageProps) {
           ))}
         </svg>
         <div className={`${containerClass} relative flex flex-col gap-5`}>
+          <TalkBreadcrumbs lang={lang} />
           <h1
             id="charla-title"
             className="m-0 font-display text-[clamp(3rem,10vw,6rem)] leading-[0.98] font-bold tracking-[-0.052em] text-[#171915]"
@@ -216,8 +244,9 @@ export function TalkResourcePage({ lang, resource }: PageProps & { resource: Tal
   const page = t.resources[resource];
   return (
     <TalkShell lang={lang} resource={resource}>
-      <section aria-labelledby="recurso-title" className="bg-paper pt-[clamp(44px,7vw,80px)] pb-[clamp(40px,6vw,64px)]">
+      <section aria-labelledby="recurso-title" className="bg-paper pt-[clamp(28px,5vw,56px)] pb-[clamp(40px,6vw,64px)]">
         <div className={`${containerClass} flex flex-col gap-5`}>
+          <TalkBreadcrumbs lang={lang} resource={resource} />
           <h1
             id="recurso-title"
             className="m-0 font-display text-[clamp(2.3rem,6vw,3.6rem)] leading-[1.04] font-bold tracking-[-0.045em] text-[#171915] text-balance"

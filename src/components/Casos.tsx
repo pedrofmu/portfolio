@@ -135,11 +135,13 @@ type CasoVideoProps = {
   caso: Caso;
   src: string;
   label: string;
+  /** Qué se ve en la captura que hace de portada. */
+  imageAlt: string;
   t: Pick<Textos, "pause" | "play">;
   activo: boolean;
 };
 
-function CasoVideo({ caso, src, label, t, activo }: CasoVideoProps) {
+function CasoVideo({ caso, src, label, imageAlt, t, activo }: CasoVideoProps) {
   const reduce = useReducirMovimiento();
   const figureRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -213,7 +215,7 @@ function CasoVideo({ caso, src, label, t, activo }: CasoVideoProps) {
         />
         <Image
           src={caso.image}
-          alt=""
+          alt={imageAlt}
           fill
           sizes="(width < 900px) min(100vw, 520px), 510px"
           style={{ objectFit: caso.imageFit ?? "cover", objectPosition: caso.imagePosition }}
@@ -387,6 +389,7 @@ export default function Casos({ lang, t, newTab }: CasosProps) {
                       caso={caso}
                       src={videoSrc(caso.id, lang)}
                       label={texto.videoLabel}
+                      imageAlt={texto.imageAlt}
                       t={t}
                       activo={abierto}
                     />

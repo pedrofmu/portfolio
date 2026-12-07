@@ -19,7 +19,7 @@ export const viewport: Viewport = {
  * `opengraph-image.alt.txt` en el build, para que no se desincronice al cambiar
  * la imagen; va en castellano porque describe la imagen, que está en castellano.
  */
-const OG_IMAGE = {
+export const OG_IMAGE = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
@@ -43,7 +43,7 @@ export function localeMetadata(lang: Locale, path = localePath(lang)): Metadata 
     },
     description: meta.description,
     applicationName: SITE.name,
-    authors: [{ name: SITE.legalName, url: SITE.url }],
+    authors: [{ name: SITE.legalName, url: `${SITE.url}${localePath(lang)}` }],
     creator: SITE.legalName,
     publisher: SITE.legalName,
     openGraph: {
@@ -68,7 +68,7 @@ export function localeMetadata(lang: Locale, path = localePath(lang)): Metadata 
   };
 }
 
-/** Indexables: la home de cada idioma (y `/`) y las páginas de la charla. */
+/** Indexables: la home de cada idioma, el blog y las páginas de la charla. */
 export const INDEXABLE: Metadata["robots"] = {
   index: true,
   follow: true,

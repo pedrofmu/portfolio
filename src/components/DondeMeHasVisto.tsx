@@ -3,7 +3,9 @@
 import Image, { type StaticImageData } from "next/image";
 import type { Dictionary } from "../i18n";
 import type { Locale } from "../i18n/config";
-import { talkPath } from "../lib/charla";
+import { TALK_POST_SLUG } from "../lib/charla";
+import { postPath } from "../lib/blogRoutes";
+import { SITE } from "../lib/site";
 import Reveal from "./Reveal";
 import { ExternalArrow, Section, SectionHeading, containerClass } from "./ui";
 import { useCarousel } from "./useCarousel";
@@ -28,12 +30,12 @@ const apariciones: Aparicion[] = [
     id: "iaSinHumo",
     image: charlaIaSinHumo,
     imagePosition: "top",
-    href: talkPath,
+    href: (lang) => postPath({ lang, slug: TALK_POST_SLUG }),
   },
   {
     id: "medium",
     image: mediumPosts,
-    href: "https://medium.com/@pedrofm",
+    href: SITE.medium,
   },
   {
     id: "biocultura",
@@ -72,7 +74,7 @@ export default function DondeMeHasVisto({ lang, t, newTab }: DondeMeHasVistoProp
   } = useCarousel(apariciones.length);
 
   return (
-    <Section id="donde-me-has-visto" tone="washi" labelledBy="donde-me-has-visto-title">
+    <Section id="donde-me-has-visto" tone="mist" labelledBy="donde-me-has-visto-title">
       <Reveal className={containerClass}>
         <SectionHeading title={t.title} titleId="donde-me-has-visto-title" />
 

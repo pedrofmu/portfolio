@@ -6,6 +6,7 @@ import { fontVariables } from "../fonts";
 import { LOCALES, hasLocale } from "../../i18n/config";
 import { getDictionary } from "../../i18n";
 import { localeMetadata } from "../../i18n/metadata";
+import { NOINDEX_OTHER_HOSTS_JS } from "../../lib/site";
 
 export { viewport } from "../../i18n/metadata";
 
@@ -29,6 +30,9 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
 
   return (
     <html lang={lang} className={fontVariables}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: NOINDEX_OTHER_HOSTS_JS }} />
+      </head>
       <body>
         <a
           href="#contenido"

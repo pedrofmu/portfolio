@@ -49,12 +49,6 @@
   --animate-menu-in: menuIn 0.18s cubic-bezier(0.22, 0.61, 0.21, 1) both;
 }
 
-/* `/` mientras redirige al idioma (lo pone su script): solo el papel, para
-   que no asome el selector de idioma durante la navegación. */
-[data-redirect] body > * {
-  visibility: hidden;
-}
-
 /* Cuadro del hero (`HeroBackground`): el Barranc del Cinc, apoyado en el pie
    del hero. Es una panorámica 3:1 cuyos dos tercios centrales son el cuadro
    original (2:1); los lados lo continúan.
@@ -428,4 +422,133 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Cuerpo de las entradas del blog (`components/blog/Markdown.tsx`): papel y
+   tinta, como las páginas de la charla. El código va en una ficha de papel
+   (#FFFDF8 con el filo de la línea), en monoespaciada del sistema (es el único
+   sitio con monoespaciada: es código, no etiquetas) y resaltado en tinta por
+   Shiki. Los enlaces del texto llevan el subrayado nativo. */
+.blog-prose {
+  max-width: 70ch;
+  font-size: 17.5px;
+  line-height: 1.7;
+  color: var(--color-charcoal);
+  text-wrap: pretty;
+}
+.blog-prose > * + * {
+  margin-top: 1.15em;
+}
+.blog-prose h2,
+.blog-prose h3,
+.blog-prose h4 {
+  font-family: var(--font-display);
+  color: #171915;
+  text-wrap: balance;
+  margin-bottom: 0;
+}
+.blog-prose h2 {
+  margin-top: 2.2em;
+  font-size: clamp(25px, 3vw, 31px);
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.blog-prose h3 {
+  margin-top: 1.8em;
+  font-size: clamp(20px, 2.2vw, 23px);
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.blog-prose h4 {
+  margin-top: 1.6em;
+  font-size: 18px;
+  font-weight: 650;
+}
+.blog-prose h2 + *,
+.blog-prose h3 + *,
+.blog-prose h4 + * {
+  margin-top: 0.6em;
+}
+.blog-prose p,
+.blog-prose li {
+  margin-bottom: 0;
+}
+.blog-prose ul,
+.blog-prose ol {
+  padding-left: 1.3em;
+  margin-bottom: 0;
+}
+.blog-prose ul {
+  list-style: disc;
+}
+.blog-prose ol {
+  list-style: decimal;
+}
+.blog-prose li + li {
+  margin-top: 0.4em;
+}
+.blog-prose li::marker {
+  color: var(--color-brand);
+}
+.blog-prose strong {
+  font-weight: 650;
+  color: #171915;
+}
+.blog-prose a {
+  color: var(--color-green);
+  font-weight: 600;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.blog-prose a:hover {
+  color: var(--color-green-dark);
+}
+.blog-prose blockquote {
+  margin-inline: 0;
+  margin-bottom: 0;
+  border-left: 2px solid #d6cfbf;
+  padding-left: 1.1em;
+  color: var(--color-ink-soft);
+}
+.blog-prose em {
+  font-style: normal;
+}
+.blog-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+}
+.blog-prose :not(pre) > code {
+  border-radius: 5px;
+  background: var(--color-washi);
+  padding: 0.1em 0.35em;
+}
+.blog-prose pre {
+  margin-bottom: 0;
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  padding: 18px 20px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  box-shadow: 0 1px 0 rgba(36, 49, 44, 0.05);
+}
+.blog-prose pre code {
+  font-size: inherit;
+}
+.blog-prose img {
+  margin-block: 0.4em;
+}
+.blog-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+}
+.blog-prose th,
+.blog-prose td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 8px 10px;
+  text-align: left;
 }

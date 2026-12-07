@@ -10,8 +10,8 @@ export const LOCALES = ["es", "ca", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /**
- * El que se sirve si el navegador no pide ninguno de los nuestros, y el que
- * habla `/` (el x-default) sin JS. Castellano: es el público prioritario.
+ * El idioma principal: `/` redirige a su home (301, en `firebase.json`) y es
+ * el x-default de los `hreflang`. Castellano: es el público prioritario.
  */
 export const DEFAULT_LOCALE: Locale = "es";
 
@@ -42,11 +42,32 @@ export const VIDEO_LOCALE: Record<Locale, "es" | "en"> = {
 /** Con `trailingSlash`, cada idioma es una carpeta: `/es/`, `/ca/`… */
 export const localePath = (locale: Locale) => `/${locale}/`;
 
-/** `hreflang` de la home: un idioma por URL y `/` como x-default (elige y redirige). */
-export const LANGUAGE_ALTERNATES = {
-  ...Object.fromEntries(LOCALES.map((locale) => [locale, localePath(locale)])),
-  "x-default": "/",
-} as Record<Locale | "x-default", string>;
+/**
+ * Código `hreflang` de cada idioma: castellano y valenciano de España; el
+ * inglés, sin país (el público es de cualquier sitio).
+ */
+export const HREFLANG: Record<Locale, string> = {
+  es: "es-ES",
+  ca: "ca-ES",
+  en: "en",
+};
+
+/**
+ * `alternates.languages` de una página a partir de sus rutas por idioma: solo
+ * los idiomas que existen, cada uno con su código `hreflang`, y el castellano
+ * como x-default (es el idioma principal; `/` redirige a `/es/`). Si no hay
+ * versión en castellano, la primera que haya.
+ */
+export function hreflangs(paths: Partial<Record<Locale, string>>) {
+  const entries = LOCALES.filter((locale) => paths[locale]).map((locale) => [HREFLANG[locale], paths[locale]!]);
+  const fallback = paths[DEFAULT_LOCALE] ?? entries[0]?.[1];
+  return Object.fromEntries([...entries, ...(fallback ? [["x-default", fallback]] : [])]) as Record<string, string>;
+}
+
+/** `hreflang` de la home de cada idioma. */
+export const LANGUAGE_ALTERNATES = hreflangs(
+  Object.fromEntries(LOCALES.map((locale) => [locale, localePath(locale)])),
+);
 
 /** Clave de `localStorage` con el idioma que el visitante eligió a mano. */
 export const LOCALE_STORAGE_KEY = "lang";

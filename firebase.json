@@ -4,23 +4,38 @@
     "trailingSlash": true,
     "redirects": [
       {
+        "source": "/",
+        "destination": "/es/",
+        "type": 301
+      },
+      {
+        "source": "/ia-sin-humo-biocultura-madrid-2026",
+        "destination": "/es/ia-sin-humo-biocultura-madrid-2026/",
+        "type": 301
+      },
+      {
+        "source": "/ia-sin-humo-biocultura-madrid-2026/:rest*",
+        "destination": "/es/ia-sin-humo-biocultura-madrid-2026/:rest*",
+        "type": 301
+      },
+      {
+        "source": "/fr/ia-sin-humo-biocultura-madrid-2026",
+        "destination": "/en/ia-sin-humo-biocultura-madrid-2026/",
+        "type": 301
+      },
+      {
+        "source": "/fr/ia-sin-humo-biocultura-madrid-2026/:rest*",
+        "destination": "/en/ia-sin-humo-biocultura-madrid-2026/:rest*",
+        "type": 301
+      },
+      {
         "regex": "^/fr(/.*)?$",
-        "destination": "/",
-        "type": 301
-      },
-      {
-        "source": "/es/ia-sin-humo-biocultura-madrid-2026",
-        "destination": "/ia-sin-humo-biocultura-madrid-2026/",
-        "type": 301
-      },
-      {
-        "source": "/es/ia-sin-humo-biocultura-madrid-2026/:rest*",
-        "destination": "/ia-sin-humo-biocultura-madrid-2026/:rest*",
+        "destination": "/en/",
         "type": 301
       },
       {
         "regex": "^/biocultura/?$",
-        "destination": "/ia-sin-humo-biocultura-madrid-2026/",
+        "destination": "/es/ia-sin-humo-biocultura-madrid-2026/",
         "type": 302
       }
     ],

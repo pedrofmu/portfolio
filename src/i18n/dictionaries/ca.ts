@@ -21,10 +21,11 @@ export const ca: Dictionary = {
       servicios: "Serveis",
       casos: "Projectes",
       opiniones: "Opinions",
-      "donde-me-has-visto": "On m’has vist",
       proceso: "De què m’encarregue",
       "sobre-mi": "Sobre mi",
     },
+    /** Página aparte, después de las secciones de la home. */
+    blog: "Blog",
     cta: "Conta’m el teu cas",
     openMenu: "Obri el menú",
     closeMenu: "Tanca el menú",
@@ -136,6 +137,8 @@ export const ca: Dictionary = {
         videoLabel:
           "Vídeo sense so, en castellà: una activitat passa de la proposta al programa de BioCultura.",
         linkLabel: "Veure el projecte a LinkedIn",
+        /** La captura que hace de portada del vídeo. */
+        imageAlt: "Panell privat de la intranet de BioCultura: llista de propostes d’activitats amb el seu estat (publicat, pendent o anul·lat), filtres i exportació",
       },
       apcoatings: {
         name: "Xatbot APCoatings",
@@ -151,6 +154,8 @@ export const ca: Dictionary = {
         videoLabel:
           "Vídeo sense so, en castellà: el xatbot d’APCoatings recomana un sistema de pintura a un client.",
         linkLabel: "apcoatings.net",
+        /** La captura que hace de portada del vídeo. */
+        imageAlt: "Xat de l’assistent d’AP Coatings: recomana pintura en pols de polièster per a alumini en exterior i ofereix el contacte de l’equip tècnic",
       },
       "signature-recognition": {
         name: "Signature recognition",
@@ -166,6 +171,8 @@ export const ca: Dictionary = {
         videoLabel:
           "Vídeo sense so, en castellà: el servei detecta quines caselles d’un permís estan signades a partir d’una foto.",
         linkLabel: "jield.dev",
+        /** La captura que hace de portada del vídeo. */
+        imageAlt: "Eina de Signature recognition: es marquen les caselles de signatura sobre un PDF abans d’imprimir-lo",
       },
     },
   },
@@ -206,7 +213,7 @@ export const ca: Dictionary = {
         alt: "Pedro Fernández fent la xarrada «IA sin humo» a BioCultura Madrid 2026",
         category: "Xarrada, en castellà",
         title: "BioCultura Madrid 2026 · IA sin humo",
-        linkLabel: "Veure els recursos de la xarrada",
+        linkLabel: "Llegir el resum de la xarrada",
       },
       biocultura: {
         alt: "Ponència de Pedro Fernández a BioCultura Madrid 2025",
@@ -263,7 +270,9 @@ export const ca: Dictionary = {
     ],
     credentialsLabel: "Garantia tècnica:",
     credentials:
-      "titulat en Administració de Sistemes i certificat per AWS. Desenvolupe amb Next.js, React, Laravel, Go, TypeScript i Node.js, amb infraestructura a AWS o en els teus propis servidors.",
+      "Tècnic Superior en Administració de Sistemes Informàtics en Xarxa (ASIX), titulat pel CIPFP Batoi, i certificat per AWS. Desenvolupe amb Next.js, React, Laravel, Go, TypeScript i Node.js, amb infraestructura a AWS o en els teus propis servidors.",
+    /** Enlace al perfil de LinkedIn, donde están los títulos y certificados. */
+    linkedin: "Veure les certificacions a LinkedIn",
   },
   contacto: {
     title: "Conta’m el teu cas",
@@ -281,6 +290,33 @@ export const ca: Dictionary = {
     place: "Alcoi, Alacant",
     backToTop: "Tornar amunt",
   },
+  blog: {
+    /** `<h1>` del listado. */
+    title: "Articles i xarrades",
+    /** `<title>` del listado: 60 caracteres como mucho. */
+    metaTitle: "Blog: articles i xarrades · Pedro Fernández",
+    description: "Articles i xarrades de Pedro Fernández Muñoz, programador freelance a Alcoi: IA per a pimes, React, Go, Docker i administració de servidors.",
+    intro: "El que aprenc programant i el que conte en xarrades.",
+    /** Listado de un idioma sin artículos propios: los que están en inglés, en su propio bloque. */
+    otherLanguage: "Articles en anglés",
+    /** Listado: los artículos son los mismos que en Medium. Le sigue el enlace «Medium». */
+    mediumNote: "Els articles tècnics estan escrits en anglés i són els mateixos que publique a",
+    /** Entrada copiada de Medium: le sigue el enlace «Medium» a la original. */
+    alsoOnMedium: "Aquest article també està publicat a",
+    types: { articulo: "Article", charla: "Xarrada" },
+    readingTime: (minutes: number) => `${minutes}\u00a0min de lectura`,
+    updated: "Actualitzat el",
+    breadcrumb: "Ruta de navegació",
+    home: "Inici",
+    allPosts: "Totes les entrades",
+    officialLink: "Veure la xarrada al programa de BioCultura",
+    talkResources: "Recursos de la xarrada",
+    /** En las páginas de la charla: enlace a su entrada del blog. */
+    talkPost: "Llegir el resum de la xarrada al blog",
+    related: "Continua llegint",
+    /** Caja del final de cada entrada; el botón es `nav.cta`. */
+    ctaTitle: "Necessites programari a mida per a la teua empresa?",
+  },
   notFound: {
     label: "Error 404",
     title: "Esta pàgina no existix",
@@ -288,7 +324,12 @@ export const ca: Dictionary = {
     cta: "Tornar a l’inici",
   },
   jsonLd: {
-    jobTitle: "Desenvolupador de programari freelance",
+    /** Títulos y certificaciones (`hasCredential` de Person). */
+    credentials: [
+      { name: "Tècnic Superior en Administració de Sistemes Informàtics en Xarxa (ASIX)", category: "Títol de Formació Professional de Grau Superior", recognizedBy: "CIPFP Batoi" },
+      { name: "Certificació d’Amazon Web Services (AWS)", category: "Certificació professional", recognizedBy: "Amazon Web Services" },
+    ],
+    jobTitle: "Programador freelance",
     serviceType: "Desenvolupament de programari a mida",
     catalogName: "Serveis de desenvolupament de programari per a pimes",
     knowsAbout: [

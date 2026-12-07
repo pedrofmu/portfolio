@@ -21,10 +21,11 @@ export const en: Dictionary = {
       servicios: "Services",
       casos: "Projects",
       opiniones: "Testimonials",
-      "donde-me-has-visto": "Talks and articles",
       proceso: "What I look after",
       "sobre-mi": "About me",
     },
+    /** Página aparte, después de las secciones de la home. */
+    blog: "Blog",
     cta: "Tell me about your project",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -135,6 +136,8 @@ export const en: Dictionary = {
         ],
         videoLabel: "Silent video: an activity goes from proposal to the BioCultura programme.",
         linkLabel: "See the project on LinkedIn",
+        /** La captura que hace de portada del vídeo. */
+        imageAlt: "BioCultura intranet private panel: a list of activity proposals with their status (published, pending or cancelled), filters and export",
       },
       apcoatings: {
         name: "APCoatings chatbot",
@@ -149,6 +152,8 @@ export const en: Dictionary = {
         ],
         videoLabel: "Silent video: the APCoatings chatbot recommends a paint system to a customer.",
         linkLabel: "apcoatings.net",
+        /** La captura que hace de portada del vídeo. */
+        imageAlt: "AP Coatings assistant chat: it recommends polyester powder coating for outdoor aluminium and offers the technical team’s contact details",
       },
       "signature-recognition": {
         name: "Signature recognition",
@@ -164,6 +169,8 @@ export const en: Dictionary = {
         videoLabel:
           "Silent video: the service detects which boxes on a permit are signed from a photo.",
         linkLabel: "jield.dev",
+        /** La captura que hace de portada del vídeo. */
+        imageAlt: "Signature recognition tool: signature boxes are marked on a PDF before it is printed",
       },
     },
   },
@@ -203,7 +210,7 @@ export const en: Dictionary = {
         alt: "Pedro Fernández giving the talk «IA sin humo» at BioCultura Madrid 2026",
         category: "Talk, in Spanish",
         title: "BioCultura Madrid 2026 · IA sin humo",
-        linkLabel: "See the talk’s resources",
+        linkLabel: "Read the talk summary",
       },
       biocultura: {
         alt: "Pedro Fernández speaking at BioCultura Madrid 2025",
@@ -261,7 +268,9 @@ export const en: Dictionary = {
     ],
     credentialsLabel: "Credentials:",
     credentials:
-      "qualified in Systems Administration and AWS certified. I build with Next.js, React, Laravel, Go, TypeScript and Node.js, with infrastructure on AWS or on your own servers.",
+      "Higher Technician in Network Computer Systems Administration (ASIR), qualified at CIPFP Batoi, and AWS certified. I build with Next.js, React, Laravel, Go, TypeScript and Node.js, with infrastructure on AWS or on your own servers.",
+    /** Enlace al perfil de LinkedIn, donde están los títulos y certificados. */
+    linkedin: "See my certifications on LinkedIn",
   },
   contacto: {
     title: "Tell me about your project",
@@ -279,6 +288,33 @@ export const en: Dictionary = {
     place: "Alcoy, Spain",
     backToTop: "Back to top",
   },
+  blog: {
+    /** `<h1>` del listado. */
+    title: "Articles and talks",
+    /** `<title>` del listado: 60 caracteres como mucho. */
+    metaTitle: "Blog: articles and talks · Pedro Fernández",
+    description: "Articles and talks by Pedro Fernández Muñoz, a freelance developer in Alcoy, Spain: AI for small businesses, React, Go, Docker and server administration.",
+    intro: "What I learn while building software, and what I share in talks.",
+    /** Listado de un idioma sin artículos propios: los que están en inglés, en su propio bloque. */
+    otherLanguage: "Articles in English",
+    /** Listado: los artículos son los mismos que en Medium. Le sigue el enlace «Medium». */
+    mediumNote: "These are the same articles I publish on",
+    /** Entrada copiada de Medium: le sigue el enlace «Medium» a la original. */
+    alsoOnMedium: "This article is also published on",
+    types: { articulo: "Article", charla: "Talk" },
+    readingTime: (minutes: number) => `${minutes}\u00a0min read`,
+    updated: "Updated on",
+    breadcrumb: "Breadcrumb",
+    home: "Home",
+    allPosts: "All posts",
+    officialLink: "See the talk in the BioCultura programme",
+    talkResources: "Talk resources",
+    /** En las páginas de la charla: enlace a su entrada del blog. */
+    talkPost: "Read the talk summary on the blog",
+    related: "Keep reading",
+    /** Caja del final de cada entrada; el botón es `nav.cta`. */
+    ctaTitle: "Need custom software for your business?",
+  },
   notFound: {
     label: "Error 404",
     title: "This page doesn’t exist",
@@ -286,6 +322,11 @@ export const en: Dictionary = {
     cta: "Back to home",
   },
   jsonLd: {
+    /** Títulos y certificaciones (`hasCredential` de Person). */
+    credentials: [
+      { name: "Higher Technician in Network Computer Systems Administration (ASIR)", category: "Spanish Higher Vocational Training qualification", recognizedBy: "CIPFP Batoi" },
+      { name: "Amazon Web Services (AWS) certification", category: "Professional certification", recognizedBy: "Amazon Web Services" },
+    ],
     jobTitle: "Freelance software developer",
     serviceType: "Custom software development",
     catalogName: "Software development services for small businesses",

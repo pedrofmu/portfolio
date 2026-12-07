@@ -36,10 +36,11 @@ export const es = {
       servicios: "Servicios",
       casos: "Proyectos",
       opiniones: "Reseñas",
-      "donde-me-has-visto": "Dónde me has visto",
       proceso: "De qué me encargo",
       "sobre-mi": "Quién soy",
     },
+    /** Página aparte, después de las secciones de la home. */
+    blog: "Blog",
     cta: "Cuéntame tu caso",
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
@@ -151,6 +152,8 @@ export const es = {
         videoLabel:
           "Vídeo sin sonido: una actividad pasa de la propuesta al programa de BioCultura.",
         linkLabel: "Ver el proyecto en LinkedIn",
+        /** La captura que hace de portada del vídeo. */
+        imageAlt: "Panel privado de la intranet de BioCultura: lista de propuestas de actividades con su estado (publicado, pendiente o anulado), filtros y exportación",
       },
       apcoatings: {
         name: "Chatbot APCoatings",
@@ -166,6 +169,8 @@ export const es = {
         videoLabel:
           "Vídeo sin sonido: el chatbot de APCoatings recomienda un sistema de pintura a un cliente.",
         linkLabel: "apcoatings.net",
+        /** La captura que hace de portada del vídeo. */
+        imageAlt: "Chat del asistente de AP Coatings: recomienda pintura en polvo de poliéster para aluminio en exterior y ofrece el contacto del equipo técnico",
       },
       "signature-recognition": {
         name: "Signature recognition",
@@ -181,6 +186,8 @@ export const es = {
         videoLabel:
           "Vídeo sin sonido: el servicio detecta qué casillas de un permiso están firmadas a partir de una foto.",
         linkLabel: "jield.dev",
+        /** La captura que hace de portada del vídeo. */
+        imageAlt: "Herramienta de Signature recognition: se marcan las casillas de firma sobre un PDF antes de imprimirlo",
       },
     },
   },
@@ -228,7 +235,7 @@ export const es = {
         alt: "Pedro Fernández dando la charla «IA sin humo» en BioCultura Madrid 2026",
         category: "Charla",
         title: "BioCultura Madrid 2026 · IA sin humo",
-        linkLabel: "Ver los recursos de la charla",
+        linkLabel: "Leer el resumen de la charla",
       },
       biocultura: {
         alt: "Ponencia de Pedro Fernández en BioCultura Madrid 2025",
@@ -285,7 +292,9 @@ export const es = {
     ],
     credentialsLabel: "Garantía técnica:",
     credentials:
-      "titulado en Administración de Sistemas y certificado por AWS. Desarrollo con Next.js, React, Laravel, Go, TypeScript y Node.js, con infraestructura en AWS o en tus propios servidores.",
+      "Técnico Superior en Administración de Sistemas Informáticos en Red (ASIR), titulado por el CIPFP Batoi, y certificado por AWS. Desarrollo con Next.js, React, Laravel, Go, TypeScript y Node.js, con infraestructura en AWS o en tus propios servidores.",
+    /** Enlace al perfil de LinkedIn, donde están los títulos y certificados. */
+    linkedin: "Ver certificaciones en LinkedIn",
   },
   contacto: {
     title: "Cuéntame tu caso",
@@ -304,6 +313,33 @@ export const es = {
     place: "Alcoy, Alicante",
     backToTop: "Volver arriba",
   },
+  blog: {
+    /** `<h1>` del listado. */
+    title: "Artículos y charlas",
+    /** `<title>` del listado: 60 caracteres como mucho. */
+    metaTitle: "Blog: artículos y charlas · Pedro Fernández",
+    description: "Artículos y charlas de Pedro Fernández Muñoz, programador freelance en Alcoy: IA para pymes, React, Go, Docker y administración de servidores.",
+    intro: "Lo que aprendo programando y lo que cuento en charlas.",
+    /** Listado de un idioma sin artículos propios: los que están en inglés, en su propio bloque. */
+    otherLanguage: "Artículos en inglés",
+    /** Listado: los artículos son los mismos que en Medium. Le sigue el enlace «Medium». */
+    mediumNote: "Los artículos técnicos están escritos en inglés y son los mismos que publico en",
+    /** Entrada copiada de Medium: le sigue el enlace «Medium» a la original. */
+    alsoOnMedium: "Este artículo también está publicado en",
+    types: { articulo: "Artículo", charla: "Charla" },
+    readingTime: (minutes: number) => `${minutes}\u00a0min de lectura`,
+    updated: "Actualizado el",
+    breadcrumb: "Ruta de navegación",
+    home: "Inicio",
+    allPosts: "Todas las entradas",
+    officialLink: "Ver la charla en el programa de BioCultura",
+    talkResources: "Recursos de la charla",
+    /** En las páginas de la charla: enlace a su entrada del blog. */
+    talkPost: "Leer el resumen de la charla en el blog",
+    related: "Sigue leyendo",
+    /** Caja del final de cada entrada; el botón es `nav.cta`. */
+    ctaTitle: "¿Necesitas software a medida para tu empresa?",
+  },
   notFound: {
     label: "Error 404",
     title: "Esta página no existe",
@@ -311,7 +347,12 @@ export const es = {
     cta: "Volver al inicio",
   },
   jsonLd: {
-    jobTitle: "Desarrollador de software freelance",
+    /** Títulos y certificaciones (`hasCredential` de Person). */
+    credentials: [
+      { name: "Técnico Superior en Administración de Sistemas Informáticos en Red (ASIR)", category: "Título de Formación Profesional de Grado Superior", recognizedBy: "CIPFP Batoi" },
+      { name: "Certificación de Amazon Web Services (AWS)", category: "Certificación profesional", recognizedBy: "Amazon Web Services" },
+    ],
+    jobTitle: "Programador freelance",
     serviceType: "Desarrollo de software a medida",
     catalogName: "Servicios de desarrollo de software para pymes",
     knowsAbout: [

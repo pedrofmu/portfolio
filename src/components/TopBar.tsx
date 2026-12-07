@@ -8,6 +8,7 @@ import type { Dictionary } from "../i18n";
 import LanguageSwitcher from "./LanguageSwitcher";
 import MobileNavigation from "./MobileNavigation";
 import { SECTION_IDS } from "./sections";
+import { blogPath } from "../lib/blogRoutes";
 
 export default function TopBar({ lang, nav }: { lang: Locale; nav: Dictionary["nav"] }) {
   const { scrollY } = useScroll();
@@ -51,6 +52,12 @@ export default function TopBar({ lang, nav }: { lang: Locale; nav: Dictionary["n
               {nav.sections[id]}
             </a>
           ))}
+          <a
+            href={blogPath(lang)}
+            className="text-[14.5px] font-medium whitespace-nowrap text-charcoal/75 no-underline transition-colors duration-200 hover:text-brand"
+          >
+            {nav.blog}
+          </a>
         </nav>
         <div className="flex items-center gap-2 lg:gap-1 xl:gap-3">
           <LanguageSwitcher lang={lang} label={nav.language} />
@@ -60,7 +67,7 @@ export default function TopBar({ lang, nav }: { lang: Locale; nav: Dictionary["n
           >
             {nav.cta}
           </a>
-          <MobileNavigation t={nav} />
+          <MobileNavigation t={nav} blogHref={blogPath(lang)} />
         </div>
       </div>
     </m.div>

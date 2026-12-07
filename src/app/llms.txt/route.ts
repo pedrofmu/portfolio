@@ -3,6 +3,7 @@ import { DEFAULT_LOCALE, LOCALES, LOCALE_NAMES, localePath } from "../../i18n/co
 import { getDictionary } from "../../i18n";
 import { getTalkDictionary } from "../../i18n/charla";
 import { talkPath } from "../../lib/charla";
+import { blogPath, getAllPosts, postPath } from "../../lib/blog";
 
 // `output: export` lo escribe como fichero estático (`out/llms.txt`) en el build.
 export const dynamic = "force-static";
@@ -71,6 +72,11 @@ export function GET() {
       (locale) => `- [${LOCALE_NAMES[locale]}](${SITE.url}${localePath(locale)}): ${getDictionary(locale).meta.title}`,
     ),
     `- [${talk.home.title}](${SITE.url}${talkPath(DEFAULT_LOCALE)}): ${talk.home.description}`,
+    `- [${t.blog.title}](${SITE.url}${blogPath(DEFAULT_LOCALE)}): ${t.blog.description}`,
+    "",
+    `## ${t.nav.blog}`,
+    "",
+    ...getAllPosts().map((post) => `- [${post.title}](${SITE.url}${postPath(post)}) (${post.lang}, ${post.date}): ${post.description}`),
     "",
   ];
 

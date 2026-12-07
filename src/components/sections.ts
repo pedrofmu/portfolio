@@ -1,9 +1,12 @@
-/** Secciones del menú, en orden. El texto de cada una está en el diccionario. */
+/**
+ * Secciones del menú, en orden. El texto de cada una está en el diccionario.
+ * «Dónde me has visto» no sale: con el blog el menú iba lleno, y la sección
+ * cierra la home después de «Quién soy».
+ */
 export const SECTION_IDS = [
   "servicios",
   "casos",
   "opiniones",
-  "donde-me-has-visto",
   "proceso",
   "sobre-mi",
 ] as const;
