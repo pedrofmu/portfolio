@@ -219,14 +219,39 @@ Reuse these before inventing new ones.
 - **Prints (photos of people):** `rounded-[6px]`, a 6px `#FFFDF8` border as
   the paper margin, a hairline `#D6CFBF` ring, `shadow-soft`, slight tilt.
   No offset block shadows.
-- **Service groups (`Servicios`):** the services in a few groups. Each
-  group is an `h3` on a `border-line` hairline, and its services sit in two
-  columns of plain text (one column below 820px): a 30px brush icon
-  (`ServicioIcon`), the name, one line in soft ink with what it brings and,
-  when a real case proves it, a text link that opens that case in Proyectos
-  (`CasoLink`). No examples or scenarios: the name and its line must be
-  enough. No cards and no fills, so it never reads as a grid of identical
-  boxes.
+- **Servicios, by problem (`Servicios`, `ServiciosPasos`, `ServiciosDemos`):**
+  four steps, each titled with the client's problem (display type), then
+  the service that solves it (its 30px brush icon from `ServicioIcon` and
+  the name, 15px semibold), one line in soft ink, the guide price («Desde
+  1.000 €», semibold ink) and timescale («Listo en 2–4 semanas», `muted`)
+  as two separate small items (no dot between them) and, when a real case
+  proves it, a `CasoLink` (`self-start`, or the flex column stretches it and
+  its arrow lands at the far edge). One `muted` line under the steps says
+  the prices are guides, without VAT. Each step has a demo: a simplified real interface
+  (chat, email turning into a table row, a document with detected boxes, a
+  quotes board) inside a paper slip, built from `#FFFDF8` sheets with
+  hairlines, grey ink bars for text, brand only for detections and checks,
+  the seal for the result. Labels in the demos are small body text in
+  `muted`: no monospace, no `key: value` strings. Demos are `aria-hidden`
+  (the step's text carries the meaning). From 1024px: page-scroll sticky
+  scroll, each step `min-h-[80svh]`, the active one (nearest the viewport
+  centre, tracked with `useScroll` + `useMotionValueEvent`) at full opacity
+  and the rest at 0.3, the demo in a `sticky top-0 h-svh` column swapping
+  with `AnimatePresence mode="wait"` (opacity + 24px), four thin progress
+  strokes under it, and a click on a problem scrolls to it. Never a
+  container with its own scroll. Below 1024px the steps stack (demo above
+  the text) and each demo plays once in view. Both versions are in the HTML
+  and swap with `lg:hidden` / `hidden lg:grid`, never a media-query hook.
+  Then one soft-ink line with the other services, and the **featured
+  service** (`ServicioDestacado`, «Mantener y escalar tu app hecha con IA»):
+  a full-width `paper` sheet with `shadow-soft`, a bigger heading, the
+  primary button to `#contacto` and, as its demo, the list of what it
+  includes as a review sheet whose lines turn from a muted ink brush ✗
+  into a brand brush ✓ one after another, closed by the seal. No red.
+  It links to the service's own page (see Service pages). `groups` in the
+  dictionaries is no longer drawn but stays as the full service catalogue
+  for the JSON-LD. The sticky scroll lives in `StickySteps` (shared with
+  the service pages) and the review sheet in `AuditCard`.
 - **Brush icons:** 2–4 strokes on a 28-unit grid drawn at 30px, slightly curved, of uneven
   length and width (2.2–2.6), round caps, in `#26312C` at 80% opacity, no SVG
   filter (at this size `#ink-edge` breaks the strokes). Never
@@ -316,6 +341,27 @@ Reuse these before inventing new ones.
   button. Technical articles are in English: the es and ca indexes list them
   in their own block, with `lang` on each entry. «Blog» is the last item of
   the hero nav, the TopBar and the mobile menu.
+- **Service pages (`src/components/appIa/`, route `[lang]/[servicio]`):**
+  a service with its own page and its own slug per language (`APP_IA_SLUGS`
+  in `src/lib/appIa.ts`: `/es/mantenimiento-app-hecha-con-ia/`,
+  `/ca/manteniment-app-feta-amb-ia/`, `/en/ai-built-app-maintenance/`). It
+  reads as part of the home, not as a document: the blog's quiet header
+  with «Servicios» (to `/<lang>/#servicios`) instead of «Blog», plus the
+  compact primary to `#contacto` from 640px; breadcrumbs (Inicio ›
+  Servicios › service); a hero with the `h1`, a lead, the guide prices as
+  two lines, the primary button and the `AuditCard` report tilted beside it
+  (it runs on load, its list is real content); then toned `Section`s in the
+  home's rotation (washi, paper, mist, washi, paper): symptoms as a ruled
+  two-column list with muted brush ✗, the tools as display-type names on
+  ruled rows (content, not logos or badges), the process as
+  `StickySteps` with its own demos, prices as two tilted paper sheets with
+  brand brush checks, the secondary button and the VAT note, and the FAQ as
+  native `<details>` (a brush + that turns into ✗, the answers always in
+  the HTML) beside its `h2`. It closes with the home's green Contacto and
+  the footer. Its JSON-LD: WebPage, Service with its offers (prices without
+  VAT) and FAQPage; the breadcrumbs bring their own. It goes in the sitemap
+  with its own `*_UPDATED` date and in `llms.txt`. The home links to it from
+  the featured service.
 - **Talk pages (`src/components/charla/`):** a quiet static header (wordmark,
   the talk's name, language switcher; no TopBar), breadcrumbs
   (Inicio › Blog › IA sin humo › resource), a link back to the talk's blog
@@ -334,9 +380,11 @@ Reuse these before inventing new ones.
 
 - **One orchestrated moment.** The hero text settles in once (CSS
   `animate-fade-up`, the headline's brush underline, the demo print); the
-  painting itself is still, and the demo print is the hero's only motion. Other sections use at most the existing `Reveal`
-  fade. Don't add
-  entrance animations to every element or hover effects to every card.
+  painting itself is still, and the demo print is the hero's only motion.
+  Below the hero, motion is allowed when it explains something (the
+  Servicios demos, the sticky scroll); otherwise use the `Reveal` fade.
+  Don't add entrance animations to every element for decoration, or hover
+  effects to every card.
 - **Ambient motion is slow and natural:** a carousel drifting at ~28px/s.
   Nothing pulses, glows or follows the cursor. Don't add ambient motion to
   the hero (the flock of birds was removed so nothing competes with the

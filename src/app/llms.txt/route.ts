@@ -4,6 +4,7 @@ import { getDictionary } from "../../i18n";
 import { getTalkDictionary } from "../../i18n/charla";
 import { talkPath } from "../../lib/charla";
 import { blogPath, getAllPosts, postPath } from "../../lib/blog";
+import { appIaPath } from "../../lib/appIa";
 
 // `output: export` lo escribe como fichero estático (`out/llms.txt`) en el build.
 export const dynamic = "force-static";
@@ -19,6 +20,7 @@ export function GET() {
   const t = getDictionary(DEFAULT_LOCALE);
   const talk = getTalkDictionary(DEFAULT_LOCALE);
   const home = `${SITE.url}${localePath(DEFAULT_LOCALE)}`;
+  const appIa = `${SITE.url}${appIaPath(DEFAULT_LOCALE)}`;
   const headline = [t.hero.title.start, t.hero.title.highlight, t.hero.title.end]
     .filter(Boolean)
     .join(" ");
@@ -33,12 +35,21 @@ export function GET() {
     `## ${t.servicios.title}`,
     "",
     t.servicios.intro,
-    ...t.servicios.groups.flatMap((group) => [
-      "",
-      `### ${group.title}`,
-      "",
-      ...group.items.map((item) => `- **${item.title}:** ${item.lead}`),
-    ]),
+    "",
+    ...t.servicios.pasos.map(
+      (paso) => `- **${paso.service}** (${paso.problem.toLowerCase()}): ${paso.lead} ${paso.price}, ${paso.time.toLowerCase()}.`,
+    ),
+    "",
+    t.servicios.also,
+    t.servicios.pricesNote,
+    "",
+    `### [${t.appIa.hero.title}](${appIa})`,
+    "",
+    t.appIa.hero.lead,
+    "",
+    ...t.appIa.precios.plans.map((plan) => `- **${plan.name}:** ${plan.price}. ${plan.items.join(", ")}.`),
+    "",
+    ...t.appIa.faq.items.flatMap((item) => [`**${item.q}** ${item.a}`, ""]),
     "",
     `## ${t.proceso.title}`,
     "",
@@ -71,6 +82,7 @@ export function GET() {
     ...LOCALES.map(
       (locale) => `- [${LOCALE_NAMES[locale]}](${SITE.url}${localePath(locale)}): ${getDictionary(locale).meta.title}`,
     ),
+    `- [${t.appIa.metaTitle}](${appIa}): ${t.appIa.description}`,
     `- [${talk.home.title}](${SITE.url}${talkPath(DEFAULT_LOCALE)}): ${talk.home.description}`,
     `- [${t.blog.title}](${SITE.url}${blogPath(DEFAULT_LOCALE)}): ${t.blog.description}`,
     "",

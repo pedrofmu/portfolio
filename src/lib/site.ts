@@ -23,7 +23,7 @@ export const SITE = {
    * sitemap. Se actualiza a mano: un `new Date()` por build le enseñaría a
    * Google a ignorar el dato.
    */
-  contentUpdated: "2026-12-01",
+  contentUpdated: "2026-12-07",
 
   email: "hola@pedrofm.dev",
   phone: "+34673314676",

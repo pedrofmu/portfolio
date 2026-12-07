@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { SITE } from "../lib/site";
 import { LOCALES, hreflangs, localePath, type Locale } from "../i18n/config";
 import { blogLocales, blogPath, blogPaths, getAllPosts, getPosts, postPath, postPaths } from "../lib/blog";
+import { APP_IA_UPDATED, appIaPath, appIaPaths } from "../lib/appIa";
 import { TALK_RESOURCES, TALK_UPDATED, talkPath, talkPaths, type TalkResource } from "../lib/charla";
 
 // `output: export` exige que las rutas de metadatos se resuelvan en el build.
@@ -31,6 +32,7 @@ const entry = (path: string, lastModified: string, paths: Partial<Record<Locale,
  * - Entradas: `updated` o `date` de su frontmatter.
  * - Listados: la entrada más reciente que muestran.
  * - Charla: `TALK_UPDATED`.
+ * - Página de apps hechas con IA: `APP_IA_UPDATED`.
  *
  * Sin `images`: las imágenes ya las encuentra Google rastreando el HTML.
  */
@@ -46,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...LOCALES.map((locale) => entry(localePath(locale), SITE.contentUpdated, homes)),
+    ...LOCALES.map((locale) => entry(appIaPath(locale), APP_IA_UPDATED, appIaPaths())),
     ...blogLocales().map((locale) => entry(blogPath(locale), latest(locale), blogPaths())),
     ...getAllPosts().map((post) => entry(postPath(post), post.lastModified, postPaths(post))),
     ...talk(),

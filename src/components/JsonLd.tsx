@@ -2,6 +2,7 @@ import { SITE } from "../lib/site";
 import { GOOGLE_REVIEWS } from "../lib/reviews";
 import { BUSINESS_ID, HOME_URL, PERSON_ID, WEBSITE_ID } from "../lib/jsonLd";
 import { localePath, type Locale } from "../i18n/config";
+import { appIaPath } from "../lib/appIa";
 import { getDictionary, type Dictionary } from "../i18n";
 
 /**
@@ -126,6 +127,8 @@ function buildGraph(lang: Locale, t: Dictionary) {
               serviceType: jsonLd.serviceType,
               name: service.title,
               description: service.lead,
+              // El servicio con página propia la enlaza: refuerza esa URL.
+              ...(service.id === "mantener" ? { url: `${SITE.url}${appIaPath(lang)}` } : {}),
               provider: { "@id": businessId },
               areaServed,
             },

@@ -15,6 +15,19 @@ type Servicio = {
   caso?: { id: CasoId; label: string };
 };
 
+/** Un paso de Servicios: el problema del cliente (título), el servicio que lo
+ * resuelve con su icono (`id`), qué aporta y, si lo hay, el caso real. */
+type Paso = {
+  id: ServicioId;
+  problem: string;
+  service: string;
+  lead: string;
+  caso?: { id: CasoId; label: string };
+  /** Precio y plazo orientativos (sin IVA; ver `pricesNote`). */
+  price: string;
+  time: string;
+};
+
 export const es = {
   meta: {
     /** 60 caracteres: entra entero en el SERP. Primero el servicio, luego el nombre. */
@@ -56,8 +69,12 @@ export const es = {
   },
   servicios: {
     title: "Servicios",
-    intro:
-      "Lo que más hago para pymes, cada servicio a medida de cómo trabajáis.",
+    intro: "Empiezo por tu problema, no por la tecnología.",
+    /**
+     * `groups` ya no se pinta en la sección (ahora va por problemas, en
+     * `pasos`), pero sigue siendo el catálogo completo de servicios del
+     * JSON-LD y de llms.txt.
+     */
     groups: [
       {
         title: "Gestión de tu empresa",
@@ -128,6 +145,293 @@ export const es = {
         ] as Servicio[],
       },
     ],
+    pasos: [
+      {
+        id: "crm",
+        problem: "Tu información está repartida entre correos, Excel y WhatsApp",
+        service: "CRM, ERP y cuadros de mando",
+        lead: "Clientes, presupuestos y cifras en un solo sitio, al día.",
+        caso: { id: "biocultura", label: "Ver el caso de BioCultura" },
+        price: "Desde 1.500\u00a0€",
+        time: "Listo en 2–4\u00a0semanas",
+      },
+      {
+        id: "automatizaciones",
+        problem: "Pasas las tardes copiando datos de un sitio a otro",
+        service: "Automatizaciones",
+        lead: "Los pedidos, facturas y avisos pasan solos de un programa a otro.",
+        price: "Desde 500\u00a0€",
+        time: "Listo en 1\u00a0semana",
+      },
+      {
+        id: "documentos",
+        problem: "Revisas papeles a mano, uno por uno",
+        service: "Digitalizar documentos",
+        lead: "Haces una foto y el documento se convierte en datos revisados.",
+        caso: { id: "signature-recognition", label: "Ver el caso de Signature recognition" },
+        price: "Desde 1.000\u00a0€",
+        time: "Listo en 2–3\u00a0semanas",
+      },
+      {
+        id: "chatbots",
+        problem: "Tus clientes preguntan lo mismo 20 veces al día",
+        service: "Chatbot",
+        lead: "Responde a cualquier hora y te pasa a quien de verdad quiere comprar.",
+        caso: { id: "apcoatings", label: "Ver el caso de APCoatings" },
+        price: "Desde 800\u00a0€",
+        time: "Listo en 2–3\u00a0semanas",
+      },
+    ] as Paso[],
+    /** Textos de las demos de cada paso (decorativas, `aria-hidden`). */
+    demos: {
+      chat: {
+        label: "Chat de tu web",
+        question: "¿Hacéis envíos a Valencia?",
+        answer: "Sí, en 24 a 48\u00a0horas. ¿Cuántas unidades necesitas?",
+        reply: "Unas 200, para el viernes.",
+        note: "Cliente interesado: avisado a ventas",
+      },
+      email: {
+        label: "Correo entrante",
+        subject: "Pedido #1043",
+        from: "Distribuciones Llopis",
+        body: "12 cajas de la referencia A-220. Entrega el jueves.",
+        columns: ["Pedido", "Cliente", "Cajas"],
+        rows: [
+          ["#1041", "Ferrer", "4"],
+          ["#1042", "Molina", "20"],
+        ],
+        newRow: ["#1043", "Llopis", "12"],
+        note: "Procesado sin copiar nada a mano",
+      },
+      documento: {
+        label: "Albarán de entrega",
+        box: "Recuadro",
+        signature: "Firma",
+        found: "3 recuadros detectados",
+        note: "Firmado: listo para archivar",
+      },
+      tablero: {
+        label: "Presupuestos",
+        from: "Enviado",
+        to: "Aceptado",
+        cards: [
+          ["Molina", "950\u00a0€"],
+          ["Ferrer", "2.400\u00a0€"],
+          ["Llopis", "4.100\u00a0€"],
+        ],
+        metric: "Aceptado este mes",
+        before: "18.600\u00a0€",
+        after: "21.000\u00a0€",
+      },
+    },
+    also: "También: tiendas online, agentes de IA y soluciones a medida para lo que no encaja en ninguna caja.",
+    pricesNote: "Precios y plazos orientativos, sin IVA. El presupuesto final depende de tu caso.",
+    destacado: {
+      title: "¿Hiciste tu app con IA y funciona… hasta que no?",
+      body: "Lovable, Bolt, Cursor o v0 te llevan al primer 80\u00a0%. Yo me encargo del resto: que sea segura, legal, que aguante más usuarios y que alguien responda cuando falle.",
+      cta: "Cuéntame qué app tienes",
+      prices: ["Revisión inicial desde 600\u00a0€, en 1\u00a0semana", "Mantenimiento desde 65\u00a0€ al mes"],
+      more: "Cómo trabajo con apps hechas con IA",
+      auditTitle: "Lo que reviso y mantengo",
+      audit: [
+        "Revisión de seguridad",
+        "Base de datos y permisos",
+        "Copias de seguridad",
+        "RGPD y normativa",
+        "Despliegue en AWS o en tus servidores",
+        "Mantenimiento mensual",
+      ],
+      result: "Lista para usarse en serio",
+    },
+  },
+  /** Página del servicio de apps hechas con IA (`/es/mantenimiento-app-hecha-con-ia/`). */
+  appIa: {
+    /** `<title>`: 60 caracteres como mucho. */
+    metaTitle: "Mantenimiento de apps hechas con IA · Pedro Fernández Muñoz",
+    /** 150 caracteres: las herramientas tal y como se buscan, y el precio. */
+    description:
+      "¿Tu app de Lovable, Bolt, Cursor o v0 falla en producción? La reviso, la hago segura y legal, la despliego y la mantengo. Revisión desde 600 €.",
+    breadcrumb: "Ruta de navegación",
+    crumbServices: "Servicios",
+    crumb: "Apps hechas con IA",
+    hero: {
+      title: "Mantenimiento de apps hechas con IA",
+      lead: "Lovable, Bolt, Cursor, v0 o Replit te llevan al primer 80 %. Yo me encargo del resto: que tu app sea segura y legal, que aguante más usuarios y que alguien responda cuando falle.",
+      prices: ["Revisión desde 600 €, en 1 semana", "Mantenimiento desde 65 € al mes"],
+      cta: "Cuéntame qué app tienes",
+      auditTitle: "Informe de tu app",
+      audit: [
+        "Cada cliente ve solo sus datos",
+        "Claves de la API fuera del código",
+        "Copias de seguridad automáticas",
+        "RGPD y textos legales",
+        "Aguanta más usuarios",
+        "Alguien vigila y responde",
+      ],
+      result: "Lista para producción",
+    },
+    sintomas: {
+      title: "¿Te suena?",
+      intro: "Es lo que más veo en apps hechas con vibe coding. Nada de esto se nota hasta que pasa.",
+      items: [
+        "Va bien con cinco usuarios y se cae con cincuenta.",
+        "Un cliente puede ver los datos de otro: las reglas de Supabase o Firebase están abiertas.",
+        "Las claves de OpenAI o de Stripe están en el código que descarga el navegador.",
+        "Cada cambio que le pides a la IA rompe otra cosa.",
+        "No hay copias de seguridad, o no sabes dónde están.",
+        "No tienes política de privacidad ni contratos con tus proveedores.",
+      ],
+    },
+    herramientas: {
+      title: "Trabajo con lo que usaste",
+      intro: "No hace falta rehacer la app: parto de tu código y de tus cuentas.",
+      groups: [
+        { title: "Con qué la hiciste", items: ["Lovable", "Bolt", "Cursor", "v0", "Replit", "Claude Code"] },
+        { title: "Dónde vive", items: ["Supabase", "Firebase", "Vercel", "Netlify", "Stripe", "AWS"] },
+      ],
+    },
+    proceso: {
+      title: "Cómo lo hago",
+      intro: "Primero lo que pone en riesgo a tus clientes; después, lo que te deja crecer.",
+      steps: [
+        {
+          id: "revision",
+          title: "Reviso tu app",
+          body: "En una semana te doy un informe claro: qué está bien, qué es urgente y cuánto cuesta arreglarlo.",
+          price: "Desde 600 €",
+          time: "1 semana",
+        },
+        {
+          id: "urgente",
+          title: "Arreglo lo urgente",
+          body: "Primero la seguridad y los permisos: que cada usuario vea solo lo suyo y que las claves no estén a la vista.",
+          price: "",
+          time: "",
+        },
+        {
+          id: "despliegue",
+          title: "La pongo en un sitio sólido",
+          body: "Despliegue en AWS o en tus servidores, con copias de seguridad y un entorno de pruebas para no romper la app de tus clientes.",
+          price: "",
+          time: "",
+        },
+        {
+          id: "mantenimiento",
+          title: "La mantengo cada mes",
+          body: "Actualizaciones, vigilancia y una persona que responde cuando algo falla. Si quieres crecer, sigo con las funciones nuevas.",
+          price: "Desde 65 € al mes",
+          time: "",
+        },
+      ],
+      demos: {
+        revision: {
+          label: "Informe de la revisión",
+          rows: [
+            ["Claves de OpenAI visibles en el navegador", "Urgente"],
+            ["La tabla de clientes no tiene reglas de acceso", "Urgente"],
+            ["Consultas lentas: faltan índices", "Mejorable"],
+            ["Inicio de sesión bien configurado", "Bien"],
+          ],
+          note: "Prioridades y presupuesto, por escrito",
+        },
+        urgente: {
+          label: "Lo que ve Luis",
+          columns: ["Pedido", "Cliente"],
+          own: ["#208", "Luis"],
+          others: [
+            ["#209", "Ana"],
+            ["#210", "Marta"],
+          ],
+          blocked: "Sin acceso",
+          note: "Regla nueva: cada cliente ve solo lo suyo",
+        },
+        despliegue: {
+          label: "Publicación",
+          steps: [
+            "Pruebas automáticas superadas",
+            "Copia de la base de datos hecha",
+            "Publicado en producción",
+            "Responde en 180 ms",
+          ],
+          note: "Sin cortes para tus usuarios",
+        },
+        mantenimiento: {
+          label: "Informe de noviembre",
+          metrics: [
+            ["Disponible", "99,9 %"],
+            ["Copias hechas", "30 de 30"],
+            ["Actualizaciones", "4"],
+            ["Avisos resueltos", "1"],
+          ],
+          note: "Te lo mando cada mes",
+        },
+      },
+    },
+    precios: {
+      title: "Precios",
+      plans: [
+        {
+          name: "Revisión inicial",
+          price: "Desde 600 €",
+          time: "En 1 semana",
+          items: [
+            "Seguridad y permisos",
+            "Base de datos y rendimiento",
+            "Costes de servidores y de IA",
+            "RGPD y textos legales",
+            "Informe con prioridades y presupuesto",
+          ],
+        },
+        {
+          name: "Mantenimiento",
+          price: "Desde 65 € al mes",
+          time: "Después de la revisión",
+          items: [
+            "Copias de seguridad",
+            "Actualizaciones de seguridad",
+            "Vigilancia: me entero yo antes que tus clientes",
+            "Arreglo de fallos",
+            "Una persona que responde",
+          ],
+        },
+      ],
+      note: "Precios orientativos, sin IVA. Los arreglos y las funciones nuevas se presupuestan antes de empezar.",
+      cta: "Pedir una revisión",
+    },
+    faq: {
+      title: "Preguntas frecuentes",
+      items: [
+        {
+          q: "¿Tengo que rehacer la app desde cero?",
+          a: "Casi nunca. Parto de tu código: arreglo lo peligroso, ordeno lo que frena y dejo el resto como está. Solo propongo rehacer una parte si sale más barato que mantenerla.",
+        },
+        {
+          q: "¿Trabajas con apps hechas con Lovable, Bolt, v0 o Replit?",
+          a: "Sí, y con lo que suelen llevar debajo: Supabase, Firebase, Vercel, Netlify o Stripe. Si la hiciste con Cursor o Claude Code, igual: al final es código.",
+        },
+        {
+          q: "¿Qué es el vibe coding y por qué da problemas?",
+          a: "Es crear una app pidiéndole a la IA lo que quieres, sin escribir el código tú. Para probar una idea es estupendo. El problema llega en producción: la IA hace que funcione, pero no revisa la seguridad, los permisos ni la ley si no se lo pides.",
+        },
+        {
+          q: "¿Mi app tiene que cumplir el RGPD?",
+          a: "Si guarda datos de personas, sí: textos legales, contratos con tus proveedores (Supabase, OpenAI…), dónde están los datos y cuánto tiempo se guardan. Lo reviso y te digo qué falta.",
+        },
+        {
+          q: "¿El código y las cuentas siguen siendo míos?",
+          a: "Sí. Trabajo con tu repositorio y con tus cuentas, así que todo sigue siendo tuyo y sigue funcionando aunque un día dejemos de trabajar juntos.",
+        },
+        {
+          q: "¿Cuánto cuesta?",
+          a: "La revisión, desde 600 € y una semana. El mantenimiento, desde 65 € al mes. Los arreglos y las funciones nuevas, con presupuesto antes de empezar.",
+        },
+        {
+          q: "¿Trabajas en remoto?",
+          a: "Sí, con empresas de toda España. Y si estás cerca de Alcoy, nos vemos en persona.",
+        },
+      ],
+    },
   },
   casos: {
     title: "Casos reales de digitalización de pymes",

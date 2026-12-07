@@ -39,7 +39,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <TopBar lang={lang} nav={t.nav} />
       <main id="contenido" tabIndex={-1} className="outline-none">
         <Hero lang={lang} t={t.hero} nav={t.nav} casos={t.casos} />
-        <Servicios t={t.servicios} />
+        <Servicios lang={lang} t={t.servicios} />
         <Casos lang={lang} t={t.casos} newTab={t.newTab} />
         <Opiniones lang={lang} t={t.opiniones} newTab={t.newTab} />
         <Proceso t={t.proceso} />
