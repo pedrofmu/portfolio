@@ -113,7 +113,8 @@ function buildGraph(lang: Locale, t: Dictionary) {
             // El texto original, en castellano, en todas las páginas: es el que está en Google.
             reviewBody: getDictionary("es").opiniones.reviews[item.id].join("\n\n"),
             inLanguage: "es",
-            itemReviewed: { "@id": businessId },
+            // Sin `itemReviewed`: anidada en `review`, el negocio ya es el elemento reseñado
+            // y Google marca el campo como conflicto de dirección.
           })),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
