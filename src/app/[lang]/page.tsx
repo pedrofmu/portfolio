@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import FloatingWhatsApp from "../../components/FloatingWhatsApp";
@@ -7,8 +6,8 @@ import TopBar from "../../components/TopBar";
 import Hero from "../../components/Hero";
 import Servicios from "../../components/Servicios";
 import Casos from "../../components/Casos";
-import CasoLink from "../../components/CasoLink";
-import Opiniones, { GoogleRating } from "../../components/Opiniones";
+import ClientProof from "../../components/ClientProof";
+import Opiniones from "../../components/Opiniones";
 import DondeMeHasVisto from "../../components/DondeMeHasVisto";
 import Proceso from "../../components/Proceso";
 import SobreMi from "../../components/SobreMi";
@@ -42,27 +41,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <TopBar lang={lang} nav={t.nav} />
       <main id="contenido" tabIndex={-1} className="home outline-none">
         <Hero hero={t.hero} sobreMi={t.sobreMi} casos={t.casos} />
-        <div className="bg-mist">
-          <div className="frame proof">
-            <a href="#opiniones" className="inline-flex items-center">
-              <GoogleRating lang={lang} t={t.opiniones} />
-            </a>
-            <div className="flex items-center gap-6 max-[540px]:flex-col max-[540px]:gap-1">
-              <span>{t.hero.clients}</span>
-              <div className="client-logos">
-                <CasoLink caso="biocultura">
-                  <Image src="/assets/clientes/biocultura.png" alt="BioCultura" width={112} height={38} />
-                </CasoLink>
-                <CasoLink caso="apcoatings">
-                  <Image src="/assets/clientes/apcoatings.png" alt="AP Coatings" width={38} height={38} className="rounded-full" />
-                </CasoLink>
-                <CasoLink caso="signature-recognition">
-                  <Image src="https://jield.dev/jield-logo.svg" alt="Jield.NL" width={88} height={38} referrerPolicy="no-referrer" />
-                </CasoLink>
-              </div>
-            </div>
-          </div>
-        </div>
+        <ClientProof lang={lang} t={t} />
         <Servicios lang={lang} t={t.servicios} />
         <section id="alcoy" aria-labelledby="alcoy-title" className="bg-rust-light text-ink">
           <div className="frame grid gap-y-6 py-12 md:grid-cols-[40%_1fr] md:gap-x-[5%] md:py-[clamp(72px,8vw,116px)]">

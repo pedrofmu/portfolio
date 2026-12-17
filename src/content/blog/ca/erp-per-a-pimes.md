@@ -1,29 +1,29 @@
 ---
-title: "ERP per a pimes amb comandes, magatzem i facturació"
+title: "Un ERP perquè tot l’equip use les mateixes dades"
 seoTitle: "ERP a mida per a pimes"
-description: "Connecte vendes, magatzem i facturació en un ERP a mida per a la teua pime. Pots consultar l’estoc disponible i seguir els lliuraments parcials de cada comanda."
+description: "Coordina les compres, les vendes i la facturació de la teua pime en un ERP a mida. Cada equip treballa amb les mateixes dades i pot seguir cada operació."
 date: "2026-12-17"
 lang: ca
 slug: erp-per-a-pimes
 type: servicio
-tags: ["ERP a mida per a pimes", "ERP per a comandes i magatzem"]
+tags: ["ERP a mida per a pimes", "Un ERP perquè tot l’equip use les mateixes dades"]
 translations:
   es: erp-para-pymes
   en: erp-for-small-businesses
 ---
 
-Hi ha 30 caixes a la nau i 24 estan reservades. Si un comercial en promet deu per a demà, en faltaran quatre. Per a configurar l’ERP, primer acordem en quin moment una caixa deixa d’estar disponible per a vendre-la.
+Quan algú canvia una quantitat o una data, els altres ho han de saber abans de comprar material, prometre una entrega o emetre una factura.
 
-## Seguisc una comanda per l’empresa
+## Un sol registre per operació
 
-Parle amb qui ven, qui prepara l’enviament i qui factura. Els demane la comanda, l’albarà i la factura d’una mateixa operació. Així veig on es torna a escriure la referència i quin programa té la quantitat correcta.
+Seguisc una operació de principi a fi amb les persones que hi intervenen. Acordem qui pot canviar cada dada i connecte les àrees que necessites, des de compres i magatzem fins a vendes i administració.
 
-Connecte els registres pel número de comanda. Si ja uses un programa de facturació, revise quines dades admet perquè pugues conservar-lo.
+## Implantació per etapes
 
-## La prova del lliurament parcial
+Comence pel procés que més faena et dona. Si ja tens un programa que et funciona, revise com connectar-lo. Abans del canvi compare els resultats amb un tancament que ja tingues quadrat.
 
-Si hui ixen 18 de les 24 caixes reservades, n’han de quedar 12 a la nau, sis pendents de lliurar i sis lliures. Comprove amb tu les tres xifres i quina quantitat toca facturar segons l’acord amb el client.
+## Quant pots vendre hui
 
-Abans de canviar de sistema compare el resultat amb el tancament d’un dia que ja tingues quadrat.
+Imagina que hi ha 30 caixes i 24 estan reservades. Si hui n’ixen 18, en queden 12 al magatzem, però només sis estan lliures. L’ERP distingix les existències de les reserves perquè vendes sàpia què pot oferir.
 
 Pedro

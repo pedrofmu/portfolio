@@ -47,7 +47,7 @@ export const ca: Dictionary = {
   },
   servicios: {
     title: "Serveis",
-    intro: "Desenvolupe programari per a pimes i el connecte amb els programes que ja uses. En cada servei t’explique com treballe.",
+    intro: "Menys temps copiant dades i més marge per a atendre els clients. Tria què vols millorar i t’explique com connectar-ho amb les eines que ja uses.",
     groups: [
       {
         title: "Gestió de l’empresa",
@@ -55,33 +55,35 @@ export const ca: Dictionary = {
           {
             id: "crm",
             slug: "crm-a-mida",
-            title: "CRM per a clients i pressupostos",
-            lead: "Et prepare una fitxa per client amb les ofertes, l’última conversa i la data de la pròxima telefonada.",
+            heading: "Un CRM perquè no se t’escape cap venda",
+            title: "CRM a mida",
+            lead: "El teu equip sap a qui ha de telefonar, què vau acordar i quin és el pas següent, encara que canvie qui atén el client.",
           },
           {
             id: "erp",
             slug: "erp-per-a-pimes",
-            title: "ERP per a comandes i magatzem",
-            lead: "Connecte vendes, magatzem i facturació perquè pugues seguir cada comanda des de la reserva de material fins al cobrament.",
+            heading: "Un ERP perquè tot l’equip use les mateixes dades",
+            title: "ERP a mida per a pimes",
+            lead: "Cada departament veu què s’ha fet i què falta. La informació passa d’un equip a un altre sense haver de tornar a escriure-la.",
           },
           {
             id: "cuadros",
             slug: "quadres-de-comandament",
-            title: "Quadres de comandament",
-            lead: "Reunisc vendes, marges i comandes pendents en un panell. Pots obrir el detall de cada xifra.",
+            heading: "Un quadre de comandament per a decidir on actuar",
+            title: "Quadres de comandament a mida",
+            lead: "Detecta què ha canviat en el teu negoci i arriba al detall de cada xifra sense demanar un altre informe.",
           },
           {
             id: "tienda",
             slug: "botiga-en-linia",
-            title: "Botigues en línia",
-            lead: "Cree la teua botiga o connecte la que tens amb el magatzem perquè cada venda actualitze les existències.",
+            heading: "Una botiga en línia que facilita cada venda",
+            title: "Desenvolupament de botigues en línia",
+            lead: "Els teus clients troben el que busquen i compren des del mòbil. Tu gestiones el catàleg, els cobraments i els enviaments des d’un mateix lloc.",
           },
         ],
-        offer: {
-          scope: "CRM, ERP i quadres de comandament",
-          price: "Des de 1.500\u00a0€",
-          time: "A punt en 2–4\u00a0setmanes",
-        },
+        offers: [
+          { services: ["crm", "erp", "cuadros"], scope: "CRM, ERP i quadres de comandament", price: "Des de 1.500\u00a0€", time: "A punt en 2–4\u00a0setmanes" },
+        ],
         caso: { id: "biocultura", label: "Veure el cas de BioCultura" },
       },
       {
@@ -90,27 +92,29 @@ export const ca: Dictionary = {
           {
             id: "automatizaciones",
             slug: "automatitzar-comandes",
+            heading: "Automatitza tasques i guanya temps",
             title: "Automatització de tasques",
-            lead: "Faig que les comandes que reps per correu es registren en el teu programa i que el magatzem reba un avís.",
+            lead: "Deixa de copiar dades entre programes. Les tasques repetitives es fan soles i el teu equip rep les excepcions que necessiten una decisió.",
           },
           {
             id: "agentes",
             slug: "agents-ia",
-            title: "Agents d’IA per al teu equip",
-            lead: "Cree un assistent que consulta els teus programes i prepara accions, com ara redactar una oferta perquè l’aproves.",
+            heading: "Un agent d’IA que accelera el teu negoci",
+            title: "Agents d’IA a mida",
+            lead: "Delega cerques, comprovacions i esborranys. L’agent consulta les teues eines i et deixa la faena preparada per a decidir.",
           },
           {
             id: "chatbots",
             slug: "xatbot-web",
-            title: "Xatbot amb IA per al teu web",
-            lead: "Instal·le un xat que respon amb el teu catàleg i les condicions d’enviament. Si cal parlar amb vendes, et passa la consulta.",
+            heading: "Un xatbot que resol els dubtes dels teus clients",
+            title: "Xatbots amb IA per al teu web",
+            lead: "Els teus clients reben respostes inclús fora d’horari. Quan necessiten parlar amb tu, t’arriba la consulta amb el context.",
           },
         ],
-        offer: {
-          scope: "Automatitzacions i agents d’IA",
-          price: "Des de 500\u00a0€",
-          time: "A punt en 1\u00a0setmana",
-        },
+        offers: [
+          { services: ["automatizaciones"], scope: "Automatitzacions", price: "Des de 500\u00a0€", time: "A punt en 1\u00a0setmana" },
+          { services: ["agentes"], scope: "Agents d’IA", price: "Des de 750 €", time: "A punt en 2 setmanes" },
+        ],
         caso: { id: "primilla", label: "Veure l’agent d’IA Primilla" },
       },
       {
@@ -119,18 +123,20 @@ export const ca: Dictionary = {
           {
             id: "soluciones",
             slug: "programari-a-mida",
-            title: "Programari a mida",
-            lead: "Desenvolupe aplicacions per a processos propis de la teua empresa, com ara planificar torns o gestionar comunicats de treball.",
+            heading: "Programari que s’adapta a la teua manera de treballar",
+            title: "Programari a mida per a empreses",
+            lead: "El teu equip pot seguir els seus processos sense haver d’encaixar a la força en una eina estàndard.",
           },
         ],
         caso: { id: "signature-recognition", label: "Veure com Jield comprova les signatures" },
       },
     ],
+    related: "Altres serveis i projectes",
     pricesNote: "Preus i terminis orientatius, sense IVA. El pressupost final depén del teu cas.",
     destacado: {
       id: "mantener",
-      title: "Manteniment d’apps fetes amb IA",
-      lead: "Revise el codi i els permisos de la teua app. M’encarregue de les còpies de seguretat, les actualitzacions i les incidències.",
+      title: "La teua app feta amb IA, al dia i en marxa",
+      lead: "M’encarregue del manteniment de la teua app. Revise els canvis, vigile les errades i responc quan necessites ajuda.",
       prices: ["Revisió inicial des de 600\u00a0€, en 1\u00a0setmana", "Manteniment des de 65\u00a0€ al mes"],
       more: "Veure què inclou",
     },
@@ -138,37 +144,37 @@ export const ca: Dictionary = {
   appIa: {
     metaTitle: "Manteniment d’apps fetes amb IA · Pedro Fernández Muñoz",
     description:
-      "La teua app de Lovable, Bolt, Cursor o v0 falla en producció? La revise, la faig segura i legal, la desplegue i la mantinc. Revisió des de 600 €.",
-    breadcrumb: "Ruta de navegació",
-    crumbServices: "Serveis",
+      "Has fet l’app amb Lovable, Bolt, Cursor o v0? Revise qui pot veure les dades dels teus clients i què pot fallar quan publiques canvis. Des de 600 €.",
     crumb: "Apps fetes amb IA",
     hero: {
       title: "Manteniment d’apps fetes amb IA",
-      lead: "Lovable, Bolt, Cursor, v0 o Replit et porten al primer 80 %. Jo m’encarregue de la resta: que la teua app siga segura i legal, que aguante més usuaris i que algú responga quan falle.",
+      heading: "La teua app feta amb IA, al dia i en marxa",
+      lead: "El teu negoci ja depén de l’app que vas crear amb IA. Revise el codi, prove els canvis i m’encarregue del manteniment perquè pugues continuar usant-la amb confiança.",
       prices: ["Revisió des de 600 €, en 1 setmana", "Manteniment des de 65 € al mes"],
       cta: "Conta’m quina app tens",
-      auditTitle: "Informe de la teua app",
-      audit: [
-        "Cada client veu només les seues dades",
-        "Claus de l’API fora del codi",
-        "Còpies de seguretat automàtiques",
-        "RGPD i textos legals",
-        "Aguanta més usuaris",
-        "Algú vigila i respon",
-      ],
-      result: "A punt per a producció",
     },
     sintomas: {
-      title: "Et sona?",
-      intro: "És el que més veig en apps fetes amb vibe coding. Res d’açò es nota fins que passa.",
+      title: "Per què cal revisar-la si ja funciona?",
+      intro: "Una app pot superar la primera prova i fallar quan canvia un permís o es repetix una operació. Estos tres exemples mostren què pots perdre.",
       items: [
-        "Va bé amb cinc usuaris i cau amb cinquanta.",
-        "Un client pot veure les dades d’un altre: les regles de Supabase o Firebase estan obertes.",
-        "Les claus d’OpenAI o d’Stripe estan en el codi que descarrega el navegador.",
-        "Cada canvi que li demanes a la IA en trenca un altre.",
-        "No hi ha còpies de seguretat, o no saps on estan.",
-        "No tens política de privacitat ni contractes amb els teus proveïdors.",
+        {
+          title: "Cobres una vegada i envies dos",
+          body: "La passarel·la repetix l’avís de pagament i l’app crea un altre enviament. Si cada paquet extra et costa 80 € i l’errada es repetix en 100 comandes, perds 8.000 €.",
+        },
+        {
+          title: "Un client descarrega factures d’altres",
+          body: "Lluís obri la factura d’Anna amb l’adreça i el DNI. Ja tens una bretxa de dades. El RGPD t’obliga a documentar-la i a avaluar si cal notificar-la.",
+          source: "Què exigix l’AEPD",
+          href: "https://www.aepd.es/preguntas-frecuentes/2-rgpd/11-brechas-de-datos-personales/FAQ-0233-a-quien-hay-que-notificar-las-brechas-de-datos-personales",
+        },
+        {
+          title: "La teua marca perd el que la distingix",
+          body: "Fabriques a mida a Alcoi i la IA ho resumix en «solucions de qualitat». Si la botiga diu el mateix que les altres, per què pagar més? En xarxes, tres experiments van vincular l’ús d’IA amb una menor autenticitat percebuda de la marca.",
+          source: "Estudi sobre marques en xarxes socials",
+          href: "https://www.sciencedirect.com/science/article/pii/S0969698924000869",
+        },
       ],
+      talk: "En la meua xarrada «IA sin humo» explique quan convé fiar-se de la IA",
     },
     herramientas: {
       title: "Treballe amb el que vas usar",
@@ -180,79 +186,33 @@ export const ca: Dictionary = {
     },
     proceso: {
       title: "Com ho faig",
-      intro: "Primer el que posa en risc els teus clients; després, el que et deixa créixer.",
+      intro: "Comence per les funcions de què depén el teu negoci. Prove els canvis en una còpia de l’app abans de publicar-los.",
       steps: [
         {
-          id: "revision",
           title: "Revise la teua app",
-          body: "En una setmana et done un informe clar: què està bé, què és urgent i quant costa arreglar-ho.",
-          price: "Des de 600 €",
-          time: "1 setmana",
+          body: "Comprove qui pot accedir a les dades i prove les tasques que més uses. Busque també errades que només apareixen si una operació s’interromp o es repetix.",
         },
         {
-          id: "urgente",
-          title: "Arregle el que és urgent",
-          body: "Primer la seguretat i els permisos: que cada usuari veja només el seu i que les claus no estiguen a la vista.",
-          price: "",
-          time: "",
+          title: "Et dic què cal arreglar primer",
+          body: "En una setmana et done un informe amb els riscos i el cost de cada reparació. Tu decidixes què autoritzes.",
         },
         {
-          id: "despliegue",
-          title: "La pose en un lloc sòlid",
-          body: "Desplegament en AWS o en els teus servidors, amb còpies de seguretat i un entorn de proves per a no trencar l’app dels teus clients.",
-          price: "",
-          time: "",
+          title: "Corregisc i torne a provar",
+          body: "Corregisc les errades que aproves i repetisc les proves. Deixe comprovacions automàtiques per a detectar si una actualització torna a causar el mateix problema.",
         },
         {
-          id: "mantenimiento",
-          title: "La mantinc cada mes",
-          body: "Actualitzacions, vigilància i una persona que respon quan alguna cosa falla. Si vols créixer, continue amb les funcions noves.",
-          price: "Des de 65 € al mes",
-          time: "",
+          title: "Vigile l’app publicada",
+          body: "Abans de publicar faig una còpia de seguretat. Amb el manteniment mensual revise les alertes i m’ocupe de les errades.",
         },
       ],
-      demos: {
-        revision: {
-          label: "Informe de la revisió",
-          rows: [
-            ["Claus d’OpenAI visibles en el navegador", "Urgent"],
-            ["La taula de clients no té regles d’accés", "Urgent"],
-            ["Consultes lentes: falten índexs", "Millorable"],
-            ["Inici de sessió ben configurat", "Bé"],
-          ],
-          note: "Prioritats i pressupost, per escrit",
-        },
-        urgente: {
-          label: "El que veu Lluís",
-          columns: ["Comanda", "Client"],
-          own: ["#208", "Lluís"],
-          others: [
-            ["#209", "Anna"],
-            ["#210", "Marta"],
-          ],
-          blocked: "Sense accés",
-          note: "Regla nova: cada client veu només el seu",
-        },
-        despliegue: {
-          label: "Publicació",
-          steps: [
-            "Proves automàtiques superades",
-            "Còpia de la base de dades feta",
-            "Publicat en producció",
-            "Respon en 180 ms",
-          ],
-          note: "Sense talls per als teus usuaris",
-        },
-        mantenimiento: {
-          label: "Informe de novembre",
-          metrics: [
-            ["Disponible", "99,9 %"],
-            ["Còpies fetes", "30 de 30"],
-            ["Actualitzacions", "4"],
-            ["Avisos resolts", "1"],
-          ],
-          note: "Te l’envie cada mes",
-        },
+      test: {
+        caption: "Exemple d’un avís de pagament duplicat",
+        columns: ["Comanda #208", "Abans", "Després"],
+        rows: [
+          ["Avisos de pagament", "2", "2"],
+          ["Cobraments", "1", "1"],
+          ["Enviaments", "2", "1"],
+        ],
       },
     },
     precios: {
@@ -290,6 +250,10 @@ export const ca: Dictionary = {
       title: "Preguntes freqüents",
       items: [
         {
+          q: "Per què no demanar a la IA que revise el seu codi?",
+          a: "Pot ajudar-te a trobar errades, però també pot partir de la mateixa suposició quan escriu el codi i quan el revisa. Per exemple, pot donar per fet que només qui ha fet la comanda té l’enllaç. Jo comprove què passa si una altra persona el rep i l’obri.",
+        },
+        {
           q: "He de refer l’app des de zero?",
           a: "Quasi mai. Partisc del teu codi: arregle el que és perillós, ordene el que frena i deixe la resta com està. Només propose refer una part si ix més barat que mantindre-la.",
         },
@@ -299,7 +263,7 @@ export const ca: Dictionary = {
         },
         {
           q: "Què és el vibe coding i per què dona problemes?",
-          a: "És crear una app demanant-li a la IA el que vols, sense escriure tu el codi. Per a provar una idea és estupend. El problema arriba en producció: la IA fa que funcione, però no revisa la seguretat, els permisos ni la llei si no li ho demanes.",
+          a: "Li descrius a la IA què vols i ella escriu el codi. Pots muntar una agenda de cites en una vesprada i veure que accepta reserves. Per a saber si pots usar-la en el teu negoci, també cal provar què passa quan dos persones reserven l’última hora lliure alhora.",
         },
         {
           q: "La meua app ha de complir el RGPD?",

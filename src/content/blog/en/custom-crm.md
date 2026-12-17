@@ -1,27 +1,29 @@
 ---
-title: "Custom CRM for tracking quotes and sales calls"
-seoTitle: "Custom CRM development for sales teams"
-description: "I build a CRM that keeps every version of a quote alongside the customer’s emails. Your sales team can see who needs a follow-up call and when."
+title: "A CRM that keeps every sales lead in sight"
+seoTitle: "Custom CRM development"
+description: "Keep conversations and quotes together in a custom CRM. Your team can see each customer’s history and know which opportunities need attention today."
 date: "2026-12-17"
 lang: en
 slug: custom-crm
 type: servicio
-tags: ["Custom CRM development for sales teams", "CRM for customers and quotes"]
+tags: ["Custom CRM development", "A CRM that keeps every sales lead in sight"]
 translations:
   es: crm-a-medida
   ca: crm-a-mida
 ---
 
-A customer accepts Monday’s quote. On Tuesday you sent a revised price that included delivery. Before the order goes to the warehouse, your salesperson needs to know which price the customer agreed to.
+When someone takes time off, a colleague can pick up their accounts. Opening the customer record tells them what you promised and when to follow up.
 
-## Two quotes on one record
+## The full customer history
 
-I ask you to walk me through a sale. I look at where you keep prices, who changes the terms and how you record acceptance. I then build a customer record that keeps each version alongside the relevant email.
+I bring contacts, emails, quotes and tasks into a CRM that follows your sales process. I tailor the stages and reminders so each opportunity has an owner and a clear next step.
 
-If you have a customer list, I test the import on a sample. Two contacts sharing a phone number may be colleagues. I show you possible duplicates before merging records.
+## Your records from day one
 
-## Monday’s call list
+If you already use spreadsheets or another CRM, I test the import on a sample. I show you possible duplicates before merging records and we check which customers are due a call.
 
-I give sales a view of open quotes with the amount, owner and next call date. An accepted quote drops off the list and stays linked to the order. We test the setup together by checking which price reaches the warehouse in Monday’s example.
+## Which quote did they accept?
+
+For example, you send a quote on Monday and add delivery on Tuesday. If the customer replies to Monday’s email, your team can open that version and check the price before processing the order.
 
 Pedro

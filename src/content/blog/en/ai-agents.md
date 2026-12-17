@@ -1,29 +1,29 @@
 ---
-title: "AI agents that draft quotes for your sales team"
-seoTitle: "Custom AI agents for sales teams"
-description: "I connect an AI agent to your customer records and price lists to draft quotes. You choose which data it can read and when it needs your approval."
+title: "An AI agent that speeds up your business"
+seoTitle: "Custom AI agents"
+description: "An AI agent connected to your software gathers information, drafts replies and moves work forward. You choose what it can access and when it needs approval."
 date: "2026-12-17"
 lang: en
 slug: ai-agents
 type: servicio
-tags: ["Custom AI agents for sales teams", "AI agents for your team"]
+tags: ["Custom AI agents", "An AI agent that speeds up your business"]
 translations:
   es: agentes-de-ia
   ca: agents-ia
 ---
 
-“Prepare another quote like the one in March, this time for 80 units.” To do that, an AI agent needs to find the previous sale, look up today’s price and check whether the discount still applies.
+Where does the time go before you can make a decision? Often you need to look up previous work, read several documents and compare figures. An agent can do that part for you.
 
-## What it can look up
+## One task across several tools
 
-I start with a task you can check in minutes. You show me where you find the information and which exceptions you apply. I connect the assistant to those records using the current user’s permissions. If there are two March quotes, it should ask which one you mean.
+I design the agent around a task you can check. It can summarise a support issue, compare supplier proposals or draft a quote. In [Primilla](/en/blog/primilla/) I apply the same approach to laboratory enquiries.
 
-I’m applying the same principle to laboratory records in [Primilla](/en/blog/primilla/).
+## You set the limits
 
-## Who sends the quote
+I restrict access according to each person’s permissions. If two answers are possible, the agent asks for clarification. We test on completed work and measure how long you spend reviewing the results and what needs correcting.
 
-In this example I leave the quote as a draft with links to the previous order and price list. I flag expired discounts so you can decide the price before anything goes out.
+## A quote ready for review
 
-We test with past quotes and record what you had to correct and how long the review took. That gives you a basis for deciding whether to extend the assistant to other tasks.
+For example, you ask for a quote like the one in March for 80 units. The agent finds the original, checks current prices and flags any expired discount. You review the price and decide when to send it.
 
 Pedro

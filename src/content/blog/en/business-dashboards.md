@@ -1,27 +1,29 @@
 ---
-title: "Custom dashboards for tracking overdue orders"
-seoTitle: "Custom dashboards for order tracking"
-description: "I build a dashboard that combines sales and warehouse data so you can see which orders are late, what’s missing and who can get them moving."
+title: "A dashboard that shows where to act"
+seoTitle: "Custom business dashboards"
+description: "Track sales, costs and activity in a custom dashboard. Open any figure to see the records behind it and check when the data was last updated."
 date: "2026-12-17"
 lang: en
 slug: business-dashboards
 type: servicio
-tags: ["Custom dashboards for order tracking", "Business dashboards"]
+tags: ["Custom business dashboards", "A dashboard that shows where to act"]
 translations:
   es: cuadros-de-mando
   ca: quadres-de-comandament
 ---
 
-If eight orders are late on Monday, the first thing you want to know is which can ship today. I start with that decision. I ask for the report you take into the meeting and the spreadsheets you open afterwards to answer questions.
+You want to spend the meeting making decisions. If someone has to combine five spreadsheets every week just to prepare the report, that’s a good place to start.
 
-## What counts as late
+## Numbers you use to make decisions
 
-An order has three lines and only one is outstanding. Counting lines, orders or units gives different answers. We agree what to count and whether to use the date the customer requested or the one you confirmed.
+I start with the questions you need to answer. We agree how to calculate each measure. I connect your data sources and add filters by period, team or product. Each figure links to its underlying records.
 
-I connect sales and warehouse data. The dashboard separates orders ready to pick from those waiting for materials. Click a figure to see product codes, dates and who can move each order along.
+## How to check the figures
 
-## Checking the total
+I compare the dashboard against a period you’ve already closed. We review returns, changes of date and incomplete records. Each source shows when it was last updated.
 
-We pick a closing date you’ve already checked. I compare orders individually and investigate filters, returns and date changes if one is missing. I also display the last refresh time so you know whether the figures include this morning’s delivery.
+## What’s behind a delay?
+
+For example, the dashboard shows eight overdue orders. Open that figure to see which can ship today, which are waiting for materials and who can move each one forward.
 
 Pedro

@@ -1,27 +1,29 @@
 ---
-title: "Automatización de pedidos por correo electrónico"
-seoTitle: "Automatización de pedidos por correo"
-description: "Automatizo el registro de los pedidos que recibes por correo. Compruebo las referencias del catálogo y marco los duplicados y los datos que faltan."
+title: "Automatiza tareas y gana tiempo"
+seoTitle: "Automatización de tareas"
+description: "Ahorra horas de trabajo repetitivo. Conecto tus programas para automatizar tareas, comprobar datos y avisar a tu equipo cuando hace falta intervenir."
 date: "2026-12-17"
 lang: es
 slug: automatizar-pedidos
 type: servicio
-tags: ["Automatización de pedidos por correo", "Automatización de tareas"]
+tags: ["Automatización de tareas", "Automatiza tareas y gana tiempo"]
 translations:
   ca: automatitzar-comandes
   en: order-automation
 ---
 
-Un cliente reenvía el pedido de ayer y añade «Mejor el jueves». Si cada correo crea una venta, el almacén preparará dos envíos. Por eso, antes de automatizar, te pido ejemplos de pedidos nuevos, cambios y anulaciones.
+Si cada día abres las mismas aplicaciones para copiar datos, comprobarlos y avisar a otra persona, podemos convertir esa rutina en un proceso automático.
 
-## Qué puede pasar directamente al almacén
+## Qué puedes delegar
 
-Identifico el cliente, su número de pedido, las referencias y las cantidades. Comparo cada línea con tu catálogo. Si el pedido es nuevo y todo encaja, lo registro y aviso al almacén. Si ya existe, muestro el mensaje junto al pedido original para que decidas qué cambiar.
+Identifico contigo las tareas que siguen reglas claras. Puedo conectar el correo, hojas de cálculo y programas de gestión para registrar solicitudes, preparar informes o enviar avisos cuando cambie un dato.
 
-## Cuándo te pido que intervengas
+## Qué queda en tus manos
 
-Una caja de doce y doce cajas se parecen mucho en un correo. Si falta la unidad, dejo esa línea pendiente con el texto original a la vista. Puedes corregirla sin volver a escribir el resto.
+Decides qué puede seguir adelante y qué requiere aprobación. Cuando falta un dato, te dejo la tarea pendiente con el original a la vista. Antes de activarla comparo los resultados con trabajo que ya hiciste a mano.
 
-Pruebo primero con correos antiguos y comparo los resultados con lo que registraste a mano. En [el trabajo que hice para Jield](/es/blog/signature-recognition/) puedes ver cómo trato otro dato dudoso, una casilla de un permiso fotografiado.
+## Un cambio de pedido por correo
+
+Un cliente reenvía un pedido y añade «Mejor el jueves». La automatización localiza el pedido anterior y te pide confirmar el cambio de fecha. Así evitas preparar un segundo envío. En [Jield](/es/blog/signature-recognition/) puedes ver cómo trato los datos dudosos de un documento.
 
 Pedro

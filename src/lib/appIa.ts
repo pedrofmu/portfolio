@@ -12,7 +12,7 @@ export const APP_IA_SLUGS: Record<Locale, string> = {
 };
 
 /** Fecha real del último cambio de contenido (sitemap). Se actualiza a mano. */
-export const APP_IA_UPDATED = "2026-12-07";
+export const APP_IA_UPDATED = "2026-12-17";
 
 export const appIaPath = (lang: Locale) => `${localePath(lang)}${APP_IA_SLUGS[lang]}/`;
 

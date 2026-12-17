@@ -1,29 +1,29 @@
 ---
-title: "Agents d’IA per a preparar pressupostos comercials"
-seoTitle: "Agents d’IA per a equips comercials"
-description: "Connecte un agent d’IA a les fitxes de clients i les tarifes per a preparar pressupostos. Tries quines dades pot consultar i quan necessita la teua aprovació."
+title: "Un agent d’IA que accelera el teu negoci"
+seoTitle: "Agents d’IA a mida"
+description: "Un agent d’IA connectat als teus programes reunix informació, prepara respostes i avança tasques. Tu tries què pot consultar i què necessita la teua aprovació."
 date: "2026-12-17"
 lang: ca
 slug: agents-ia
 type: servicio
-tags: ["Agents d’IA per a equips comercials", "Agents d’IA per al teu equip"]
+tags: ["Agents d’IA a mida", "Un agent d’IA que accelera el teu negoci"]
 translations:
   es: agentes-de-ia
   en: ai-agents
 ---
 
-«Prepara una altra oferta com la de març, però per a 80 unitats». Per a fer l’encàrrec, l’agent ha de trobar la venda anterior, consultar la tarifa vigent i comprovar si el descompte encara és vàlid.
+En què se’n va el temps abans de prendre una decisió? Sovint cal buscar antecedents, llegir diversos documents i comparar dades. L’agent pot fer eixa part per tu.
 
-## Què li deixe consultar
+## Una tasca, diverses eines
 
-Comence amb una tasca que pugues comprovar en pocs minuts. M’ensenyes on busques les dades i quines excepcions apliques. Connecte l’assistent a eixes consultes amb els permisos de qui l’usa. Si hi ha dues ofertes de març, ha de preguntar-te a quina et refereixes.
+Dissenye l’agent al voltant d’una tasca que pugues comprovar. Pot resumir una incidència per a suport, comparar propostes de proveïdors o preparar una oferta comercial. En [Primilla](/ca/blog/primilla/) ho aplique a les consultes d’un laboratori.
 
-En [Primilla](/ca/blog/primilla/) aplique este criteri a les consultes d’un laboratori.
+## Tu decidixes fins on arriba
 
-## Qui envia l’oferta
+Limite l’accés segons els permisos de cada persona. Si hi ha dos respostes possibles, l’agent demana un aclariment. Provem amb faena ja resolta i mesurem quant tardes a revisar el resultat i què has hagut de corregir.
 
-En este exemple deixe un esborrany amb l’enllaç a la comanda anterior i la tarifa utilitzada. Si el descompte ha caducat, t’ho indique perquè decidisques el preu abans d’enviar res.
+## Un pressupost a punt per a revisar
 
-Provem amb ofertes ja tancades. Anotem què has hagut de corregir i quant has tardat a revisar-les. Així pots decidir si paga la pena ampliar l’assistent a altres tasques.
+Per exemple, li demanes una altra oferta com la de març per a 80 unitats. L’agent busca l’anterior, consulta la tarifa actual i assenyala si el descompte ha caducat. Tu revises el preu i decidixes quan enviar-la.
 
 Pedro

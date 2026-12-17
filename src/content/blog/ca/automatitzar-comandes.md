@@ -1,27 +1,29 @@
 ---
-title: "Automatització de comandes per correu electrònic"
-seoTitle: "Automatització de comandes per correu"
-description: "Automatitze el registre de les comandes que reps per correu. Comprove les referències del catàleg i marque els duplicats i les dades que falten."
+title: "Automatitza tasques i guanya temps"
+seoTitle: "Automatització de tasques"
+description: "Estalvia hores de faena repetitiva. Connecte els teus programes per a automatitzar tasques, comprovar dades i avisar el teu equip quan cal intervindre."
 date: "2026-12-17"
 lang: ca
 slug: automatitzar-comandes
 type: servicio
-tags: ["Automatització de comandes per correu", "Automatització de tasques"]
+tags: ["Automatització de tasques", "Automatitza tasques i guanya temps"]
 translations:
   es: automatizar-pedidos
   en: order-automation
 ---
 
-Un client reenvia la comanda d’ahir i afig «Millor dijous». Si cada correu crea una venda, el magatzem prepararà dos enviaments. Per això et demane exemples de comandes noves, canvis i anul·lacions.
+Si cada dia obris les mateixes aplicacions per a copiar dades, comprovar-les i avisar una altra persona, podem convertir eixa rutina en un procés automàtic.
 
-## Què pot passar directament al magatzem
+## Què pots delegar
 
-Identifique el client, el número de comanda, les referències i les quantitats. Compare cada línia amb el catàleg. Si la comanda és nova i tot quadra, la registre i avise el magatzem. Si ja existeix, et mostre el missatge al costat de l’original perquè decidisques què cal canviar.
+Identifique amb tu les tasques que seguixen regles clares. Puc connectar el correu, fulls de càlcul i programes de gestió per a registrar sol·licituds, preparar informes o enviar avisos quan canvia una dada.
 
-## Quan et demane que intervingues
+## Què queda a les teues mans
 
-Una caixa de dotze i dotze caixes s’assemblen molt en un correu. Si falta la unitat, deixe eixa línia pendent amb el text original a la vista. Pots corregir-la sense tornar a escriure la resta.
+Decidixes què pot seguir avant i què requerix aprovació. Quan falta una dada, deixe la tasca pendent amb l’original a la vista. Abans d’activar-la compare els resultats amb faena que ja vas fer a mà.
 
-Prove primer amb correus antics i compare els resultats amb el registre manual. En [la faena que vaig fer per a Jield](/ca/blog/signature-recognition/) pots veure com tracte un altre dubte, una casella d’un permís fotografiat.
+## Un canvi de comanda per correu
+
+Un client reenvia una comanda i afig «Millor dijous». L’automatització localitza la comanda anterior i et demana confirmar el canvi de data. Així evites preparar un segon enviament. En [Jield](/ca/blog/signature-recognition/) pots veure com tracte les dades dubtoses d’un document.
 
 Pedro

@@ -1,27 +1,29 @@
 ---
-title: "Automated order entry from customer emails"
-seoTitle: "Email order processing automation"
-description: "I automate order entry from your inbox. I check product codes against your catalogue, flag duplicates and send incomplete orders to your team for review."
+title: "Automation that gives your team time back"
+seoTitle: "Business process automation"
+description: "Save time on repetitive work. I connect your applications to automate tasks, check information and alert your team when someone needs to step in."
 date: "2026-12-17"
 lang: en
 slug: order-automation
 type: servicio
-tags: ["Email order processing automation", "Task automation"]
+tags: ["Business process automation", "Automation that gives your team time back"]
 translations:
   es: automatizar-pedidos
   ca: automatitzar-comandes
 ---
 
-A customer forwards yesterday’s order and adds “Thursday would be better”. If every email creates a sale, the warehouse will prepare two shipments. I start by asking for examples of new orders, changes and cancellations.
+If you open the same applications every day to copy information, check it and notify a colleague, we can automate that routine.
 
-## What goes straight to the warehouse
+## What you can delegate
 
-I identify the customer, their order number, product codes and quantities. I check each line against your catalogue. If the order is new and everything matches, I record it and alert the warehouse. If it already exists, I show the message alongside the order so you can decide what to change.
+We identify tasks that follow clear rules. I can connect email, spreadsheets and business software to log requests, prepare reports or send alerts when a record changes.
 
-## When I ask you to step in
+## What stays in your hands
 
-A box of twelve and twelve boxes look similar in an email. If the unit is missing, I flag the line and display the original wording. You can correct it without retyping the rest.
+You decide what can go ahead and what needs approval. If information is missing, I flag the task and show the original alongside it. Before switching it on, I compare results against work you’ve already done by hand.
 
-I test on old emails and compare the results with your manual entries. [My work for Jield](/en/blog/signature-recognition/) shows how I handle another uncertain input, a checkbox on a photographed permit.
+## An order change by email
+
+A customer forwards an order and adds “Thursday would be better”. The automation finds the original order and asks you to confirm the new date, avoiding a second shipment. My work for [Jield](/en/blog/signature-recognition/) shows how I handle uncertain data in a document.
 
 Pedro

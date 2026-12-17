@@ -93,7 +93,7 @@ export default async function BlogIndex({ params }: PageProps<"/[lang]/blog">) {
     isPartOf: { "@id": WEBSITE_ID },
     author: personRef,
     publisher: publisherRef,
-    blogPost: [...cases, ...services, ...talks, ...mediumArticles].map((post) => ({
+    blogPost: [...cases, ...talks, ...mediumArticles].map((post) => ({
       "@type": "BlogPosting",
       headline: post.title,
       url: `${SITE.url}${postPath(post)}`,
@@ -105,7 +105,7 @@ export default async function BlogIndex({ params }: PageProps<"/[lang]/blog">) {
 
   return (
     <BlogShell lang={lang} hrefs={switcherPaths(blogPaths())} isIndex>
-      <section aria-labelledby="blog-title" className="bg-paper pt-[clamp(28px,5vw,56px)] pb-[clamp(56px,8vw,96px)]">
+      <section id="inicio" aria-labelledby="blog-title" className="bg-paper pt-[clamp(28px,5vw,56px)] pb-[clamp(56px,8vw,96px)]">
         <div className={`${containerClass} flex flex-col gap-5`}>
           <Breadcrumbs
             label={t.breadcrumb}
@@ -131,7 +131,7 @@ export default async function BlogIndex({ params }: PageProps<"/[lang]/blog">) {
               <PostList posts={cases} lang={lang} t={t} headingLevel="h3" />
             </section>
           )}
-          <section aria-labelledby="blog-services" className="mt-10">
+          <section id="servicios" aria-labelledby="blog-services" className="mt-10">
             <h2 id="blog-services" className="mb-6 font-display text-[clamp(26px,3.4vw,34px)] leading-tight">
               {site.servicios.title}
             </h2>

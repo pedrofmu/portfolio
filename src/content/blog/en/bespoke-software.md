@@ -1,29 +1,29 @@
 ---
-title: "Bespoke software for repair workshops"
-seoTitle: "Bespoke software for repair workshops"
-description: "I build workshop software around your job sheets. Your mechanics can record parts and labour on each repair and pass the details on for invoicing."
+title: "Software that fits the way you work"
+seoTitle: "Bespoke business software"
+description: "I build bespoke software so your team can coordinate tasks, share information and apply your own rules. I connect it to the tools you already use."
 date: "2026-12-17"
 lang: en
 slug: bespoke-software
 type: servicio
-tags: ["Bespoke software for repair workshops", "Bespoke software"]
+tags: ["Bespoke business software", "Software that fits the way you work"]
 translations:
   es: software-a-medida
   ca: programari-a-mida
 ---
 
-A job sheet can come back to reception with two extra hours of labour, a different part and a photo of the damage. If accounts invoices the original version, some of the work goes unpaid.
+Your business has its own way of working. When software falls short, people fill the gaps with messages, notes and spreadsheets that someone has to keep up to date.
 
-## Starting with a completed job
+## What’s worth building?
 
-I ask for one straightforward job sheet and another that got complicated. I follow the notes, ask who can approve a change and check whether your current software can handle it. Sometimes connecting two tools is enough.
+You show me how your team works and where you lose time. I check whether connecting existing tools is enough or whether you need an application to coordinate shifts, manage requests or approve work.
 
-If you need an application, I build a first version for one complete repair. Reception opens the job, the mechanic records parts on a phone and accounts checks the amounts before invoicing.
+## A first version you can try
 
-## When the job changes
+I build one complete process for the people who use it to test. I adjust permissions, notifications and what each person can change. At [BioCultura](/en/blog/biocultura/) you can see how a proposal makes its way into the exhibition programme.
 
-We test what happens if the customer declines a part or someone needs to reopen the job. I check that approvals stay on record and each person can see what remains to be done.
+## From workshop to invoice
 
-[BioCultura](/en/blog/biocultura/) gives another example of a bespoke application. It tracks a workshop proposal through to publication in the exhibition programme.
+In a repair workshop, for example, the job can change after the job sheet is opened. Mechanics record parts and labour on their phones. Accounts can see what the customer approved and what to invoice.
 
 Pedro

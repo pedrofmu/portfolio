@@ -1,27 +1,29 @@
 ---
-title: "Online shop development with warehouse integration"
-seoTitle: "Online shop development and stock sync"
-description: "I build online shops that share stock figures with your warehouse. Your team can track reservations, exchanges and returns against the same catalogue."
+title: "An online shop that makes buying easy"
+seoTitle: "Online shop development"
+description: "Sell online with a shop built around your products. I set up your catalogue, checkout and delivery options and connect the shop to your existing software."
 date: "2026-12-17"
 lang: en
 slug: online-shop
 type: servicio
-tags: ["Online shop development and stock sync", "Online shops"]
+tags: ["Online shop development", "An online shop that makes buying easy"]
 translations:
   es: tienda-online
   ca: botiga-en-linia
 ---
 
-You have one blue jacket left in medium. One person has it in their online basket and another is trying it on in the shop. Before I build the checkout, I need to know when you want to reserve that last jacket.
+Buying should be as simple as choosing a product, seeing the total cost and paying. Processing the order, shipping it and handling returns should be just as simple for you.
 
-## One code per variant
+## From first visit to checkout
 
-If you’re starting from scratch, I set up the catalogue, basket, payments and delivery. If you already sell online, I review how your shop talks to the warehouse. I start with one product range and match each size and colour to its stock code.
+I build a new shop or improve your existing one. I organise the catalogue around how customers search, set up product variants and configure payment methods and delivery options.
 
-We agree which system keeps count and when to release a reservation if payment stalls. I also distinguish stock physically on site from stock available online.
+## After the sale
 
-## Testing the last item
+I connect sales to your business software and we agree how to handle reservations, cancellations and returns. We test a complete purchase together, including what happens if payment gets interrupted.
 
-I run a test purchase while someone records a sale at the till. I check what each buyer sees and which order reaches the warehouse. Then I simulate a return. If the jacket needs inspection, it goes back on sale only after your staff approve it.
+## The last item in stock
+
+If you sell online and in person, two people might want the same jacket. We test when it gets reserved and when it becomes available again if someone abandons checkout.
 
 Pedro

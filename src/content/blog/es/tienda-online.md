@@ -1,27 +1,29 @@
 ---
-title: "Tiendas online conectadas a tu almacén"
-seoTitle: "Desarrollo de tiendas online con stock"
-description: "Desarrollo tu tienda online y conecto el catálogo con las existencias del almacén para que puedas gestionar reservas, cambios y devoluciones."
+title: "Una tienda online que facilita cada venta"
+seoTitle: "Desarrollo de tiendas online"
+description: "Vende por internet con una tienda adaptada a tus productos. Preparo el catálogo, el pago y los envíos y conecto la tienda con tus herramientas de gestión."
 date: "2026-12-17"
 lang: es
 slug: tienda-online
 type: servicio
-tags: ["Desarrollo de tiendas online con stock", "Tiendas online"]
+tags: ["Desarrollo de tiendas online", "Una tienda online que facilita cada venta"]
 translations:
   ca: botiga-en-linia
   en: online-shop
 ---
 
-Te queda una chaqueta azul de la talla M. Una persona la tiene en la cesta de la web y otra se la está probando en la tienda. Antes de programar el pago, necesito saber cuándo quieres reservar esa última unidad.
+Comprar debería ser tan sencillo como elegir el producto, ver el coste total y pagar. Tú necesitas preparar los pedidos, enviarlos y gestionar las devoluciones con la misma facilidad.
 
-## Una referencia para cada variante
+## De la primera visita al pago
 
-Si empiezas de cero, preparo el catálogo, la cesta, el pago y los envíos. Si ya vendes por internet, reviso cómo se comunica tu tienda con el almacén. Empiezo por una familia de productos y emparejo cada talla y color con su referencia.
+Creo tu tienda desde cero o mejoro la que tienes. Organizo el catálogo según cómo buscan tus clientes, preparo las variantes y configuro los métodos de pago y las opciones de entrega.
 
-Acordamos qué sistema lleva la cuenta y cuándo se libera una reserva si el pago queda a medias. También separo el material que está en la nave del que puedes ofrecer en la web.
+## Lo que pasa después de la compra
 
-## La prueba de la última unidad
+Conecto las ventas con tu sistema de gestión y acordamos cómo tratar reservas, cancelaciones y devoluciones. Pruebo contigo una compra completa, incluido qué pasa si el pago se interrumpe.
 
-Hago una compra de prueba mientras se registra una venta en el mostrador. Compruebo qué ve cada comprador y cómo queda el pedido en el almacén. Después simulo una devolución. Si la prenda necesita revisión, solo vuelve a la venta cuando el personal la da por buena.
+## La última unidad
+
+Si vendes en tienda física y por internet, dos personas pueden querer la misma chaqueta. Probamos cuándo queda reservada y cuándo vuelve a estar disponible si alguien abandona la compra.
 
 Pedro

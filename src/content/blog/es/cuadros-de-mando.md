@@ -1,27 +1,29 @@
 ---
-title: "Cuadros de mando a medida para el seguimiento de pedidos"
-seoTitle: "Cuadros de mando para gestionar pedidos"
-description: "Reúno los datos de ventas y almacén en un cuadro de mando para que veas qué pedidos llevan retraso, qué falta y quién puede resolverlo."
+title: "Un cuadro de mando para decidir dónde actuar"
+seoTitle: "Cuadros de mando a medida"
+description: "Consulta ventas, costes y actividad en un cuadro de mando a medida. Puedes pasar de una cifra al detalle que la explica y saber cuándo se actualizó."
 date: "2026-12-17"
 lang: es
 slug: cuadros-de-mando
 type: servicio
-tags: ["Cuadros de mando para gestionar pedidos", "Cuadros de mando"]
+tags: ["Cuadros de mando a medida", "Un cuadro de mando para decidir dónde actuar"]
 translations:
   ca: quadres-de-comandament
   en: business-dashboards
 ---
 
-Si el lunes tienes ocho pedidos atrasados, lo primero que quieres saber es cuáles pueden salir hoy. Para diseñar el cuadro de mando empiezo por esa decisión. Te pido el informe que llevas a la reunión y las hojas que abres después para resolver las dudas.
+Quieres llegar a la reunión con tiempo para decidir qué hacer. Si cada semana alguien tiene que cruzar cinco hojas para preparar el informe, ahí podemos empezar.
 
-## Qué cuenta como retraso
+## Las cifras que usas para decidir
 
-Un pedido tiene tres líneas y solo falta servir una. Si cuento líneas, pedidos o unidades, obtengo cifras distintas. Acordamos qué vas a contar y si la fecha de referencia es la que pidió el cliente o la que le confirmaste.
+Parto de las preguntas que necesitas responder. Acordamos cómo calcular cada indicador, conecto las fuentes y preparo filtros por periodo, equipo o producto. Cada cifra lleva al detalle que la compone.
 
-Conecto los datos de ventas y almacén. En el panel separo lo que ya se puede preparar de lo que espera material. Al pulsar una cifra ves las referencias, las fechas y a quién le toca actuar.
+## Cómo sabes si los datos cuadran
 
-## Cómo compruebo el total
+Comparo el panel con un periodo que ya hayas cerrado. Revisamos qué pasa con devoluciones, cambios de fecha y registros incompletos. Dejo visible cuándo se actualizó cada fuente.
 
-Elijo contigo un cierre conocido y comparo los pedidos uno a uno. Si falta uno, reviso filtros, devoluciones y cambios de fecha. También dejo visible la última actualización para que sepas si el panel recoge la entrada de material de esta mañana.
+## Qué hay detrás de un retraso
+
+Por ejemplo, el panel marca ocho pedidos atrasados. Al abrir la cifra ves cuáles pueden salir hoy, cuáles esperan material y quién puede desbloquear cada uno.
 
 Pedro

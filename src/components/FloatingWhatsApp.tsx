@@ -3,13 +3,13 @@
 import { usePastHeroContact } from "./usePastHeroContact";
 import { WHATSAPP_URL } from "../lib/site";
 
-export default function FloatingWhatsApp({ newTab }: { newTab: string }) {
+export default function FloatingWhatsApp({ newTab, alwaysVisible = false }: { newTab: string; alwaysVisible?: boolean }) {
   const pastContact = usePastHeroContact();
 
   return (
     <a
       className="whatsapp action-button fixed z-40 inline-flex items-center gap-2 border border-paper px-4 font-bold print:hidden"
-      data-past-contact={pastContact}
+      data-past-contact={alwaysVisible || pastContact}
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"

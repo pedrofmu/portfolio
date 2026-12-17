@@ -6,6 +6,8 @@
 import type { CasoId } from "../../components/Casos";
 
 type Oferta = {
+  services: string[];
+  scope: string;
   price: string;
   time: string;
 };
@@ -13,6 +15,7 @@ type Oferta = {
 type Servicio = {
   id: string;
   slug: string;
+  heading: string;
   title: string;
   lead: string;
 };
@@ -21,7 +24,7 @@ type Grupo = {
   title: string;
   items: Servicio[];
   caso: { id: CasoId; label: string };
-  offer?: Oferta & { scope: string };
+  offers?: Oferta[];
 };
 
 export const es = {
@@ -65,7 +68,7 @@ export const es = {
   },
   servicios: {
     title: "Servicios",
-    intro: "Desarrollo software para pymes y lo conecto con los programas que ya usas. En cada servicio te cuento cómo trabajo.",
+    intro: "Menos tiempo copiando datos, más margen para atender a tus clientes. Elige qué quieres mejorar y te cuento cómo conectarlo con las herramientas que ya usas.",
     groups: [
       {
         title: "Gestión de la empresa",
@@ -73,33 +76,35 @@ export const es = {
           {
             id: "crm",
             slug: "crm-a-medida",
-            title: "CRM para clientes y presupuestos",
-            lead: "Te preparo una ficha por cliente con sus ofertas, la última conversación y la fecha de la próxima llamada.",
+            heading: "Un CRM para que no se te escape ninguna venta",
+            title: "CRM a medida",
+            lead: "Tu equipo sabe a quién llamar, qué se acordó y cuál es el siguiente paso, aunque cambie la persona que atiende al cliente.",
           },
           {
             id: "erp",
             slug: "erp-para-pymes",
-            title: "ERP para pedidos y almacén",
-            lead: "Conecto ventas, almacén y facturación para que puedas seguir cada pedido desde la reserva de material hasta el cobro.",
+            heading: "Un ERP para que tu equipo trabaje con los mismos datos",
+            title: "ERP a medida para pymes",
+            lead: "Cada departamento ve qué se ha hecho y qué falta. La información pasa de un equipo a otro sin volver a escribirla.",
           },
           {
             id: "cuadros",
             slug: "cuadros-de-mando",
-            title: "Cuadros de mando",
-            lead: "Reúno ventas, márgenes y pedidos pendientes en un panel. Puedes abrir el detalle de cada cifra.",
+            heading: "Un cuadro de mando para decidir dónde actuar",
+            title: "Cuadros de mando a medida",
+            lead: "Detecta qué ha cambiado en tu negocio y llega al detalle de cada cifra sin pedir otro informe.",
           },
           {
             id: "tienda",
             slug: "tienda-online",
-            title: "Tiendas online",
-            lead: "Creo tu tienda o conecto la que tienes con el almacén para que cada venta actualice las existencias.",
+            heading: "Una tienda online que facilita cada venta",
+            title: "Desarrollo de tiendas online",
+            lead: "Tus clientes encuentran lo que buscan y compran desde el móvil. Tú gestionas catálogo, cobros y envíos desde un mismo sitio.",
           },
         ],
-        offer: {
-          scope: "CRM, ERP y cuadros de mando",
-          price: "Desde 1.500\u00a0€",
-          time: "Listo en 2–4\u00a0semanas",
-        },
+        offers: [
+          { services: ["crm", "erp", "cuadros"], scope: "CRM, ERP y cuadros de mando", price: "Desde 1.500\u00a0€", time: "Listo en 2–4\u00a0semanas" },
+        ],
         caso: { id: "biocultura", label: "Ver el caso de BioCultura" },
       },
       {
@@ -108,27 +113,29 @@ export const es = {
           {
             id: "automatizaciones",
             slug: "automatizar-pedidos",
+            heading: "Automatiza tareas y gana tiempo",
             title: "Automatización de tareas",
-            lead: "Hago que los pedidos que recibes por correo se registren en tu programa y que el almacén reciba un aviso.",
+            lead: "Deja de copiar datos entre programas. Las tareas repetitivas se hacen solas y tu equipo recibe las excepciones que necesitan una decisión.",
           },
           {
             id: "agentes",
             slug: "agentes-de-ia",
-            title: "Agentes de IA para tu equipo",
-            lead: "Creo un asistente que consulta tus programas y prepara acciones, como redactar una oferta para que la apruebes.",
+            heading: "Un agente de IA que acelera tu negocio",
+            title: "Agentes de IA a medida",
+            lead: "Delega búsquedas, comprobaciones y borradores. El agente consulta tus herramientas y te deja el trabajo preparado para decidir.",
           },
           {
             id: "chatbots",
             slug: "chatbot-web",
-            title: "Chatbot con IA para tu web",
-            lead: "Instalo un chat que responde con tu catálogo y tus condiciones de envío. Si hace falta hablar con ventas, te pasa la consulta.",
+            heading: "Un chatbot que resuelve las dudas de tus clientes",
+            title: "Chatbots con IA para tu web",
+            lead: "Tus clientes reciben respuestas incluso fuera de horario. Cuando necesitan hablar contigo, te llega la consulta con el contexto.",
           },
         ],
-        offer: {
-          scope: "Automatizaciones y agentes de IA",
-          price: "Desde 500\u00a0€",
-          time: "Listo en 1\u00a0semana",
-        },
+        offers: [
+          { services: ["automatizaciones"], scope: "Automatizaciones", price: "Desde 500\u00a0€", time: "Listo en 1\u00a0semana" },
+          { services: ["agentes"], scope: "Agentes de IA", price: "Desde 750 €", time: "Listo en 2 semanas" },
+        ],
         caso: { id: "primilla", label: "Ver el agente de IA Primilla" },
       },
       {
@@ -137,18 +144,20 @@ export const es = {
           {
             id: "soluciones",
             slug: "software-a-medida",
-            title: "Software a medida",
-            lead: "Desarrollo aplicaciones para procesos propios de tu empresa, como planificar turnos o gestionar partes de taller.",
+            heading: "Software que se adapta a tu forma de trabajar",
+            title: "Software a medida para empresas",
+            lead: "Tu equipo puede seguir sus propios procesos sin encajar a la fuerza en una herramienta estándar.",
           },
         ],
         caso: { id: "signature-recognition", label: "Ver cómo Jield comprueba las firmas" },
       },
     ] as Grupo[],
+    related: "Otros servicios y proyectos",
     pricesNote: "Precios y plazos orientativos, sin IVA. El presupuesto final depende de tu caso.",
     destacado: {
       id: "mantener",
-      title: "Mantenimiento de apps hechas con IA",
-      lead: "Reviso el código y los permisos de tu app. Me encargo de las copias de seguridad, las actualizaciones y los fallos.",
+      title: "Tu app hecha con IA, al día y en marcha",
+      lead: "Me encargo del mantenimiento de tu app. Reviso los cambios, vigilo los fallos y respondo cuando necesitas ayuda.",
       prices: ["Revisión inicial desde 600\u00a0€, en 1\u00a0semana", "Mantenimiento desde 65\u00a0€ al mes"],
       more: "Ver qué incluye",
     },
@@ -159,37 +168,37 @@ export const es = {
     metaTitle: "Mantenimiento de apps hechas con IA · Pedro Fernández Muñoz",
     /** 150 caracteres: las herramientas tal y como se buscan, y el precio. */
     description:
-      "¿Tu app de Lovable, Bolt, Cursor o v0 falla en producción? La reviso, la hago segura y legal, la despliego y la mantengo. Revisión desde 600 €.",
-    breadcrumb: "Ruta de navegación",
-    crumbServices: "Servicios",
+      "¿Has hecho tu app con Lovable, Bolt, Cursor o v0? Reviso quién puede ver los datos de tus clientes y qué puede fallar al publicar cambios. Desde 600 €.",
     crumb: "Apps hechas con IA",
     hero: {
       title: "Mantenimiento de apps hechas con IA",
-      lead: "Lovable, Bolt, Cursor, v0 o Replit te llevan al primer 80 %. Yo me encargo del resto: que tu app sea segura y legal, que aguante más usuarios y que alguien responda cuando falle.",
+      heading: "Tu app hecha con IA, al día y en marcha",
+      lead: "Tu negocio ya depende de la app que creaste con IA. Reviso el código, pruebo los cambios y me encargo del mantenimiento para que puedas seguir usándola con confianza.",
       prices: ["Revisión desde 600 €, en 1 semana", "Mantenimiento desde 65 € al mes"],
       cta: "Cuéntame qué app tienes",
-      auditTitle: "Informe de tu app",
-      audit: [
-        "Cada cliente ve solo sus datos",
-        "Claves de la API fuera del código",
-        "Copias de seguridad automáticas",
-        "RGPD y textos legales",
-        "Aguanta más usuarios",
-        "Alguien vigila y responde",
-      ],
-      result: "Lista para producción",
     },
     sintomas: {
-      title: "¿Te suena?",
-      intro: "Es lo que más veo en apps hechas con vibe coding. Nada de esto se nota hasta que pasa.",
+      title: "¿Por qué revisarla si ya funciona?",
+      intro: "Una app puede superar la primera prueba y fallar cuando cambia un permiso o se repite una operación. Estos tres ejemplos muestran qué puedes perder.",
       items: [
-        "Va bien con cinco usuarios y se cae con cincuenta.",
-        "Un cliente puede ver los datos de otro: las reglas de Supabase o Firebase están abiertas.",
-        "Las claves de OpenAI o de Stripe están en el código que descarga el navegador.",
-        "Cada cambio que le pides a la IA rompe otra cosa.",
-        "No hay copias de seguridad, o no sabes dónde están.",
-        "No tienes política de privacidad ni contratos con tus proveedores.",
+        {
+          title: "Cobras una vez y envías dos",
+          body: "La pasarela repite el aviso de pago y tu app crea otro envío. Si cada paquete extra te cuesta 80 € y el fallo se repite en 100 pedidos, pierdes 8.000 €.",
+        },
+        {
+          title: "Un cliente descarga facturas ajenas",
+          body: "Luis abre la factura de Ana con su dirección y su DNI. Ya tienes una brecha de datos. El RGPD te obliga a documentarla y a evaluar si debes notificarla.",
+          source: "Qué exige la AEPD",
+          href: "https://www.aepd.es/preguntas-frecuentes/2-rgpd/11-brechas-de-datos-personales/FAQ-0233-a-quien-hay-que-notificar-las-brechas-de-datos-personales",
+        },
+        {
+          title: "Tu marca pierde lo que la distingue",
+          body: "Fabricas a medida en Alcoy y la IA lo resume en «soluciones de calidad». Si tu tienda dice lo mismo que las demás, ¿por qué pagar más? En redes, tres experimentos vincularon el uso de IA con una menor autenticidad percibida de la marca.",
+          source: "Estudio sobre marcas en redes sociales",
+          href: "https://www.sciencedirect.com/science/article/pii/S0969698924000869",
+        },
       ],
+      talk: "En mi charla «IA sin humo» explico cuándo conviene fiarse de la IA",
     },
     herramientas: {
       title: "Trabajo con lo que usaste",
@@ -201,79 +210,33 @@ export const es = {
     },
     proceso: {
       title: "Cómo lo hago",
-      intro: "Primero lo que pone en riesgo a tus clientes; después, lo que te deja crecer.",
+      intro: "Empiezo por las funciones de las que depende tu negocio. Pruebo los cambios en una copia de la app antes de publicarlos.",
       steps: [
         {
-          id: "revision",
           title: "Reviso tu app",
-          body: "En una semana te doy un informe claro: qué está bien, qué es urgente y cuánto cuesta arreglarlo.",
-          price: "Desde 600 €",
-          time: "1 semana",
+          body: "Compruebo quién puede acceder a los datos y pruebo las tareas que más usas. Busco también errores que solo aparecen si una operación se interrumpe o se repite.",
         },
         {
-          id: "urgente",
-          title: "Arreglo lo urgente",
-          body: "Primero la seguridad y los permisos: que cada usuario vea solo lo suyo y que las claves no estén a la vista.",
-          price: "",
-          time: "",
+          title: "Te digo qué arreglar primero",
+          body: "En una semana te entrego un informe con los riesgos y el coste de cada arreglo. Tú decides qué autorizas.",
         },
         {
-          id: "despliegue",
-          title: "La pongo en un sitio sólido",
-          body: "Despliegue en AWS o en tus servidores, con copias de seguridad y un entorno de pruebas para no romper la app de tus clientes.",
-          price: "",
-          time: "",
+          title: "Corrijo y vuelvo a probar",
+          body: "Corrijo los fallos que apruebes y repito las pruebas. Dejo comprobaciones automáticas para detectar si una actualización vuelve a causar el mismo problema.",
         },
         {
-          id: "mantenimiento",
-          title: "La mantengo cada mes",
-          body: "Actualizaciones, vigilancia y una persona que responde cuando algo falla. Si quieres crecer, sigo con las funciones nuevas.",
-          price: "Desde 65 € al mes",
-          time: "",
+          title: "Vigilo la app publicada",
+          body: "Antes de publicar hago una copia de seguridad. Con el mantenimiento mensual reviso las alertas y me ocupo de los fallos.",
         },
       ],
-      demos: {
-        revision: {
-          label: "Informe de la revisión",
-          rows: [
-            ["Claves de OpenAI visibles en el navegador", "Urgente"],
-            ["La tabla de clientes no tiene reglas de acceso", "Urgente"],
-            ["Consultas lentas: faltan índices", "Mejorable"],
-            ["Inicio de sesión bien configurado", "Bien"],
-          ],
-          note: "Prioridades y presupuesto, por escrito",
-        },
-        urgente: {
-          label: "Lo que ve Luis",
-          columns: ["Pedido", "Cliente"],
-          own: ["#208", "Luis"],
-          others: [
-            ["#209", "Ana"],
-            ["#210", "Marta"],
-          ],
-          blocked: "Sin acceso",
-          note: "Regla nueva: cada cliente ve solo lo suyo",
-        },
-        despliegue: {
-          label: "Publicación",
-          steps: [
-            "Pruebas automáticas superadas",
-            "Copia de la base de datos hecha",
-            "Publicado en producción",
-            "Responde en 180 ms",
-          ],
-          note: "Sin cortes para tus usuarios",
-        },
-        mantenimiento: {
-          label: "Informe de noviembre",
-          metrics: [
-            ["Disponible", "99,9 %"],
-            ["Copias hechas", "30 de 30"],
-            ["Actualizaciones", "4"],
-            ["Avisos resueltos", "1"],
-          ],
-          note: "Te lo mando cada mes",
-        },
+      test: {
+        caption: "Ejemplo de un aviso de pago duplicado",
+        columns: ["Pedido #208", "Antes", "Después"],
+        rows: [
+          ["Avisos de pago", "2", "2"],
+          ["Cobros", "1", "1"],
+          ["Envíos", "2", "1"],
+        ],
       },
     },
     precios: {
@@ -311,6 +274,10 @@ export const es = {
       title: "Preguntas frecuentes",
       items: [
         {
+          q: "¿Por qué no pedirle a la IA que revise su propio código?",
+          a: "Puede ayudarte a encontrar errores, pero también puede repetir la misma suposición al escribir el código y al revisarlo. Por ejemplo, puede dar por hecho que solo el dueño de un pedido tiene el enlace. Yo compruebo qué pasa si otra persona lo recibe y lo abre.",
+        },
+        {
           q: "¿Tengo que rehacer la app desde cero?",
           a: "Casi nunca. Parto de tu código: arreglo lo peligroso, ordeno lo que frena y dejo el resto como está. Solo propongo rehacer una parte si sale más barato que mantenerla.",
         },
@@ -320,7 +287,7 @@ export const es = {
         },
         {
           q: "¿Qué es el vibe coding y por qué da problemas?",
-          a: "Es crear una app pidiéndole a la IA lo que quieres, sin escribir el código tú. Para probar una idea es estupendo. El problema llega en producción: la IA hace que funcione, pero no revisa la seguridad, los permisos ni la ley si no se lo pides.",
+          a: "Le describes a la IA lo que quieres y ella escribe el código. Puedes montar una agenda de citas en una tarde y ver que acepta reservas. Para saber si puedes usarla en tu negocio, también hay que probar qué pasa cuando dos personas reservan la última hora libre a la vez.",
         },
         {
           q: "¿Mi app tiene que cumplir el RGPD?",

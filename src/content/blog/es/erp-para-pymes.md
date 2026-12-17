@@ -1,29 +1,29 @@
 ---
-title: "ERP para pymes con pedidos, almacén y facturación"
+title: "Un ERP para que tu equipo trabaje con los mismos datos"
 seoTitle: "ERP a medida para pymes"
-description: "Conecto ventas, almacén y facturación en un ERP a medida para tu pyme. Puedes consultar el stock disponible y seguir las entregas parciales de cada pedido."
+description: "Coordina las compras, las ventas y la facturación de tu pyme en un ERP a medida. Cada equipo trabaja con los mismos datos y puede seguir cada operación."
 date: "2026-12-17"
 lang: es
 slug: erp-para-pymes
 type: servicio
-tags: ["ERP a medida para pymes", "ERP para pedidos y almacén"]
+tags: ["ERP a medida para pymes", "Un ERP para que tu equipo trabaje con los mismos datos"]
 translations:
   ca: erp-per-a-pimes
   en: erp-for-small-businesses
 ---
 
-Hay 30 cajas en la nave y 24 están reservadas. Si un comercial promete diez para mañana, faltarán cuatro. Al configurar tu ERP, empiezo por acordar en qué momento una caja deja de estar disponible para venderla.
+Cuando alguien cambia una cantidad o una fecha, los demás necesitan saberlo antes de comprar material, prometer una entrega o emitir una factura.
 
-## Sigo un pedido por la empresa
+## Un solo registro por operación
 
-Me siento con quien vende, quien prepara el envío y quien factura. Les pido el pedido, el albarán y la factura de una misma operación. Así veo dónde se vuelve a escribir la referencia y qué programa tiene la cantidad correcta.
+Sigo una operación de principio a fin con las personas que intervienen. Acordamos quién puede cambiar cada dato y conecto las áreas que necesites, desde compras y almacén hasta ventas y administración.
 
-Conecto esos registros mediante el número de pedido. Si ya usas un programa de facturación, reviso qué datos admite para que puedas conservarlo.
+## Implantación por etapas
 
-## La prueba de la entrega parcial
+Empiezo por el proceso que más trabajo te da. Si ya tienes un programa que te funciona, reviso cómo conectarlo. Antes del cambio comparo los resultados con un cierre que ya tengas cuadrado.
 
-Supón que hoy salen 18 de las 24 cajas reservadas. Deben quedar 12 en la nave, seis pendientes de entregar y seis libres. Compruebo contigo esas tres cifras y qué cantidad toca facturar según vuestro acuerdo con el cliente.
+## Cuánto puedes vender hoy
 
-Antes de cambiar de sistema, comparo el resultado con el cierre de un día que ya tengas cuadrado.
+Imagina que hay 30 cajas y 24 están reservadas. Si hoy salen 18, quedan 12 en almacén, pero solo seis están libres. El ERP distingue las existencias de las reservas para que ventas sepa qué puede ofrecer.
 
 Pedro

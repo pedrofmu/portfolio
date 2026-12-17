@@ -1,31 +1,29 @@
 ---
-title: "Chatbot con IA a medida para tu web"
-seoTitle: "Desarrollo de chatbots con IA para webs"
-description: "Desarrollo un chatbot con IA que responde a tus clientes con tu catálogo y tus plazos de entrega. Si necesita ayuda, pasa la consulta a tu equipo de ventas."
+title: "Un chatbot que resuelve las dudas de tus clientes"
+seoTitle: "Chatbots con IA para tu web"
+description: "Atiende las preguntas frecuentes de tus clientes con un chatbot que consulta tu información. Si hace falta ayuda personal, te pasa la conversación."
 date: "2026-12-17"
 lang: es
 slug: chatbot-web
 type: servicio
-tags: ["Chatbot con IA", "Chatbot para tu web"]
+tags: ["Chatbots con IA para tu web", "Un chatbot que resuelve las dudas de tus clientes"]
 translations:
   ca: xatbot-web
   en: website-chatbot
 ---
 
-«¿Me llegan 200 unidades a Valencia el viernes?» Tu web dice que repartes en 48 horas. Eso deja dos dudas. ¿Hay 200 unidades disponibles? ¿Ha salido ya el reparto de hoy?
+Tus clientes quieren saber si les puedes ayudar y qué tienen que hacer después. Un chat en tu web puede orientarles mientras tu equipo atiende las consultas que requieren más tiempo.
 
-## Qué puede prometer el chat
+## Respuestas basadas en tu información
 
-Te pido consultas habituales, fichas de producto y condiciones de transporte. Para cada pregunta identifico qué dato permite contestar. Si el chat solo conoce el plazo habitual, puede explicarlo. Para confirmar una fecha concreta necesita además consultar existencias y hora límite de salida.
+Preparo el chatbot con tus servicios, documentación y condiciones. Puede guiar al visitante para elegir un producto, explicar un trámite o encontrar una ficha. En [AP Coatings](/es/blog/apcoatings/) puedes ver cómo usa la documentación técnica.
 
-## Cómo llega la consulta a ventas
+## Cuándo entra tu equipo
 
-Si falta algún dato, preparo el chat para que recoja la referencia, la cantidad y el destino. Con permiso del cliente, te envía su contacto junto con la conversación. Así puedes llamar con una respuesta preparada.
+Acordamos qué puede contestar y cuándo debe pedir ayuda. Con permiso del cliente, te envía sus datos de contacto y lo que ya ha explicado. Pruebo preguntas reales, errores de escritura y consultas sin respuesta.
 
-Antes de instalarlo pruebo preguntas con errores de escritura, productos descatalogados y destinos sin tarifa. En [AP Coatings](/es/blog/apcoatings/) puedes ver cómo uso las fichas técnicas para orientar a quien busca pintura para una pieza.
+## Una fecha de entrega
 
-## ¿Qué necesito para presupuestar el chatbot?
-
-Envíame una ficha de producto y tres preguntas de tus clientes, incluida una que suelas pasar a un compañero. Revisaré cuáles se pueden contestar con tu catálogo y cuáles requieren consultar el almacén. Así sabremos si podemos empezar con el asesoramiento sobre productos o si hace falta conectar el stock desde el primer día.
+«¿Me llegan 200 unidades el viernes?» El plazo habitual de 48 horas no basta para confirmarlo. Si el chat no puede consultar las existencias y la hora de reparto, recoge la referencia y el destino para que tu equipo lo compruebe.
 
 Pedro

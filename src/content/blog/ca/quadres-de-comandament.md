@@ -1,27 +1,29 @@
 ---
-title: "Quadres de comandament a mida per al seguiment de comandes"
-seoTitle: "Quadres de comandament per a comandes"
-description: "Reunisc les dades de vendes i magatzem en un quadre de comandament perquè veges quines comandes van tard, què falta i qui ho pot resoldre."
+title: "Un quadre de comandament per a decidir on actuar"
+seoTitle: "Quadres de comandament a mida"
+description: "Consulta vendes, costos i activitat en un quadre de comandament a mida. Pots passar d’una xifra al detall que l’explica i saber quan es va actualitzar."
 date: "2026-12-17"
 lang: ca
 slug: quadres-de-comandament
 type: servicio
-tags: ["Quadres de comandament per a comandes", "Quadres de comandament"]
+tags: ["Quadres de comandament a mida", "Un quadre de comandament per a decidir on actuar"]
 translations:
   es: cuadros-de-mando
   en: business-dashboards
 ---
 
-Si dilluns tens huit comandes amb retard, voldràs saber quines poden eixir hui. Per a dissenyar el quadre de comandament comence per eixa decisió. Et demane l’informe que portes a la reunió i els fulls que obris després per a resoldre els dubtes.
+Vols arribar a la reunió amb temps per a decidir què fer. Si cada setmana algú ha de creuar cinc fulls per a preparar l’informe, podem començar per ací.
 
-## Què compta com a retard
+## Les xifres que uses per a decidir
 
-Una comanda té tres línies i només en falta servir una. Segons si compte línies, comandes o unitats, les xifres canvien. Acordem què vols comptar i si prenem com a referència la data que va demanar el client o la que li vas confirmar.
+Partisc de les preguntes que necessites respondre. Acordem com calcular cada indicador, connecte les fonts i prepare filtres per període, equip o producte. Cada xifra porta al detall que la compon.
 
-Connecte vendes i magatzem. Al panell separe el que ja es pot preparar del que espera material. En prémer una xifra veus les referències, les dates i a qui li toca actuar.
+## Com saps si les dades quadren
 
-## Com comprove el total
+Compare el panell amb un període que ja hages tancat. Revisem les devolucions, els canvis de data i els registres incomplets. Deixe visible quan es va actualitzar cada font.
 
-Trie amb tu un tancament conegut i compare les comandes una a una. Si en falta alguna, revise filtres, devolucions i canvis de data. Deixe visible l’última actualització perquè sàpies si el panell inclou el material que ha arribat este matí.
+## Què hi ha darrere d’un retard
+
+Per exemple, el panell marca huit comandes amb retard. En obrir la xifra veus quines poden eixir hui, quines esperen material i qui pot desbloquejar cadascuna.
 
 Pedro

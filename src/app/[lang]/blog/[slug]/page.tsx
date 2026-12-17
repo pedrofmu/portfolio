@@ -5,6 +5,7 @@ import { imageSize } from "image-size";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
+import ServicePage from "../../../../components/ServicePage";
 import Breadcrumbs from "../../../../components/Breadcrumbs";
 import BlogShell from "../../../../components/blog/BlogShell";
 import Markdown from "../../../../components/blog/Markdown";
@@ -64,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: post.tags,
     alternates: { canonical: postPath(post), languages: hreflangs(paths) },
     openGraph: {
-      type: "article",
+      type: post.type === "servicio" ? "website" : "article",
       locale: OG_LOCALES[post.lang],
       alternateLocale: others.map((lang) => OG_LOCALES[lang]),
       url: postPath(post),
@@ -85,7 +86,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function buildJsonLd(post: Post) {
   const url = `${SITE.url}${postPath(post)}`;
   const image = `${SITE.url}${post.cover ?? OG_IMAGE.url}`;
-  const service = post.type === "servicio" ? post : post.serviceSlug ? getPost(post.lang, post.serviceSlug) : undefined;
+  const service = post.serviceSlug ? getPost(post.lang, post.serviceSlug) : undefined;
   if (post.serviceSlug && service?.type !== "servicio") {
     throw new Error(`Servicio desconocido en ${url}: ${post.serviceSlug}`);
   }
@@ -142,6 +143,7 @@ function buildJsonLd(post: Post) {
 
 export default async function PostPage({ params }: Props) {
   const post = await resolve(params);
+  if (post.type === "servicio") return <ServicePage post={post} />;
   const { lang } = post;
   const site = getDictionary(lang);
   const t = site.blog;
@@ -150,7 +152,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <BlogShell lang={lang} hrefs={switcherPaths(postPaths(post))}>
-      <article aria-labelledby="post-title">
+      <article id="inicio" aria-labelledby="post-title">
         <header className="bg-paper pt-[clamp(28px,5vw,56px)] pb-[clamp(32px,5vw,48px)]">
           <div className={`${containerClass} flex flex-col gap-5 [&>*]:max-w-[860px]`}>
             <Breadcrumbs
@@ -283,9 +285,10 @@ export default async function PostPage({ params }: Props) {
 /** Índice de los recursos de la charla, el mismo que en su página principal. */
 function TalkResources({ lang, newTab, title }: { lang: Post["lang"]; newTab: string; title: string }) {
   const talk = getTalkDictionary(lang);
-  const items = talk.home.sections
-    .flatMap((section) => section.blocks)
-    .flatMap((block) => (block.type === "resources" ? block.items : []));
+  const blocks = talk.home.sections.flatMap((section) => section.blocks);
+  const items = blocks.flatMap((block) => (block.type === "resources" ? block.items : []));
+  // Las diapositivas en PDF, las mismas descargas que en la página de la charla.
+  const downloads = blocks.filter((block) => block.type === "downloads");
   return (
     <section aria-labelledby="talk-resources-title" className="border-t border-line bg-paper py-[clamp(48px,7vw,72px)]">
       <div className={`${containerClass} [&>*]:max-w-[860px]`}>
@@ -303,7 +306,10 @@ function TalkResources({ lang, newTab, title }: { lang: Post["lang"]; newTab: st
           {talk.home.title}
         </a>
         <Blocks
-          blocks={[{ type: "resources", items: TALK_RESOURCES.map((resource) => items.find((item) => item.resource === resource)!) }]}
+          blocks={[
+            { type: "resources", items: TALK_RESOURCES.map((resource) => items.find((item) => item.resource === resource)!) },
+            ...downloads,
+          ]}
           lang={lang}
           t={talk}
           newTab={newTab}

@@ -1,29 +1,29 @@
 ---
-title: "Programari a mida per a tallers de reparació"
-seoTitle: "Programari a mida per a tallers"
-description: "Desenvolupe programari a partir dels fulls de treball del taller. Els operaris registren peces i hores de cada reparació i passen les dades a facturació."
+title: "Programari que s’adapta a la teua manera de treballar"
+seoTitle: "Programari a mida per a empreses"
+description: "Desenvolupe programari a mida perquè el teu equip coordine tasques, compartisca informació i treballe amb les seues regles. El connecte als programes que uses."
 date: "2026-12-17"
 lang: ca
 slug: programari-a-mida
 type: servicio
-tags: ["Programari a mida per a tallers", "Programari a mida"]
+tags: ["Programari a mida per a empreses", "Programari que s’adapta a la teua manera de treballar"]
 translations:
   es: software-a-medida
   en: bespoke-software
 ---
 
-En un taller, el full que ix de recepció pot tornar amb dues hores més de faena, una peça diferent i una foto del dany. Si administració factura la primera versió, una part de la faena es queda sense cobrar.
+La teua empresa té una manera pròpia de treballar. Quan el programa es queda curt, acabes completant el procés amb missatges, notes i fulls de càlcul que algú ha de mantindre al dia.
 
-## Comence amb un full acabat
+## Què val la pena desenvolupar
 
-Et demane un full senzill i un altre que es va complicar. Seguisc les anotacions, pregunte qui pot aprovar un canvi i revise si el teu programa ja permet fer-ho. De vegades n’hi ha prou amb connectar dues eines.
+M’ensenyes com treballeu i on perdeu temps. Revise si basta amb connectar les eines actuals o si cal una aplicació per a coordinar torns, gestionar sol·licituds o aprovar treballs.
 
-Si cal una aplicació, prepare una primera versió per a recórrer una reparació completa. Recepció obri la faena, l’operari apunta el material des del mòbil i administració revisa els imports abans de facturar.
+## Una primera versió que pugues provar
 
-## Què passa quan canvia l’encàrrec
+Prepare un procés complet perquè el proven les persones que l’usen. Ajuste els permisos, els avisos i els canvis que pot fer cadascú. En [BioCultura](/ca/blog/biocultura/) pots veure com es gestiona una proposta fins a publicar-la en el programa de la fira.
 
-Provem què ocorre si el client rebutja una peça o si cal reobrir el full. Comprove que es conserva el que s’ha aprovat i que cada persona veu què li queda per fer.
+## Del taller a la factura
 
-En [BioCultura](/ca/blog/biocultura/) pots veure un altre procés a mida, des de la proposta d’un taller fins a la publicació en el programa de la fira.
+En un taller, per exemple, la faena pot canviar després d’obrir el comunicat de treball. L’operari anota el material i les hores des del mòbil. Administració veu què ha aprovat el client i què ha de facturar.
 
 Pedro

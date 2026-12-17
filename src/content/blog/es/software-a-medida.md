@@ -1,29 +1,29 @@
 ---
-title: "Software a medida para talleres de reparación"
-seoTitle: "Software a medida para talleres"
-description: "Desarrollo software a partir de tus partes de taller. Los operarios registran las piezas y las horas de cada reparación y pasan los datos a facturación."
+title: "Software que se adapta a tu forma de trabajar"
+seoTitle: "Software a medida para empresas"
+description: "Desarrollo software a medida para que tu equipo coordine tareas, comparta información y trabaje con sus reglas. Lo conecto con los programas que ya usas."
 date: "2026-12-17"
 lang: es
 slug: software-a-medida
 type: servicio
-tags: ["Software a medida para talleres", "Software a medida"]
+tags: ["Software a medida para empresas", "Software que se adapta a tu forma de trabajar"]
 translations:
   ca: programari-a-mida
   en: bespoke-software
 ---
 
-En un taller, el parte que sale de recepción puede volver con dos horas más de mano de obra, una pieza distinta y una foto del daño. Si administración factura la primera versión, parte del trabajo se queda sin cobrar.
+Tu empresa tiene una forma propia de trabajar. Cuando el programa se queda corto, acabas completando el proceso con mensajes, notas y hojas de cálculo que alguien tiene que mantener al día.
 
-## Empiezo con un parte terminado
+## Qué merece la pena desarrollar
 
-Te pido que me enseñes un parte sencillo y otro que se complicó. Sigo las anotaciones, pregunto quién puede aprobar un cambio y reviso si tu programa actual ya permite hacerlo. A veces basta con conectar dos herramientas.
+Me enseñas cómo trabajáis y dónde perdéis tiempo. Reviso si basta con conectar las herramientas actuales o si hace falta una aplicación para coordinar turnos, gestionar solicitudes o aprobar trabajos.
 
-Si hace falta una aplicación, preparo una primera versión para recorrer una reparación completa. Recepción abre el trabajo, el operario apunta el material desde el móvil y administración revisa los importes antes de facturar.
+## Una primera versión que puedas probar
 
-## Qué pasa cuando cambia el encargo
+Preparo un proceso completo para que lo prueben quienes lo usan. Ajusto los permisos, los avisos y los cambios que puede hacer cada persona. En [BioCultura](/es/blog/biocultura/) puedes ver cómo se gestiona una propuesta hasta publicarla en el programa de la feria.
 
-Probamos qué ocurre si el cliente rechaza una pieza o si hay que reabrir el parte. Compruebo que se conserva lo aprobado y que cada persona ve qué le queda por hacer.
+## Del taller a la factura
 
-En [BioCultura](/es/blog/biocultura/) puedes ver otro proceso a medida, desde la propuesta de un taller hasta su publicación en el programa de la feria.
+En un taller, por ejemplo, el trabajo puede cambiar después de abrir el parte. El operario anota el material y las horas desde el móvil. Administración ve qué aprobó el cliente y qué debe facturar.
 
 Pedro

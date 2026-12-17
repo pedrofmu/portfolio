@@ -1,27 +1,29 @@
 ---
-title: "CRM a medida para el seguimiento de presupuestos"
-seoTitle: "CRM a medida para equipos comerciales"
-description: "Desarrollo un CRM que guarda cada versión del presupuesto junto a los correos del cliente. Tu equipo comercial sabe a quién llamar y cuándo hacerlo."
+title: "Un CRM para que no se te escape ninguna venta"
+seoTitle: "CRM a medida"
+description: "Recupera cada conversación y cada oferta en una ficha. Con un CRM a medida tu equipo comparte el historial de clientes y sabe qué oportunidades atender hoy."
 date: "2026-12-17"
 lang: es
 slug: crm-a-medida
 type: servicio
-tags: ["CRM a medida para equipos comerciales", "CRM para clientes y presupuestos"]
+tags: ["CRM a medida", "Un CRM para que no se te escape ninguna venta"]
 translations:
   ca: crm-a-mida
   en: custom-crm
 ---
 
-Un cliente acepta el presupuesto del lunes. El martes le enviaste otro con el transporte incluido. Antes de pasar el pedido al almacén, tu comercial necesita saber cuál de los dos ha aceptado.
+Una persona se va de vacaciones y otra retoma sus clientes. Le basta abrir la ficha para saber qué prometisteis y cuándo toca volver a hablar.
 
-## Dos ofertas, una sola ficha
+## Toda la relación con el cliente
 
-Para diseñar tu CRM te pido que me enseñes una venta de principio a fin. Miro dónde guardas los precios, quién cambia las condiciones y cómo queda constancia de la aceptación. Con eso preparo una ficha que conserva cada versión junto al correo correspondiente.
+Reúno contactos, correos, ofertas y tareas en un CRM que sigue tu forma de vender. Adapto las etapas y los avisos a tu equipo para que cada oportunidad tenga un responsable y una próxima acción.
 
-Si ya tienes una lista de clientes, pruebo la importación con una muestra. Dos contactos que comparten teléfono pueden ser personas distintas de la misma empresa. Te enseño las coincidencias antes de juntar fichas.
+## Tus datos desde el primer día
 
-## La lista de llamadas del lunes
+Si ya trabajas con hojas de cálculo u otro CRM, pruebo la importación con una muestra. Te enseño los posibles duplicados antes de unir fichas y revisamos juntos los clientes pendientes de seguimiento.
 
-Dejo una vista con los presupuestos abiertos, el importe, la persona responsable y la próxima llamada. Al aceptar una oferta, sale de esa lista y queda vinculada al pedido. Para probarlo contigo, volvemos al ejemplo del lunes y comprobamos qué precio recibe el almacén.
+## Qué oferta aceptó el cliente
+
+Por ejemplo, el lunes envías un presupuesto y el martes añades el transporte. Si el cliente responde al correo del lunes, el equipo puede abrir esa versión y comprobar el precio antes de tramitar el pedido.
 
 Pedro

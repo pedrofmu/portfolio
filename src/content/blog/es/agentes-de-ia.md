@@ -1,29 +1,29 @@
 ---
-title: "Agentes de IA para preparar presupuestos comerciales"
-seoTitle: "Agentes de IA para equipos comerciales"
-description: "Conecto un agente de IA a tus fichas de clientes y tarifas para preparar presupuestos. Tú decides qué datos puede consultar y cuándo necesita tu aprobación."
+title: "Un agente de IA que acelera tu negocio"
+seoTitle: "Agentes de IA a medida"
+description: "Un agente de IA conectado a tus programas reúne información, prepara respuestas y adelanta tareas. Tú eliges qué puede consultar y qué necesita tu aprobación."
 date: "2026-12-17"
 lang: es
 slug: agentes-de-ia
 type: servicio
-tags: ["Agentes de IA para equipos comerciales", "Agentes de IA para tu equipo"]
+tags: ["Agentes de IA a medida", "Un agente de IA que acelera tu negocio"]
 translations:
   ca: agents-ia
   en: ai-agents
 ---
 
-«Prepara otra oferta como la de marzo, pero para 80 unidades». Para hacer ese encargo, un agente de IA necesita encontrar la venta anterior, consultar la tarifa vigente y comprobar si el descuento sigue en vigor.
+¿En qué se va el tiempo antes de tomar una decisión? A menudo hay que buscar antecedentes, leer varios documentos y comparar datos. El agente puede hacer esa parte por ti.
 
-## Qué le dejo consultar
+## Una tarea, varias herramientas
 
-Empiezo con una tarea que puedas comprobar en pocos minutos. Me enseñas dónde buscas los datos y qué excepciones aplicas. Conecto el asistente a esas consultas con los permisos de quien lo usa. Si hay dos ofertas de marzo, debe preguntarte a cuál te refieres.
+Diseño el agente alrededor de una tarea que puedas comprobar. Puede resumir una incidencia para soporte, comparar propuestas de proveedores o preparar una oferta comercial. En [Primilla](/es/blog/primilla/) lo aplico a las consultas de un laboratorio.
 
-En [Primilla](/es/blog/primilla/) estoy aplicando este criterio a las consultas de un laboratorio.
+## Tú decides hasta dónde llega
 
-## Quién envía la oferta
+Limito el acceso según los permisos de cada persona. Si hay dos posibles respuestas, el agente pide una aclaración. Probamos con trabajo ya resuelto y medimos cuánto tardas en revisar el resultado y qué has tenido que corregir.
 
-Para este ejemplo dejo el resultado en borrador, con el enlace al pedido anterior y la tarifa utilizada. Si el descuento ha caducado, lo señalo para que decidas el precio antes de enviar nada.
+## Un presupuesto listo para revisar
 
-Probamos con ofertas ya cerradas. Anotamos qué has tenido que corregir y cuánto has tardado en revisarlas. Con esos datos puedes decidir si compensa ampliar el asistente a otras tareas.
+Por ejemplo, le pides otra oferta como la de marzo para 80 unidades. El agente busca la anterior, consulta la tarifa actual y señala si el descuento ha caducado. Tú revisas el precio y decides cuándo enviarla.
 
 Pedro

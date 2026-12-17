@@ -1,31 +1,29 @@
 ---
-title: "Custom AI chatbot for your website"
-seoTitle: "AI chatbot development for websites"
-description: "I build an AI chatbot that answers customer questions using your catalogue and delivery terms. When it needs help, it passes the enquiry to your sales team."
+title: "A chatbot that answers your customers’ questions"
+seoTitle: "AI chatbots for websites"
+description: "Answer common customer questions with a chatbot that consults your own information. When someone needs personal help, it passes the conversation to you."
 date: "2026-12-17"
 lang: en
 slug: website-chatbot
 type: servicio
-tags: ["AI chatbot", "Website chatbot"]
+tags: ["AI chatbots for websites", "A chatbot that answers your customers’ questions"]
 translations:
   es: chatbot-web
   ca: xatbot-web
 ---
 
-“Can I get 200 units delivered to Valencia by Friday?” Your website says delivery takes 48 hours. Two questions remain. Are 200 units available? Has today’s van left?
+Visitors want to know whether you can help and what to do next. A chat on your website can guide them while your team handles enquiries that need more time.
 
-## What the chatbot can promise
+## Answers based on your information
 
-I ask for common enquiries, product sheets and shipping terms. For each question I identify what the chat needs to know. If it only knows the usual delivery time, it can explain that. Confirming a specific date also requires stock levels and a dispatch cut-off.
+I set up the chatbot with your services, documentation and terms. It can help visitors choose a product, explain a process or find a data sheet. See how it uses technical documentation at [AP Coatings](/en/blog/apcoatings/).
 
-## How sales picks up the conversation
+## When your team steps in
 
-When information is missing, I set the chat up to collect the product code, quantity and destination. With the customer’s permission, it sends you their contact details and the conversation. You can call back with an answer ready.
+We agree what the chatbot can answer and when to ask for help. With the customer’s permission, it sends you their contact details and what they’ve already explained. I test real questions, misspellings and gaps in the available information.
 
-Before installation I test misspellings, discontinued items and destinations without a shipping rate. [AP Coatings](/en/blog/apcoatings/) shows how I use technical sheets to help people choose paint for a particular part.
+## A delivery date
 
-## What do I need to quote for a website chatbot?
-
-Send me a product page and three questions your customers ask, including one you usually pass to a colleague. I’ll check which answers are already in your catalogue and which need a connection to your stock system. That tells us whether we can start with product advice alone or need live data from day one.
+“Can I get 200 units by Friday?” A standard 48-hour delivery window isn’t enough to promise that. If the chatbot can’t check stock and dispatch times, it collects the product code and destination for your team to check.
 
 Pedro

@@ -19,7 +19,6 @@
   --shadow-soft: none;
   /* Hero motion keyframes */
   --animate-fade-up: fadeUp 0.5s cubic-bezier(0.22, 0.61, 0.21, 1) both;
-  --animate-card-in: cardIn 0.5s cubic-bezier(0.22, 0.61, 0.21, 1) both;
 
   /* Texto de un caso al abrirlo: solo opacidad (un `transform` haría del
      panel el bloque contenedor de la lámina, que va en `absolute`). */
@@ -40,16 +39,6 @@
 }
 
 
-@keyframes cardIn {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 /* Solo `transform` y `opacity`: la inclinación de la lámina va en `rotate`,
    así que se suma a esta y la lámina termina en su ángulo. */
 
@@ -453,14 +442,7 @@ main > section h2[id] { font: 800 clamp(44px,5.1vw,76px)/1 var(--font-rotulo); t
   text-transform: none;
   line-height: 1.1;
 }
-#servicios { padding-top: clamp(36px, 6svh, 72px); }
-/* La tarjeta y la barra de progreso se fijan juntas al llegar al centro.
-   En ventanas bajas dejamos libre la cabecera de 80 px. */
-.service-steps {
-  --card-height: 420px;
-  --demo-height: calc(var(--card-height) + 1.25rem + 3px);
-  --demo-top: max(88px, (100svh - var(--demo-height)) / 2);
-}
+.home #servicios { padding-top: clamp(36px, 6svh, 72px); }
 #casos h2 { text-transform: none; }
 .project {
   display: grid;
@@ -599,5 +581,5 @@ main > section h2[id] { font: 800 clamp(44px,5.1vw,76px)/1 var(--font-rotulo); t
   .loom button { bottom: 4px; }
   .proof { padding-block: 6px; gap: 2px; font-size: 15px; line-height: 1.25; }
   .whatsapp { bottom: calc(8px + env(safe-area-inset-bottom)); }
-  #servicios { padding-top: 26px; }
+  .home #servicios { padding-top: 26px; }
 }

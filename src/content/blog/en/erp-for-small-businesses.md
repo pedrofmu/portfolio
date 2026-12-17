@@ -1,29 +1,29 @@
 ---
-title: "Custom ERP for orders, stock and invoicing"
+title: "An ERP that keeps your teams in sync"
 seoTitle: "Custom ERP for small businesses"
-description: "I connect sales, stock and invoicing in an ERP for small businesses. Your team can check available stock and track partial deliveries against each order."
+description: "Manage purchasing, sales and invoicing in a custom ERP. Your teams share the same records and can follow each transaction from start to finish."
 date: "2026-12-17"
 lang: en
 slug: erp-for-small-businesses
 type: servicio
-tags: ["Custom ERP for small businesses", "ERP for orders and stock"]
+tags: ["Custom ERP for small businesses", "An ERP that keeps your teams in sync"]
 translations:
   es: erp-para-pymes
   ca: erp-per-a-pimes
 ---
 
-You have 30 boxes in the warehouse and 24 are reserved. If sales promise ten for tomorrow, you’ll be four short. When setting up your ERP, I start by agreeing when a box stops being available for sale.
+When someone changes a quantity or a date, colleagues need to know before ordering materials, promising delivery or sending an invoice.
 
-## Following one order
+## One record for each transaction
 
-I ask the people who sell, pack and invoice to show me the order, delivery note and invoice for the same sale. I look for places where someone retypes a product code and check which system holds the correct quantity.
+I follow a transaction with the people who handle it. We agree who can change each detail and I connect the departments you need, from purchasing and stock control to sales and accounts.
 
-I link the records by order number. If you already use invoicing software, I check what it can import so you can keep it.
+## A phased rollout
 
-## Testing a partial delivery
+I start with the process that costs you the most time. If you have software that works well, I check how to connect it. Before switching over, I compare the results with a period you’ve already reconciled.
 
-Suppose you ship 18 of the 24 reserved boxes today. You should have 12 on site, six still to ship and six free to sell. We check all three figures and the quantity to invoice under your agreement with the buyer.
+## How much can you sell today?
 
-Before switching over, I compare the results against a day you’ve already reconciled.
+Say you have 30 boxes and 24 are reserved. Once 18 leave the warehouse, you have 12 left but only six available. The ERP tracks reservations separately so sales can see what they can offer.
 
 Pedro
