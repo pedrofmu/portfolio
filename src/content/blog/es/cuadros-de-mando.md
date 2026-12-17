@@ -26,4 +26,18 @@ Comparo el panel con un periodo que ya hayas cerrado. Revisamos qué pasa con de
 
 Por ejemplo, el panel marca ocho pedidos atrasados. Al abrir la cifra ves cuáles pueden salir hoy, cuáles esperan material y quién puede desbloquear cada uno.
 
+## Preguntas frecuentes
+
+### ¿De dónde salen los datos?
+
+De los programas que ya usas: tu ERP, el programa de facturación, la tienda online o tus hojas de cálculo. Conecto las fuentes y el panel se actualiza solo. No tienes que cambiar cómo trabaja tu equipo.
+
+### ¿Por qué no usar Power BI o Looker Studio?
+
+Si tus datos ya están ordenados y te basta con una de esas herramientas, te lo digo y no hace falta desarrollar nada. Compensa hacerlo a medida cuando hay que cruzar fuentes que no se hablan entre sí o cuando cada persona debe ver solo su parte.
+
+### ¿Quién puede ver cada cifra?
+
+Cada persona ve lo que le corresponde: dirección, todo el negocio; cada responsable, su área. Acordamos los permisos antes de empezar.
+
 Pedro

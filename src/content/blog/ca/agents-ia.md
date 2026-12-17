@@ -26,4 +26,22 @@ Limite l’accés segons els permisos de cada persona. Si hi ha dos respostes po
 
 Per exemple, li demanes una altra oferta com la de març per a 80 unitats. L’agent busca l’anterior, consulta la tarifa actual i assenyala si el descompte ha caducat. Tu revises el preu i decidixes quan enviar-la.
 
+## Preguntes freqüents
+
+### En què es diferencia un agent de ChatGPT?
+
+ChatGPT respon amb el que sap i amb el que li apegues. Un agent consulta les teues eines, com el teu ERP, el teu correu o els teus documents, amb els permisos que li dones, i et deixa la faena preparada perquè la revises.
+
+### Es pot equivocar?
+
+Sí, i per això el dissenye perquè revises el resultat abans que isca res de l’empresa. Provem amb faena ja resolta i mesurem què has hagut de corregir.
+
+### Què passa amb la privacitat de les meues dades?
+
+Abans de començar decidim quines dades pot llegir l’agent i amb quin proveïdor d’IA, i revise el seu contracte de tractament de dades. Tinc en compte el RGPD i el Reglament europeu d’IA.
+
+### Quant costa usar-lo cada mes?
+
+A més del desenvolupament i el manteniment, el proveïdor d’IA cobra per ús. Abans de començar et done una estimació amb el teu volum de faena.
+
 Pedro

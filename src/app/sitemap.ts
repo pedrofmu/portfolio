@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { SITE } from "../lib/site";
 import { LOCALES, hreflangs, localePath, type Locale } from "../i18n/config";
-import { blogLocales, blogPath, blogPaths, getAllPosts, getPosts, postPath, postPaths } from "../lib/blog";
+import { blogLocales, blogPath, blogPaths, getAllPosts, getBlogPosts, postPath, postPaths } from "../lib/blog";
 import { APP_IA_UPDATED, appIaPath, appIaPaths } from "../lib/appIa";
 import { TALK_RESOURCES, TALK_UPDATED, talkPath, talkPaths, type TalkResource } from "../lib/charla";
 
@@ -30,7 +30,7 @@ const entry = (path: string, lastModified: string, paths: Partial<Record<Locale,
  *
  * - Homes: `SITE.contentUpdated`, que se actualiza a mano.
  * - Entradas: `updated` o `date` de su frontmatter.
- * - Listados: la entrada más reciente que muestran.
+ * - Listados: la entrada más reciente que muestran (sin fichas de servicio).
  * - Charla: `TALK_UPDATED`.
  * - Página de apps hechas con IA: `APP_IA_UPDATED`.
  *
@@ -39,7 +39,7 @@ const entry = (path: string, lastModified: string, paths: Partial<Record<Locale,
 export default function sitemap(): MetadataRoute.Sitemap {
   const homes = Object.fromEntries(LOCALES.map((locale) => [locale, localePath(locale)]));
   const latest = (locale: Locale) =>
-    [...getPosts(locale), ...(locale === "en" ? [] : getPosts("en"))]
+    [...getBlogPosts(locale), ...(locale === "en" ? [] : getBlogPosts("en"))]
       .map((post) => post.lastModified)
       .sort()
       .at(-1)!;

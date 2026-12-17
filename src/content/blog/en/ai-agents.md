@@ -26,4 +26,22 @@ I restrict access according to each person’s permissions. If two answers are p
 
 For example, you ask for a quote like the one in March for 80 units. The agent finds the original, checks current prices and flags any expired discount. You review the price and decide when to send it.
 
+## Frequently asked questions
+
+### How is an agent different from ChatGPT?
+
+ChatGPT answers with what it knows and what you paste into it. An agent looks things up in your own tools, such as your ERP, your email or your documents, with the permissions you give it, and leaves the work ready for you to review.
+
+### Can it make mistakes?
+
+Yes, which is why I design it so you review the result before anything leaves the business. We test it on work that’s already been done and measure what you had to correct.
+
+### What about the privacy of my data?
+
+Before we start, we decide which data the agent can read and which AI provider it uses, and I review that provider’s data processing agreement. I take the GDPR and the EU AI Act into account.
+
+### How much does it cost to run each month?
+
+On top of development and maintenance, the AI provider charges for usage. Before we start, I give you an estimate based on your volume of work.
+
 Pedro

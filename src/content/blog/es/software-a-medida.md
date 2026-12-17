@@ -26,4 +26,22 @@ Preparo un proceso completo para que lo prueben quienes lo usan. Ajusto los perm
 
 En un taller, por ejemplo, el trabajo puede cambiar después de abrir el parte. El operario anota el material y las horas desde el móvil. Administración ve qué aprobó el cliente y qué debe facturar.
 
+## Preguntas frecuentes
+
+### ¿Cuándo compensa el software a medida?
+
+Cuando tu equipo completa el programa con hojas de cálculo, mensajes y notas porque no sigue vuestra forma de trabajar. Si una herramienta que ya existe te sirve, te lo digo: no hace falta desarrollar nada.
+
+### ¿Cuánto cuesta?
+
+Depende de lo que haya que hacer. Como referencia, un CRM, un ERP o un cuadro de mando empiezan en 1.500 € y una automatización en 500 €, sin IVA. Después de la primera llamada te mando un presupuesto cerrado.
+
+### ¿Por qué es más barato si lo haces con IA?
+
+La IA escribe parte del código y eso reduce horas de trabajo. Yo reviso y pruebo cada entrega, respondo de ella por contrato y me encargo del mantenimiento.
+
+### ¿Quién lo mantiene después?
+
+Yo. Con una cuota mensual me encargo de las actualizaciones, los parches de seguridad, las copias y los arreglos. Si algo falla, hablas conmigo, no con un formulario de soporte.
+
 Pedro

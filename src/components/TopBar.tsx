@@ -34,7 +34,7 @@ export default function TopBar({ lang, nav, page }: Props) {
         <div className="flex shrink-0 items-center gap-2 lg:gap-4 xl:gap-6">
           {page ? (
             <a
-              href={isBlog ? blogPath(lang) : `${blogPath(lang)}#servicios`}
+              href={isBlog ? blogPath(lang) : `${localePath(lang)}#servicios`}
               aria-current={page.kind === "blogIndex" ? "page" : undefined}
               className="hidden min-h-11 items-center text-[15px] font-semibold accent-link md:inline-flex"
             >

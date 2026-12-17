@@ -1,6 +1,6 @@
 import type { Dictionary } from "../i18n";
 import type { Locale } from "../i18n/config";
-import { postPath } from "../lib/blogRoutes";
+import { servicePath } from "../lib/blogRoutes";
 import CasoLink from "./CasoLink";
 
 type Props = { lang: Locale; t: Dictionary["servicios"] };
@@ -30,7 +30,7 @@ export default function ServiciosPasos({ lang, t }: Props) {
           <ul className="grid gap-4">
             {items.map(({ id, slug, heading, lead }) => (
               <li key={id}>
-                <a href={postPath({ lang, slug })} className="text-link inline-flex min-h-11 items-center text-[19px] font-bold underline underline-offset-4">
+                <a href={servicePath(lang, slug)} className="text-link inline-flex min-h-11 items-center text-[19px] font-bold underline underline-offset-4">
                   {heading}
                 </a>
                 <p className="max-w-[56ch] text-[17px] leading-relaxed text-ink-soft text-pretty">{lead}</p>

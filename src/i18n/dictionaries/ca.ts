@@ -10,7 +10,7 @@ export const ca: Dictionary = {
     title: "Programari a mida per a pimes a Alcoi · Pedro Fernández Muñoz",
     /** 152 caracteres: «programador», Alcoi y las comarcas de alrededor, que Google resalta si se buscan. */
     description:
-      "Programador freelance a Alcoi. Programari a mida i mantingut per a pimes de l’Alcoià, el Comtat, la Vall d’Albaida i Alacant. Primera telefonada gratis.",
+      "Programador freelance a Alcoi. Faig i mantinc programari a mida per a pimes d’Alacant i treballe en remot arreu del món. Primera telefonada gratis.",
   },
   skipLink: "Salta al contingut",
   newTab: "(s’obri en una pestanya nova)",
@@ -33,7 +33,7 @@ export const ca: Dictionary = {
   },
   hero: {
     title: { start: "Programari certificat", highlight: "per persones", end: "" },
-    lead: "Des d’Alcoi, eines a mida per a la teua pime, amb preus més competitius gràcies a la IA i amb algú que en respon: qualitat, legalitat, còpies i manteniment.",
+    lead: "Des d’Alcoi (Alacant) faig programari a mida per a pimes d’arreu del món. Use la IA per a reduir costos. Jo revise el codi i m’encarregue del manteniment.",
     clients: "Confien en mi",
     primary: "Conta’m el teu cas",
     demoLabel: "Demostracions de projectes recents",
@@ -91,7 +91,7 @@ export const ca: Dictionary = {
         items: [
           {
             id: "automatizaciones",
-            slug: "automatitzar-comandes",
+            slug: "automatitzacio-de-tasques",
             heading: "Automatitza tasques i guanya temps",
             title: "Automatització de tasques",
             lead: "Deixa de copiar dades entre programes. Les tasques repetitives es fan soles i el teu equip rep les excepcions que necessiten una decisió.",
@@ -132,6 +132,21 @@ export const ca: Dictionary = {
       },
     ],
     related: "Altres serveis i projectes",
+    page: {
+      priceTitle: "Preu i termini",
+      priceClosed: "Abans de començar t’envie un pressupost tancat, i la primera telefonada és gratis.",
+      priceNoOffer:
+        "Cada projecte a mida és diferent, així que no et done una xifra a cegues: t’envie el preu i el termini tancats després de parlar. Si amb una eina que ja existix en tens prou, també t’ho dic.",
+      quoteHeadline: "Pressupost tancat",
+      quoteTime: "Després de la primera telefonada, que és gratis",
+      cta: "Demana pressupost",
+      includesTitle: "Què inclou sempre",
+      whereTitle: "En persona o per videotrucada",
+      whereBody:
+        "Treballe en remot sigues on sigues. Si estàs a l’Alcoià, el Comtat, la Vall d’Albaida, l’Alacantí o el Vinalopó, podem veure’ns en persona. Sempre parles amb mi.",
+      faqTitle: "Preguntes freqüents",
+      province: "Província d’Alacant",
+    },
     pricesNote: "Preus i terminis orientatius, sense IVA. El pressupost final depén del teu cas.",
     destacado: {
       id: "mantener",
@@ -352,25 +367,25 @@ export const ca: Dictionary = {
     goTo: "Anar a l’aparició",
     items: {
       iaSinHumo: {
-        alt: "Pedro Fernández fent la xarrada «IA sin humo» a BioCultura Madrid 2026",
+        alt: "Pedro Fernández Muñoz fent la xarrada «IA sin humo» a BioCultura Madrid 2026",
         category: "Xarrada, en castellà",
         title: "BioCultura Madrid 2026 · IA sin humo",
         linkLabel: "Llegir el resum de la xarrada",
       },
       biocultura: {
-        alt: "Ponència de Pedro Fernández a BioCultura Madrid 2025",
+        alt: "Ponència de Pedro Fernández Muñoz a BioCultura Madrid 2025",
         category: "Ponència",
         title: "BioCultura Madrid 2025 · La IA en els processos de certificació",
         linkLabel: "Veure la ponència a LinkedIn",
       },
       medium: {
-        alt: "Pedro Fernández, autor dels articles publicats a Medium",
+        alt: "Pedro Fernández Muñoz, autor dels articles publicats a Medium",
         category: "Articles",
         title: "Escric sobre informàtica a Medium",
         linkLabel: "Llegir a medium.com/@pedrofm",
       },
       cvSkills: {
-        alt: "Pedro Fernández en el segon lloc del podi de CV Skills 2025, modalitat Cloud Computing",
+        alt: "Pedro Fernández Muñoz en el segon lloc del podi de CV Skills 2025, modalitat Cloud Computing",
         category: "Competició",
         title: "CV Skills 2025 · 2n lloc en Cloud Computing",
         linkLabel: "Veure a LinkedIn",
@@ -406,7 +421,7 @@ export const ca: Dictionary = {
   },
   sobreMi: {
     portraitAlt: "Retrat de Pedro Fernández Muñoz",
-    intro: "Soc programador a Alcoi. Treballe amb pimes de tota la Comunitat Valenciana. Sempre parles amb mi. Soc qui t’escolta i qui escriu, revisa i manté el teu programari.",
+    intro: "Soc programador a Alcoi. Treballe amb pimes de la Comunitat Valenciana i d’arreu del món. Sempre parles amb mi. Soc qui t’escolta i qui escriu, revisa i manté el teu programari.",
     degree: "Tècnic Superior en ASIX, CIPFP Batoi",
     story: "Els meus avis treballaven a les bobinadores, enrotllant el fil de les madeixes en cons. La màquina anava de pressa, però ells vigilaven cada con. Jo faig el mateix amb el codi.",
     summary: "Xarrada «IA sense fum» a BioCultura Madrid 2026. Valoració de {rating} a Google.",
@@ -419,7 +434,7 @@ export const ca: Dictionary = {
   },
   footer: {
     tagline:
-      "Desenvolupament de programari a mida per a pimes valencianes. Des d’Alcoi, en persona o en remot.",
+      "Faig programari a mida des d’Alcoi (Alacant, Espanya). Treballe en remot amb pimes d’arreu del món.",
     contact: "Contacte",
     legalTitle: "Avís legal i privacitat",
     legal:
@@ -443,6 +458,7 @@ export const ca: Dictionary = {
     cases: "Casos d’èxit",
     talks: "Xarrades",
     types: { servicio: "Servei", caso: "Cas d’èxit", articulo: "Article", charla: "Xarrada" },
+    seeService: (service: string) => `Veure el servei «${service}»`,
     readingTime: (minutes: number) => `${minutes}\u00a0min de lectura`,
     updated: "Actualitzat el",
     breadcrumb: "Ruta de navegació",
@@ -485,8 +501,9 @@ export const ca: Dictionary = {
       "Allotjament en AWS i còpies de seguretat",
     ],
     personDescription:
-      "Desenvolupador de programari freelance a Alcoi (Alacant). Fa programari a mida per a pimes de l’Alcoià, el Comtat, la Vall d’Albaida, l’Alacantí i el Vinalopó: programa amb ajuda de la IA, revisa i prova cada entrega en persona i després s’encarrega de la legalitat, l’allotjament, les còpies de seguretat i el manteniment.",
+      "Desenvolupador de programari freelance a Alcoi (Alacant). Fa programari a mida per a pimes de l’Alcoià, el Comtat, la Vall d’Albaida, l’Alacantí i el Vinalopó, i en remot arreu del món. Pedro programa amb ajuda de la IA, revisa i prova cada entrega en persona i després s’encarrega de la legalitat, l’allotjament, les còpies de seguretat i el manteniment.",
     country: "Espanya",
+    worldwide: "Tot el món",
     europe: "Unió Europea",
   },
 };

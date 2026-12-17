@@ -50,7 +50,7 @@ export const SITE = {
    * Ciudades de más cercana a más lejana, luego comarcas y
    * regiones. Cada lugar con su nombre en castellano y en valenciano: se busca
    * de las dos formas («Alcoy» y «Alcoi», «Elche» y «Elx»). Por encima de
-   * todas, el país y la UE (con su nombre en el diccionario): en remoto.
+   * todas, el país, la UE y el resto del mundo en remoto.
    */
   areaServed: [
     // L'Alcoià y el Comtat

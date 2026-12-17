@@ -1,16 +1,18 @@
 import type { Dictionary } from "./es";
 
 /**
- * English (británico): empresas de fuera de España que contratan en remoto y
- * negocios de habla inglesa instalados en España. Pone por delante el trabajo
- * en remoto, la hora europea, el RGPD y la facturación en euros. Es también el
- * idioma por defecto (x-default).
+ * English (británico): negocios de habla inglesa instalados en España (la
+ * Costa Blanca está en la provincia de Alicante) y empresas de fuera de España
+ * que contratan en remoto. Pone por delante el trato en inglés, las normas
+ * españolas explicadas claro (RGPD, Verifactu), el trabajo en remoto, la hora
+ * europea y la facturación en euros. Es su propio público, no una traducción
+ * de la home en castellano: así Google no las trata como duplicadas.
  */
 export const en: Dictionary = {
   meta: {
-    title: "Custom software for small businesses · Pedro Fernández Muñoz",
+    title: "English-speaking developer in Alicante · Pedro Fernández Muñoz",
     description:
-      "Freelance developer based in Spain, working remotely across Europe. Custom software with hosting, GDPR compliance and maintenance. First call free.",
+      "Custom software in English for small businesses in Spain and worldwide. GDPR, Verifactu, hosting and maintenance covered. First call free.",
   },
   skipLink: "Skip to content",
   newTab: "(opens in a new tab)",
@@ -33,7 +35,7 @@ export const en: Dictionary = {
   },
   hero: {
     title: { start: "Software certified", highlight: "by people", end: "" },
-    lead: "Custom tools at more competitive prices thanks to AI, with someone who answers for them: quality, compliance, backups and maintenance. Remotely from Spain, on European time.",
+    lead: "I build custom software for small businesses worldwide from Alcoy, Spain. I use AI to keep costs down. I review the code myself and maintain it after launch.",
     clients: "They trust me",
     primary: "Tell me about your project",
     demoLabel: "Demos of recent projects",
@@ -91,7 +93,7 @@ export const en: Dictionary = {
         items: [
           {
             id: "automatizaciones",
-            slug: "order-automation",
+            slug: "business-process-automation",
             heading: "Automation that gives your team time back",
             title: "Business process automation",
             lead: "Stop copying data between applications. Routine tasks run automatically and your team handles the decisions.",
@@ -132,6 +134,21 @@ export const en: Dictionary = {
       },
     ],
     related: "More services and projects",
+    page: {
+      priceTitle: "Price and timeline",
+      priceClosed: "Before we start I send you a fixed quote, and the first call is free.",
+      priceNoOffer:
+        "Every custom project is different, so I won’t give you a number blind: I send you a fixed price and timeline after we talk. If an off-the-shelf tool would do the job, I’ll tell you that too.",
+      quoteHeadline: "Fixed quote",
+      quoteTime: "After the first call, which is free",
+      cta: "Ask for a quote",
+      includesTitle: "Always included",
+      whereTitle: "In person or by video call",
+      whereBody:
+        "I work remotely with clients anywhere in the world. If you’re near Alcoy, Alicante or Elche, we can meet in person. You speak directly with me in English.",
+      faqTitle: "Frequently asked questions",
+      province: "Province of Alicante",
+    },
     pricesNote: "Guide prices and timescales, excluding VAT. The final quote depends on your project.",
     destacado: {
       id: "mantener",
@@ -279,7 +296,7 @@ export const en: Dictionary = {
         },
         {
           q: "Do you work remotely?",
-          a: "Yes, with companies across Europe, on Central European Time, with quotes in euros.",
+          a: "Yes, wherever you’re based. I work on Central European Time and quote in euros.",
         },
       ],
     },
@@ -349,25 +366,25 @@ export const en: Dictionary = {
     goTo: "Go to item",
     items: {
       iaSinHumo: {
-        alt: "Pedro Fernández giving the talk «IA sin humo» at BioCultura Madrid 2026",
+        alt: "Pedro Fernández Muñoz giving the talk «IA sin humo» at BioCultura Madrid 2026",
         category: "Talk, in Spanish",
         title: "BioCultura Madrid 2026 · IA sin humo",
         linkLabel: "Read the talk summary",
       },
       biocultura: {
-        alt: "Pedro Fernández speaking at BioCultura Madrid 2025",
+        alt: "Pedro Fernández Muñoz speaking at BioCultura Madrid 2025",
         category: "Talk, in Spanish",
         title: "BioCultura Madrid 2025 · AI in certification processes",
         linkLabel: "See the talk on LinkedIn",
       },
       medium: {
-        alt: "Pedro Fernández, author of the articles published on Medium",
+        alt: "Pedro Fernández Muñoz, author of the articles published on Medium",
         category: "Articles",
         title: "I write about software on Medium",
         linkLabel: "Read on medium.com/@pedrofm",
       },
       cvSkills: {
-        alt: "Pedro Fernández in second place on the CV Skills 2025 podium, Cloud Computing category",
+        alt: "Pedro Fernández Muñoz in second place on the CV Skills 2025 podium, Cloud Computing category",
         category: "Competition",
         title: "CV Skills 2025 · 2nd place in Cloud Computing",
         linkLabel: "See it on LinkedIn",
@@ -403,7 +420,7 @@ export const en: Dictionary = {
   },
   sobreMi: {
     portraitAlt: "Portrait of Pedro Fernández Muñoz",
-    intro: "I’m a software developer in Alcoy, Spain. I work with small businesses across Europe. You talk directly to me, the person who listens to you and writes, reviews and maintains your software.",
+    intro: "I’m a software developer in Alcoy, Spain. I work in English with small businesses worldwide. You talk directly to me, the person who listens to you and writes, reviews and maintains your software.",
     degree: "Network administration, CIPFP Batoi",
     story: "My grandparents ran winding machines that wound yarn from skeins onto cones. The machines ran fast, but my grandparents checked every cone. I do the same with code.",
     summary: "I gave a talk on AI without the hype at BioCultura Madrid 2026. Rated {rating} on Google.",
@@ -416,7 +433,7 @@ export const en: Dictionary = {
   },
   footer: {
     tagline:
-      "Custom software for small businesses across Europe. Based in Alcoy, Spain, working remotely.",
+      "Custom software in English for small businesses in Spain and worldwide. I work remotely from Alcoy (Alicante).",
     contact: "Contact",
     legalTitle: "Legal notice and privacy",
     legal:
@@ -440,6 +457,7 @@ export const en: Dictionary = {
     cases: "Case studies",
     talks: "Talks",
     types: { servicio: "Service", caso: "Case study", articulo: "Article", charla: "Talk" },
+    seeService: (service: string) => `See the service: ${service}`,
     readingTime: (minutes: number) => `${minutes}\u00a0min read`,
     updated: "Updated on",
     breadcrumb: "Breadcrumb",
@@ -482,8 +500,9 @@ export const en: Dictionary = {
       "AWS hosting and backups",
     ],
     personDescription:
-      "Freelance software developer based in Alcoy (Alicante, Spain). Builds custom software for small businesses across Europe: coded with the help of AI, with every delivery reviewed and tested by a person, and looked after afterwards: compliance, hosting, backups and maintenance.",
+      "Freelance software developer based in Alcoy (Alicante, Spain). Builds custom software for small businesses worldwide: coded with the help of AI, with every delivery reviewed and tested by a person, and looked after afterwards: compliance, hosting, backups and maintenance.",
     country: "Spain",
+    worldwide: "Worldwide",
     europe: "European Union",
   },
 };

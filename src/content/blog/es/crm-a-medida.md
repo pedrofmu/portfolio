@@ -26,4 +26,22 @@ Si ya trabajas con hojas de cálculo u otro CRM, pruebo la importación con una 
 
 Por ejemplo, el lunes envías un presupuesto y el martes añades el transporte. Si el cliente responde al correo del lunes, el equipo puede abrir esa versión y comprobar el precio antes de tramitar el pedido.
 
+## Preguntas frecuentes
+
+### ¿Por qué un CRM a medida y no uno estándar?
+
+Si un CRM estándar encaja con tu forma de vender, te lo digo y no hace falta desarrollar nada. Compensa hacerlo a medida cuando el seguimiento acaba fuera del programa, en hojas de cálculo o mensajes, porque las etapas y los campos no son los tuyos.
+
+### ¿Puedo pasar mis clientes desde Excel o desde otro CRM?
+
+Sí. Pruebo la importación con una muestra y te enseño los duplicados antes de unir fichas. El historial que ya tienes viene contigo.
+
+### ¿Se conecta con el correo y con mi programa de facturación?
+
+Lo conecto con las herramientas que ya usas si permiten conectarse. Si alguna no lo permite, te lo digo antes de darte el presupuesto.
+
+### ¿Cumple el RGPD?
+
+Un CRM guarda datos de personas, así que decidimos juntos qué datos guardas, quién puede verlos y cuánto tiempo se conservan. Lo preparo con permisos por usuario y copias de seguridad, conforme al RGPD y la LOPDGDD.
+
 Pedro

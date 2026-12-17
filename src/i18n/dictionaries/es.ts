@@ -1,5 +1,5 @@
 /**
- * Castellano: pymes de toda España, desde Alcoy y en remoto, y en persona en
+ * Castellano: pymes de cualquier país en remoto, y en persona en
  * las comarcas de alrededor (ver `SITE.areaServed`). Es el diccionario de
  * referencia: su forma es el tipo `Dictionary` que cumplen los demás.
  */
@@ -29,9 +29,10 @@ type Grupo = {
 
 export const es = {
   meta: {
-    title: "Pedro Fernández Muñoz – Programador freelance en Alcoy",
+    /** `<title>`: el servicio primero (lo que busca una pyme), luego el nombre completo. 61 caracteres. */
+    title: "Software a medida para pymes en Alcoy · Pedro Fernández Muñoz",
     description:
-      "Programador freelance en Alcoy. Software a medida y mantenido para pymes de Alicante y alrededores, y en remoto para toda España. Primera llamada gratis.",
+      "Programador freelance en Alcoy (Alicante, España). Desarrollo y mantengo software a medida para pymes de cualquier país. Primera llamada gratis.",
   },
   skipLink: "Saltar al contenido",
   newTab: "(se abre en una pestaña nueva)",
@@ -54,7 +55,7 @@ export const es = {
   },
   hero: {
     title: { start: "Software certificado", highlight: "por personas", end: "" },
-    lead: "Herramientas a medida para tu pyme, con precios más competitivos gracias a la IA y con alguien que responde de ellas: calidad, legalidad, copias y mantenimiento.",
+    lead: "Desde Alcoy (Alicante) desarrollo software a medida para pymes de cualquier país. Uso la IA para reducir costes. Yo reviso el código y me encargo del mantenimiento.",
     clients: "Confían en mí",
     primary: "Cuéntame tu caso",
     demoLabel: "Demos de proyectos recientes",
@@ -112,7 +113,7 @@ export const es = {
         items: [
           {
             id: "automatizaciones",
-            slug: "automatizar-pedidos",
+            slug: "automatizacion-de-tareas",
             heading: "Automatiza tareas y gana tiempo",
             title: "Automatización de tareas",
             lead: "Deja de copiar datos entre programas. Las tareas repetitivas se hacen solas y tu equipo recibe las excepciones que necesitan una decisión.",
@@ -153,6 +154,24 @@ export const es = {
       },
     ] as Grupo[],
     related: "Otros servicios y proyectos",
+    /** Bloques comunes de cada ficha de servicio (`ServicePage`). */
+    page: {
+      priceTitle: "Precio y plazo",
+      priceClosed: "Antes de empezar te mando un presupuesto cerrado, y la primera llamada es gratis.",
+      priceNoOffer:
+        "Cada proyecto a medida es distinto, así que no te doy una cifra a ciegas: te mando el precio y el plazo cerrados después de hablar. Si con una herramienta que ya existe te basta, también te lo digo.",
+      /** Tarjeta de precio de los servicios sin precio publicado. */
+      quoteHeadline: "Presupuesto cerrado",
+      quoteTime: "Después de la primera llamada, que es gratis",
+      cta: "Pedir presupuesto",
+      includesTitle: "Qué incluye siempre",
+      whereTitle: "En persona o por videollamada",
+      whereBody:
+        "Trabajo en remoto estés donde estés. Si estás en Alcoy, Alicante, Elche o cerca, podemos vernos en persona. Siempre hablas conmigo.",
+      /** Título de la sección de preguntas del Markdown: tiene que coincidir con su `## `. */
+      faqTitle: "Preguntas frecuentes",
+      province: "Provincia de Alicante",
+    },
     pricesNote: "Precios y plazos orientativos, sin IVA. El presupuesto final depende de tu caso.",
     destacado: {
       id: "mantener",
@@ -303,7 +322,7 @@ export const es = {
         },
         {
           q: "¿Trabajas en remoto?",
-          a: "Sí, con empresas de toda España. Y si estás cerca de Alcoy, nos vemos en persona.",
+          a: "Sí, trabajo con empresas de cualquier país. Y si estás cerca de Alcoy, nos vemos en persona.",
         },
       ],
     },
@@ -383,25 +402,25 @@ export const es = {
     goTo: "Ir a la aparición",
     items: {
       iaSinHumo: {
-        alt: "Pedro Fernández dando la charla «IA sin humo» en BioCultura Madrid 2026",
+        alt: "Pedro Fernández Muñoz dando la charla «IA sin humo» en BioCultura Madrid 2026",
         category: "Charla",
         title: "BioCultura Madrid 2026 · IA sin humo",
         linkLabel: "Leer el resumen de la charla",
       },
       biocultura: {
-        alt: "Ponencia de Pedro Fernández en BioCultura Madrid 2025",
+        alt: "Ponencia de Pedro Fernández Muñoz en BioCultura Madrid 2025",
         category: "Ponencia",
         title: "BioCultura Madrid 2025 · La IA en los procesos de certificación",
         linkLabel: "Ver la ponencia en LinkedIn",
       },
       medium: {
-        alt: "Pedro Fernández, autor de los artículos publicados en Medium",
+        alt: "Pedro Fernández Muñoz, autor de los artículos publicados en Medium",
         category: "Artículos",
         title: "Escribo sobre informática en Medium",
         linkLabel: "Leer en medium.com/@pedrofm",
       },
       cvSkills: {
-        alt: "Pedro Fernández en el segundo puesto del podio de CV Skills 2025, modalidad Cloud Computing",
+        alt: "Pedro Fernández Muñoz en el segundo puesto del podio de CV Skills 2025, modalidad Cloud Computing",
         category: "Competición",
         title: "CV Skills 2025 · 2.º puesto en Cloud Computing",
         linkLabel: "Ver en LinkedIn",
@@ -437,7 +456,7 @@ export const es = {
   },
   sobreMi: {
     portraitAlt: "Retrato de Pedro Fernández Muñoz",
-    intro: "Programador en Alcoy. Trabajo con pymes de toda España. Siempre hablas conmigo. Soy quien te escucha y quien escribe, revisa y mantiene tu software.",
+    intro: "Soy programador en Alcoy y trabajo con pymes de España y de otros países. Siempre hablas conmigo. Soy quien te escucha y quien escribe, revisa y mantiene tu software.",
     degree: "Técnico en administración de sistemas. ASIR CIPFP Batoi.",
     story: "Mis abuelos trabajaban en las coneras, enrollando el hilo de las madejas en conos. La máquina iba rápido, pero ellos vigilaban cada cono. Yo hago lo mismo con el código.",
     summary: "Charla «IA sin humo» en BioCultura Madrid 2026. Valoración {rating} en Google.",
@@ -450,7 +469,7 @@ export const es = {
   },
   footer: {
     tagline:
-      "Desarrollo de software a medida para pymes de toda España. Desde Alcoy (Alicante), en remoto.",
+      "Desarrollo software a medida desde Alcoy (Alicante, España). Trabajo en remoto con pymes de todo el mundo.",
     contact: "Contacto",
     legalTitle: "Aviso legal y privacidad",
     /** Termina justo antes del email, que va enlazado detrás. */
@@ -475,6 +494,8 @@ export const es = {
     cases: "Casos de éxito",
     talks: "Charlas",
     types: { servicio: "Servicio", caso: "Caso de éxito", articulo: "Artículo", charla: "Charla" },
+    /** Caja final de un caso de éxito: enlace a su servicio. */
+    seeService: (service: string) => `Ver el servicio «${service}»`,
     readingTime: (minutes: number) => `${minutes}\u00a0min de lectura`,
     updated: "Actualizado el",
     breadcrumb: "Ruta de navegación",
@@ -517,8 +538,9 @@ export const es = {
       "Hosting en AWS y copias de seguridad",
     ],
     personDescription:
-      "Desarrollador de software freelance en Alcoy (Alicante). Hace software a medida para pymes de la provincia de Alicante y de toda España: programa con ayuda de la IA, revisa y prueba cada entrega en persona y se encarga después de la legalidad, el hosting, las copias de seguridad y el mantenimiento.",
+      "Desarrollador de software freelance en Alcoy (Alicante). Hace software a medida para pymes de Alicante, del resto de España y de otros países. Pedro programa con ayuda de la IA, revisa y prueba cada entrega en persona y se encarga después de la legalidad, el hosting, las copias de seguridad y el mantenimiento.",
     country: "España",
+    worldwide: "Todo el mundo",
     europe: "Unión Europea",
   },
 };

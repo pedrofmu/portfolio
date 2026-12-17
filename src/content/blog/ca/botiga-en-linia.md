@@ -26,4 +26,22 @@ Connecte les vendes amb el sistema de gestió i acordem com tractar reserves, ca
 
 Si vens en botiga física i per internet, dos persones poden voler la mateixa jaqueta. Provem quan queda reservada i quan torna a estar disponible si algú abandona la compra.
 
+## Preguntes freqüents
+
+### Shopify, WooCommerce o una botiga a mida?
+
+Si el teu catàleg i els teus enviaments són senzills, una plataforma com Shopify o WooCommerce sol ser suficient i t’ho dic. Compensa fer-la a mida quan necessites preus per client, productes configurables o que la botiga treballe amb la teua gestió i el teu magatzem.
+
+### Puc vendre a la botiga física i a la botiga en línia amb el mateix estoc?
+
+Sí. Connecte la botiga amb el teu sistema de gestió perquè les existències siguen les mateixes als dos llocs, i provem què passa quan dues persones volen l’última unitat.
+
+### Què passa amb els textos legals i les galetes?
+
+Tinc en compte el que la llei demana a una botiga en línia: protecció de dades, consentiment de galetes, condicions de venda i accessibilitat. Els textos legals els redacta la teua assessoria; jo m’encarregue que la botiga els mostre i els aplique.
+
+### Com cobre?
+
+Configure els mètodes de pagament que oferisca el teu banc o la teua passarel·la de pagament, i provem junts què passa si un pagament s’interromp a mitges.
+
 Pedro

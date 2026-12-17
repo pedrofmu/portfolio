@@ -3,7 +3,7 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 
 import { LOCALES, hasLocale, localePath, type Locale } from "../i18n/config";
-import { blogPath, postPath } from "./blogRoutes";
+import { blogPath, postPath, servicePath } from "./blogRoutes";
 import { SITE } from "./site";
 
 /**
@@ -125,13 +125,21 @@ export const getPost = (lang: string, slug: string) =>
 /** Idiomas con al menos una entrada propia: solo esos tienen listado y «Blog» en el menú. */
 export const blogLocales = () => LOCALES.filter((lang) => getPosts(lang).length > 0);
 
-export { blogPath, postPath };
+export { blogPath, postPath, servicePath };
+
+/** Fichas de servicio: tienen su propia ruta (`/[lang]/[servicio]/`), fuera del blog. */
+export const getServices = () => getAllPosts().filter((post) => post.type === "servicio");
+
+/** Lo que sale en el blog (listado, «Sigue leyendo», `llms.txt`): todo menos las fichas de servicio. */
+export const getBlogPosts = (lang?: Locale) =>
+  getAllPosts().filter((post) => post.type !== "servicio" && (!lang || post.lang === lang));
 
 /** La entrada en cada idioma en que existe, ella incluida. */
 export function postPaths(post: Post): Partial<Record<Locale, string>> {
   const paths: Partial<Record<Locale, string>> = { [post.lang]: postPath(post) };
   for (const [lang, slug] of Object.entries(post.translations)) {
-    if (hasLocale(lang) && slug && getPost(lang, slug)) paths[lang] = postPath({ lang, slug });
+    const other = hasLocale(lang) && slug ? getPost(lang, slug) : undefined;
+    if (other) paths[other.lang] = postPath(other);
   }
   return paths;
 }
@@ -154,11 +162,15 @@ export function switcherPaths(paths: Partial<Record<Locale, string>>): Record<Lo
 /**
  * Hasta `count` entradas para «Sigue leyendo»: primero las del mismo idioma
  * que comparten etiquetas o tipo, luego el resto del idioma y, si faltan,
- * las de otros idiomas (marcadas con su `lang` al pintarlas).
+ * las de otros idiomas (marcadas con su `lang` al pintarlas). Con
+ * `withServices: false`, solo entradas del blog (sin fichas de servicio).
  */
-export function relatedPosts(post: Post, count = 3): Post[] {
+export function relatedPosts(post: Post, count = 3, { withServices = true } = {}): Post[] {
   const others = getAllPosts().filter(
-    (other) => other !== post && !Object.values(post.translations).includes(other.slug),
+    (other) =>
+      other !== post &&
+      !Object.values(post.translations).includes(other.slug) &&
+      (withServices || other.type !== "servicio"),
   );
   // Primero enlazamos cada caso con su servicio y viceversa.
   const shared = (other: Post) =>

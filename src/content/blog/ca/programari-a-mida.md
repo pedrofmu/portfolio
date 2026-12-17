@@ -26,4 +26,22 @@ Prepare un procés complet perquè el proven les persones que l’usen. Ajuste e
 
 En un taller, per exemple, la faena pot canviar després d’obrir el comunicat de treball. L’operari anota el material i les hores des del mòbil. Administració veu què ha aprovat el client i què ha de facturar.
 
+## Preguntes freqüents
+
+### Quan compensa el programari a mida?
+
+Quan el teu equip completa el programa amb fulls de càlcul, missatges i notes perquè no seguix la vostra manera de treballar. Si una eina que ja existix et servix, t’ho dic: no cal desenvolupar res.
+
+### Quant costa?
+
+Depén del que calga fer. Com a referència, un CRM, un ERP o un quadre de comandament comencen en 1.500 € i una automatització en 500 €, sense IVA. Després de la primera telefonada t’envie un pressupost tancat.
+
+### Per què és més barat si el fas amb IA?
+
+La IA escriu part del codi i això reduïx hores de faena. Jo revise i provo cada entrega, en responc per contracte i m’encarregue del manteniment.
+
+### Qui el manté després?
+
+Jo. Amb una quota mensual m’encarregue de les actualitzacions, els pegats de seguretat, les còpies i els arranjaments. Si alguna cosa falla, parles amb mi, no amb un formulari de suport.
+
 Pedro

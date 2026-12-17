@@ -4,7 +4,7 @@ import { DEFAULT_LOCALE, LOCALES, LOCALE_NAMES, localePath } from "../../i18n/co
 import { getDictionary } from "../../i18n";
 import { getTalkDictionary } from "../../i18n/charla";
 import { talkPath } from "../../lib/charla";
-import { blogPath, getAllPosts, postPath } from "../../lib/blog";
+import { blogPath, getBlogPosts, postPath, servicePath } from "../../lib/blog";
 import { appIaPath } from "../../lib/appIa";
 
 // `output: export` lo escribe como fichero estático (`out/llms.txt`) en el build.
@@ -39,7 +39,7 @@ export function GET() {
     ...t.servicios.groups.flatMap(({ title, items, offers = [] }) => [
       `### ${title}`,
       ...items.map(({ title, slug, lead }) =>
-        `- [${title}](${SITE.url}${postPath({ lang: DEFAULT_LOCALE, slug })}): ${lead}`,
+        `- [${title}](${SITE.url}${servicePath(DEFAULT_LOCALE, slug)}): ${lead}`,
       ),
       ...offers.map((offer) => `${offer.scope}: ${offer.price}, ${offer.time.toLowerCase()}.`),
       "",
@@ -94,7 +94,7 @@ export function GET() {
     "",
     `## ${t.nav.blog}`,
     "",
-    ...getAllPosts().map((post) => `- [${post.title}](${SITE.url}${postPath(post)}) (${post.lang}, ${post.date}): ${post.description}`),
+    ...getBlogPosts().map((post) => `- [${post.title}](${SITE.url}${postPath(post)}) (${post.lang}, ${post.date}): ${post.description}`),
     "",
   ];
 

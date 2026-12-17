@@ -8,7 +8,7 @@ slug: "ia-sin-humo-biocultura-2026"
 type: "charla"
 tags: ["IA", "Pimes", "Privacitat", "Greenwashing"]
 cover: "/assets/charla-ia-sin-humo-biocultura-2026.webp"
-coverAlt: "Pedro Fernández fent la xarrada «IA sin humo» a BioCultura Madrid 2026"
+coverAlt: "Pedro Fernández Muñoz fent la xarrada «IA sin humo» a BioCultura Madrid 2026"
 event:
   name: "BioCultura Madrid 2026"
   city: "Madrid"

@@ -8,8 +8,7 @@ import { containerClass } from "../../../components/ui";
 import { OG_LOCALES, hasLocale, hreflangs, localePath, type Locale } from "../../../i18n/config";
 import { getDictionary } from "../../../i18n";
 import { INDEXABLE, OG_IMAGE } from "../../../i18n/metadata";
-import { appIaPath } from "../../../lib/appIa";
-import { blogLocales, blogPath, blogPaths, getPosts, postPath, switcherPaths } from "../../../lib/blog";
+import { blogLocales, blogPath, blogPaths, getBlogPosts, getPosts, postPath, switcherPaths } from "../../../lib/blog";
 import { WEBSITE_ID, ldScript, personRef, publisherRef } from "../../../lib/jsonLd";
 import { SITE } from "../../../lib/site";
 
@@ -66,16 +65,9 @@ export default async function BlogIndex({ params }: PageProps<"/[lang]/blog">) {
   const lang = await resolve(params);
   const site = getDictionary(lang);
   const t = site.blog;
-  const posts = getPosts(lang);
+  // Sin fichas de servicio: tienen su página fuera del blog y salen en la home.
+  const posts = getBlogPosts(lang);
   const cases = posts.filter((post) => post.type === "caso");
-  const services = posts.filter((post) => post.type === "servicio");
-  const maintenance = {
-    type: "servicio" as const,
-    lang,
-    title: site.servicios.destacado.title,
-    description: site.servicios.destacado.lead,
-    href: appIaPath(lang),
-  };
   const talks = posts.filter((post) => post.type === "charla");
   const mediumArticles = getPosts("en").filter(
     (post) => post.type === "articulo" && post.originalUrl?.startsWith("https://medium.com/"),
@@ -131,12 +123,6 @@ export default async function BlogIndex({ params }: PageProps<"/[lang]/blog">) {
               <PostList posts={cases} lang={lang} t={t} headingLevel="h3" />
             </section>
           )}
-          <section id="servicios" aria-labelledby="blog-services" className="mt-10">
-            <h2 id="blog-services" className="mb-6 font-display text-[clamp(26px,3.4vw,34px)] leading-tight">
-              {site.servicios.title}
-            </h2>
-            <PostList posts={[...services, maintenance]} lang={lang} t={t} headingLevel="h3" />
-          </section>
           {talks.length > 0 && (
             <section aria-labelledby="blog-articles" className="mt-10">
               <h2 id="blog-articles" className="mb-6 font-display text-[clamp(26px,3.4vw,34px)] leading-tight">

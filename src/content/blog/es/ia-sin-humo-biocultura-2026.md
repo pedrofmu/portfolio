@@ -8,7 +8,7 @@ slug: "ia-sin-humo-biocultura-2026"
 type: "charla"
 tags: ["IA", "Pymes", "Privacidad", "Greenwashing"]
 cover: "/assets/charla-ia-sin-humo-biocultura-2026.webp"
-coverAlt: "Pedro Fernández dando la charla «IA sin humo» en BioCultura Madrid 2026"
+coverAlt: "Pedro Fernández Muñoz dando la charla «IA sin humo» en BioCultura Madrid 2026"
 event:
   name: "BioCultura Madrid 2026"
   city: "Madrid"

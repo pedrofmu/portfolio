@@ -26,4 +26,22 @@ Conecto las ventas con tu sistema de gestión y acordamos cómo tratar reservas,
 
 Si vendes en tienda física y por internet, dos personas pueden querer la misma chaqueta. Probamos cuándo queda reservada y cuándo vuelve a estar disponible si alguien abandona la compra.
 
+## Preguntas frecuentes
+
+### ¿Shopify, WooCommerce o una tienda a medida?
+
+Si tu catálogo y tus envíos son sencillos, una plataforma como Shopify o WooCommerce suele bastar y te lo digo. Compensa hacerla a medida cuando necesitas precios por cliente, productos configurables o que la tienda trabaje con tu gestión y tu almacén.
+
+### ¿Puedo vender en la tienda física y en la online con el mismo stock?
+
+Sí. Conecto la tienda con tu sistema de gestión para que las existencias sean las mismas en los dos sitios, y probamos qué pasa cuando dos personas quieren la última unidad.
+
+### ¿Qué pasa con los textos legales y las cookies?
+
+Tengo en cuenta lo que la ley pide a una tienda online: protección de datos, consentimiento de cookies, condiciones de venta y accesibilidad. Los textos legales los redacta tu asesoría; yo me encargo de que la tienda los muestre y los aplique.
+
+### ¿Cómo cobro?
+
+Configuro los métodos de pago que ofrezca tu banco o tu pasarela de pago, y pruebo contigo qué pasa si un pago se interrumpe a medias.
+
 Pedro

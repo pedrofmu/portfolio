@@ -26,4 +26,18 @@ Compare el panell amb un període que ja hages tancat. Revisem les devolucions, 
 
 Per exemple, el panell marca huit comandes amb retard. En obrir la xifra veus quines poden eixir hui, quines esperen material i qui pot desbloquejar cadascuna.
 
+## Preguntes freqüents
+
+### D’on ixen les dades?
+
+Dels programes que ja uses: el teu ERP, el programa de facturació, la botiga en línia o els teus fulls de càlcul. Connecte les fonts i el panell s’actualitza a soles. No has de canviar com treballa el teu equip.
+
+### Per què no usar Power BI o Looker Studio?
+
+Si les teues dades ja estan ordenades i en tens prou amb una d’eixes eines, t’ho dic i no cal desenvolupar res. Compensa fer-lo a mida quan cal creuar fonts que no es parlen entre elles o quan cada persona ha de veure només la seua part.
+
+### Qui pot veure cada xifra?
+
+Cada persona veu el que li correspon: la direcció, tot el negoci; cada responsable, la seua àrea. Acordem els permisos abans de començar.
+
 Pedro

@@ -26,4 +26,22 @@ Empiezo por el proceso que más trabajo te da. Si ya tienes un programa que te f
 
 Imagina que hay 30 cajas y 24 están reservadas. Si hoy salen 18, quedan 12 en almacén, pero solo seis están libres. El ERP distingue las existencias de las reservas para que ventas sepa qué puede ofrecer.
 
+## Preguntas frecuentes
+
+### ¿ERP a medida o un ERP estándar?
+
+Un ERP estándar sirve si tu empresa trabaja como él espera. Si ya tienes uno que te funciona en casi todo, suele salir más barato conectar o completar la parte que falla que cambiarlo entero. Te digo qué opción te conviene antes de presupuestar.
+
+### ¿Tengo que dejar de usar mi programa actual?
+
+No de golpe. Empiezo por el proceso que más trabajo te da y conecto el resto. Antes de cambiar nada comparo los resultados con un cierre que ya tengas cuadrado.
+
+### ¿Qué pasa con Verifactu?
+
+Si el ERP emite facturas, tiene que cumplir el reglamento de los sistemas de facturación (Verifactu). Lo tengo en cuenta desde el diseño, o conecto el ERP con un programa de facturación que ya lo cumpla.
+
+### ¿Y si un día falla?
+
+Lo pongo en marcha en AWS o en tus propios servidores, con copias de seguridad automáticas. Con el mantenimiento mensual me encargo de las actualizaciones y los arreglos, y si algo falla hablas conmigo.
+
 Pedro

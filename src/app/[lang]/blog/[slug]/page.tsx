@@ -5,7 +5,6 @@ import { imageSize } from "image-size";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import ServicePage from "../../../../components/ServicePage";
 import Breadcrumbs from "../../../../components/Breadcrumbs";
 import BlogShell from "../../../../components/blog/BlogShell";
 import Markdown from "../../../../components/blog/Markdown";
@@ -33,8 +32,11 @@ import { SITE } from "../../../../lib/site";
 
 export const dynamicParams = false;
 
+/** Todo menos las fichas de servicio, que tienen su ruta fuera del blog (`/[lang]/[servicio]/`). */
 export function generateStaticParams() {
-  return getAllPosts().map((post) => ({ lang: post.lang, slug: post.slug }));
+  return getAllPosts()
+    .filter((post) => post.type !== "servicio")
+    .map((post) => ({ lang: post.lang, slug: post.slug }));
 }
 
 type Props = PageProps<"/[lang]/blog/[slug]">;
@@ -42,7 +44,7 @@ type Props = PageProps<"/[lang]/blog/[slug]">;
 async function resolve(params: Props["params"]): Promise<Post> {
   const { lang, slug } = await params;
   const post = getPost(lang, slug);
-  if (!post) notFound();
+  if (!post || post.type === "servicio") notFound();
   return post;
 }
 
@@ -65,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: post.tags,
     alternates: { canonical: postPath(post), languages: hreflangs(paths) },
     openGraph: {
-      type: post.type === "servicio" ? "website" : "article",
+      type: "article",
       locale: OG_LOCALES[post.lang],
       alternateLocale: others.map((lang) => OG_LOCALES[lang]),
       url: postPath(post),
@@ -143,12 +145,15 @@ function buildJsonLd(post: Post) {
 
 export default async function PostPage({ params }: Props) {
   const post = await resolve(params);
-  if (post.type === "servicio") return <ServicePage post={post} />;
   const { lang } = post;
   const site = getDictionary(lang);
   const t = site.blog;
-  const related = relatedPosts(post);
+  // «Sigue leyendo», solo entradas del blog; los casos enlazan su servicio en la caja final.
+  const related = relatedPosts(post, 3, { withServices: false });
   const cover = coverImage(post);
+  const service = post.serviceSlug ? getPost(lang, post.serviceSlug) : undefined;
+  const serviceTitle =
+    service && site.servicios.groups.flatMap((group) => group.items).find((item) => item.slug === service.slug)?.title;
 
   return (
     <BlogShell lang={lang} hrefs={switcherPaths(postPaths(post))}>
@@ -254,6 +259,11 @@ export default async function PostPage({ params }: Props) {
           >
             {site.nav.cta}
           </a>
+          {service && serviceTitle ? (
+            <a href={postPath(service)} className="text-link inline-flex min-h-11 items-center text-[17px] font-semibold underline underline-offset-4">
+              {t.seeService(serviceTitle)}
+            </a>
+          ) : null}
         </div>
       </section>
 

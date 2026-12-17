@@ -8,7 +8,6 @@ import Contacto from "./Contacto";
 import Footer from "./Footer";
 import TopBar from "./TopBar";
 import FloatingWhatsApp from "./FloatingWhatsApp";
-import { blogPath } from "../lib/blogRoutes";
 import { containerClass } from "./ui";
 
 type Props = {
@@ -33,7 +32,7 @@ export default function ServiceLayout({ lang, hrefs, crumb, hero, children }: Pr
               label={site.blog.breadcrumb}
               items={[
                 { name: site.blog.home, href: home },
-                { name: site.servicios.title, href: `${blogPath(lang)}#servicios` },
+                { name: site.servicios.title, href: `${home}#servicios` },
                 { name: crumb, href: hrefs[lang] },
               ]}
             />

@@ -14,7 +14,7 @@ const H2 =
 const INTRO = "mt-4 max-w-[56ch] text-[18px] leading-[1.6] text-ink-soft text-pretty max-[620px]:text-[17px]";
 
 export default function AppIaPage({ lang }: { lang: Locale }) {
-  const t = getDictionary(lang).appIa;
+  const { appIa: t, jsonLd: areas } = getDictionary(lang);
   const { test } = t.proceso;
   const url = `${SITE.url}${appIaPath(lang)}`;
 
@@ -40,7 +40,7 @@ export default function AppIaPage({ lang }: { lang: Locale }) {
         serviceType: t.hero.title,
         url,
         provider: { "@id": BUSINESS_ID },
-        areaServed: { "@type": "Country", name: lang === "en" ? "Spain" : "España" },
+        areaServed: [{ "@type": "Country", name: areas.country }, areas.worldwide],
         offers: t.precios.plans.map((plan, i) => ({
           "@type": "Offer",
           name: plan.name,

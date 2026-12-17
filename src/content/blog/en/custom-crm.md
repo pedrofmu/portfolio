@@ -26,4 +26,22 @@ If you already use spreadsheets or another CRM, I test the import on a sample. I
 
 For example, you send a quote on Monday and add delivery on Tuesday. If the customer replies to Monday’s email, your team can open that version and check the price before processing the order.
 
+## Frequently asked questions
+
+### Why a custom CRM rather than an off-the-shelf one?
+
+If an off-the-shelf CRM fits the way you sell, I’ll tell you so and there’s nothing to build. Custom pays off when follow-up ends up outside the software, in spreadsheets or messages, because the stages and fields aren’t yours.
+
+### Can I bring my customers over from Excel or another CRM?
+
+Yes. I test the import with a sample and show you the duplicates before merging any records. The history you already have comes with you.
+
+### Will it connect to my email and my invoicing software?
+
+I connect it to the tools you already use, as long as they allow it. If one of them doesn’t, I’ll tell you before I send the quote.
+
+### Is it GDPR compliant?
+
+A CRM stores personal data, so we decide together what you keep, who can see it and for how long. I set it up with per-user permissions and backups, in line with the GDPR and Spain’s LOPDGDD.
+
 Pedro

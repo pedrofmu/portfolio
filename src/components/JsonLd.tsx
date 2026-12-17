@@ -2,7 +2,7 @@ import { SITE } from "../lib/site";
 import { GOOGLE_REVIEWS } from "../lib/reviews";
 import { BUSINESS_ID, HOME_URL, PERSON_ID, WEBSITE_ID, personRef, publisherRef } from "../lib/jsonLd";
 import { localePath, type Locale } from "../i18n/config";
-import { postPath } from "../lib/blogRoutes";
+import { servicePath } from "../lib/blogRoutes";
 import { appIaPath } from "../lib/appIa";
 import { getDictionary, type Dictionary } from "../i18n";
 
@@ -44,7 +44,7 @@ function buildGraph(lang: Locale, t: Dictionary) {
   /**
    * Zona local de más cercana a más amplia, con el nombre en el idioma de la
    * página (valenciano en `ca`, castellano en el resto) y el otro como
-   * `alternateName`; el radio del trabajo en persona; y en remoto, el país y la UE.
+   * `alternateName`; el radio del trabajo en persona; y en remoto, todo el mundo.
    */
   const areaServed = [
     ...SITE.areaServed.map((place) => {
@@ -62,6 +62,7 @@ function buildGraph(lang: Locale, t: Dictionary) {
     },
     { "@type": "Country", name: jsonLd.country },
     { "@type": "Place", name: jsonLd.europe },
+    jsonLd.worldwide,
   ];
 
   /** Perfiles del negocio, con la ficha de Google Business Profile. */
@@ -123,7 +124,7 @@ function buildGraph(lang: Locale, t: Dictionary) {
           name: jsonLd.catalogName,
           // Los mismos servicios que la sección: nombre y lo que aporta.
           itemListElement: [...t.servicios.groups.flatMap((group) =>
-            group.items.map((service) => ({ ...service, url: SITE.url + postPath({ lang, slug: service.slug }) })),
+            group.items.map((service) => ({ ...service, url: SITE.url + servicePath(lang, service.slug) })),
           ), { ...t.servicios.destacado, url: SITE.url + appIaPath(lang) }].map((service) => ({
             "@type": "Offer",
             itemOffered: {

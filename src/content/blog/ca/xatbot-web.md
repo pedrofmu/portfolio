@@ -26,4 +26,22 @@ Acordem què pot contestar i quan ha de demanar ajuda. Amb permís del client, t
 
 «M’arriben 200 unitats divendres?» El termini habitual de 48 hores no basta per a confirmar-ho. Si el xat no pot consultar les existències i l’hora de repartiment, recull la referència i el destí perquè el teu equip ho comprove.
 
+## Preguntes freqüents
+
+### S’inventa respostes?
+
+El prepare perquè responga només amb la teua informació: els teus serveis, la teua documentació i les teues condicions. Quan no troba la resposta, ho diu i arreplega la consulta per al teu equip.
+
+### Funciona en el web que ja tinc?
+
+Sí. S’afig al teu web actual, estiga fet amb WordPress, Shopify o a mida. No cal refer-lo.
+
+### Què passa amb les dades de qui escriu?
+
+El xat demana permís abans d’arreplegar dades de contacte i només te les envia a tu. Avisa que s’està parlant amb una IA, com demana el Reglament europeu d’IA, i el prepare d’acord amb el RGPD.
+
+### En quins idiomes respon?
+
+En els que parlen els teus clients: valencià, castellà, anglés o altres. El provem en cada idioma abans de publicar-lo.
+
 Pedro

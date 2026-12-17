@@ -6,7 +6,7 @@ date: "2026-12-17"
 lang: en
 slug: signature-recognition
 type: caso
-serviceSlug: order-automation
+serviceSlug: business-process-automation
 tags: ["Jield","OpenCV","FastAPI"]
 cover: "/assets/casos/signature-recognition.webp"
 coverAlt: "An angled photo of a permit beside a straightened view of its signature boxes."

@@ -26,4 +26,18 @@ I compare the dashboard against a period you’ve already closed. We review retu
 
 For example, the dashboard shows eight overdue orders. Open that figure to see which can ship today, which are waiting for materials and who can move each one forward.
 
+## Frequently asked questions
+
+### Where does the data come from?
+
+From the software you already use: your ERP, your invoicing software, your online shop or your spreadsheets. I connect the sources and the dashboard updates itself. Your team doesn’t have to change how it works.
+
+### Why not just use Power BI or Looker Studio?
+
+If your data is already tidy and one of those tools is enough, I’ll tell you so and there’s nothing to build. Custom pays off when you need to combine sources that don’t talk to each other, or when each person should only see their own part.
+
+### Who can see each figure?
+
+Everyone sees what’s relevant to them: management sees the whole business, each manager sees their own area. We agree the permissions before we start.
+
 Pedro

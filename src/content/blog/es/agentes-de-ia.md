@@ -26,4 +26,22 @@ Limito el acceso según los permisos de cada persona. Si hay dos posibles respue
 
 Por ejemplo, le pides otra oferta como la de marzo para 80 unidades. El agente busca la anterior, consulta la tarifa actual y señala si el descuento ha caducado. Tú revisas el precio y decides cuándo enviarla.
 
+## Preguntas frecuentes
+
+### ¿En qué se diferencia un agente de ChatGPT?
+
+ChatGPT responde con lo que sabe y con lo que le pegas. Un agente consulta tus herramientas, como tu ERP, tu correo o tus documentos, con los permisos que le das, y te deja el trabajo preparado para que lo revises.
+
+### ¿Puede equivocarse?
+
+Sí, y por eso lo diseño para que revises el resultado antes de que salga nada de la empresa. Probamos con trabajo ya resuelto y medimos qué has tenido que corregir.
+
+### ¿Qué pasa con la privacidad de mis datos?
+
+Antes de empezar decidimos qué datos puede leer el agente y con qué proveedor de IA, y reviso su contrato de tratamiento de datos. Tengo en cuenta el RGPD y el Reglamento europeo de IA.
+
+### ¿Cuánto cuesta usarlo cada mes?
+
+Además del desarrollo y el mantenimiento, el proveedor de IA cobra por uso. Antes de empezar te doy una estimación con tu volumen de trabajo.
+
 Pedro

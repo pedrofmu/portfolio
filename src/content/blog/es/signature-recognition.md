@@ -6,7 +6,7 @@ date: "2026-12-17"
 lang: es
 slug: signature-recognition
 type: caso
-serviceSlug: automatizar-pedidos
+serviceSlug: automatizacion-de-tareas
 tags: ["Jield","OpenCV","FastAPI"]
 cover: "/assets/casos/signature-recognition.webp"
 coverAlt: "Permiso fotografiado en ángulo junto a la vista corregida de sus casillas de firma."

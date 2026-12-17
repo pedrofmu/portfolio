@@ -26,4 +26,22 @@ Comence pel procés que més faena et dona. Si ja tens un programa que et funcio
 
 Imagina que hi ha 30 caixes i 24 estan reservades. Si hui n’ixen 18, en queden 12 al magatzem, però només sis estan lliures. L’ERP distingix les existències de les reserves perquè vendes sàpia què pot oferir.
 
+## Preguntes freqüents
+
+### ERP a mida o un ERP estàndard?
+
+Un ERP estàndard servix si la teua empresa treballa com ell espera. Si ja en tens un que et funciona en quasi tot, sol eixir més barat connectar o completar la part que falla que canviar-lo sencer. Et dic quina opció et convé abans de pressupostar.
+
+### He de deixar d’usar el meu programa actual?
+
+No de colp. Comence pel procés que més faena et dona i connecte la resta. Abans de canviar res compare els resultats amb un tancament que ja tingues quadrat.
+
+### Què passa amb Verifactu?
+
+Si l’ERP emet factures, ha de complir el reglament dels sistemes de facturació (Verifactu). Ho tinc en compte des del disseny, o connecte l’ERP amb un programa de facturació que ja el complisca.
+
+### I si un dia falla?
+
+El pose en marxa a AWS o als teus propis servidors, amb còpies de seguretat automàtiques. Amb el manteniment mensual m’encarregue de les actualitzacions i els arranjaments, i si alguna cosa falla parles amb mi.
+
 Pedro

@@ -26,4 +26,22 @@ Acordamos qué puede contestar y cuándo debe pedir ayuda. Con permiso del clien
 
 «¿Me llegan 200 unidades el viernes?» El plazo habitual de 48 horas no basta para confirmarlo. Si el chat no puede consultar las existencias y la hora de reparto, recoge la referencia y el destino para que tu equipo lo compruebe.
 
+## Preguntas frecuentes
+
+### ¿Se inventa respuestas?
+
+Lo preparo para que responda solo con tu información: tus servicios, tu documentación y tus condiciones. Cuando no encuentra la respuesta, lo dice y recoge la consulta para tu equipo.
+
+### ¿Funciona en la web que ya tengo?
+
+Sí. Se añade a tu web actual, esté hecha con WordPress, Shopify o a medida. No hace falta rehacerla.
+
+### ¿Qué pasa con los datos de quien escribe?
+
+El chat pide permiso antes de recoger datos de contacto y solo te los envía a ti. Avisa de que se está hablando con una IA, como pide el Reglamento europeo de IA, y lo preparo conforme al RGPD.
+
+### ¿En qué idiomas responde?
+
+En los que hablen tus clientes: castellano, valenciano, inglés u otros. Lo probamos en cada idioma antes de publicarlo.
+
 Pedro

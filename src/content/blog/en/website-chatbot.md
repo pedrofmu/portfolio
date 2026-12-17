@@ -26,4 +26,22 @@ We agree what the chatbot can answer and when to ask for help. With the customer
 
 “Can I get 200 units by Friday?” A standard 48-hour delivery window isn’t enough to promise that. If the chatbot can’t check stock and dispatch times, it collects the product code and destination for your team to check.
 
+## Frequently asked questions
+
+### Does it make up answers?
+
+I set it up to answer only from your own information: your services, your documentation and your terms. When it can’t find the answer, it says so and passes the question to your team.
+
+### Will it work on my current website?
+
+Yes. It’s added to the website you already have, whether it’s built with WordPress, Shopify or custom code. There’s no need to rebuild it.
+
+### What happens to the data of people who write in?
+
+The chat asks for permission before collecting contact details and sends them only to you. It tells visitors they’re talking to an AI, as the EU AI Act requires, and I set it up in line with the GDPR.
+
+### Which languages does it answer in?
+
+Whichever your customers speak: English, Spanish, Valencian or others. We test it in each language before it goes live.
+
 Pedro

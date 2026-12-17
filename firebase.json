@@ -19,6 +19,126 @@
         "type": 301
       },
       {
+        "regex": "^/es/blog/software-a-medida/?$",
+        "destination": "/es/software-a-medida/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/blog/erp-para-pymes/?$",
+        "destination": "/es/erp-para-pymes/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/blog/crm-a-medida/?$",
+        "destination": "/es/crm-a-medida/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/blog/cuadros-de-mando/?$",
+        "destination": "/es/cuadros-de-mando/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/blog/tienda-online/?$",
+        "destination": "/es/tienda-online/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/blog/agentes-de-ia/?$",
+        "destination": "/es/agentes-de-ia/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/blog/chatbot-web/?$",
+        "destination": "/es/chatbot-web/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/blog/automatizar-pedidos/?$",
+        "destination": "/es/automatizacion-de-tareas/",
+        "type": 301
+      },
+      {
+        "regex": "^/ca/blog/programari-a-mida/?$",
+        "destination": "/ca/programari-a-mida/",
+        "type": 301
+      },
+      {
+        "regex": "^/ca/blog/erp-per-a-pimes/?$",
+        "destination": "/ca/erp-per-a-pimes/",
+        "type": 301
+      },
+      {
+        "regex": "^/ca/blog/crm-a-mida/?$",
+        "destination": "/ca/crm-a-mida/",
+        "type": 301
+      },
+      {
+        "regex": "^/ca/blog/quadres-de-comandament/?$",
+        "destination": "/ca/quadres-de-comandament/",
+        "type": 301
+      },
+      {
+        "regex": "^/ca/blog/botiga-en-linia/?$",
+        "destination": "/ca/botiga-en-linia/",
+        "type": 301
+      },
+      {
+        "regex": "^/ca/blog/agents-ia/?$",
+        "destination": "/ca/agents-ia/",
+        "type": 301
+      },
+      {
+        "regex": "^/ca/blog/xatbot-web/?$",
+        "destination": "/ca/xatbot-web/",
+        "type": 301
+      },
+      {
+        "regex": "^/ca/blog/automatitzar-comandes/?$",
+        "destination": "/ca/automatitzacio-de-tasques/",
+        "type": 301
+      },
+      {
+        "regex": "^/en/blog/bespoke-software/?$",
+        "destination": "/en/bespoke-software/",
+        "type": 301
+      },
+      {
+        "regex": "^/en/blog/erp-for-small-businesses/?$",
+        "destination": "/en/erp-for-small-businesses/",
+        "type": 301
+      },
+      {
+        "regex": "^/en/blog/custom-crm/?$",
+        "destination": "/en/custom-crm/",
+        "type": 301
+      },
+      {
+        "regex": "^/en/blog/business-dashboards/?$",
+        "destination": "/en/business-dashboards/",
+        "type": 301
+      },
+      {
+        "regex": "^/en/blog/online-shop/?$",
+        "destination": "/en/online-shop/",
+        "type": 301
+      },
+      {
+        "regex": "^/en/blog/ai-agents/?$",
+        "destination": "/en/ai-agents/",
+        "type": 301
+      },
+      {
+        "regex": "^/en/blog/website-chatbot/?$",
+        "destination": "/en/website-chatbot/",
+        "type": 301
+      },
+      {
+        "regex": "^/en/blog/order-automation/?$",
+        "destination": "/en/business-process-automation/",
+        "type": 301
+      },
+      {
         "source": "/",
         "destination": "/es/",
         "type": 301
