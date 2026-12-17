@@ -55,7 +55,7 @@ export const es = {
   },
   hero: {
     title: { start: "Software certificado", highlight: "por personas", end: "" },
-    lead: "Desde Alcoy (Alicante) desarrollo software a medida para pymes de cualquier país. Uso la IA para reducir costes. Yo reviso el código y me encargo del mantenimiento.",
+    lead: "Herramientas a medida para tu pyme, con precios más competitivos gracias a la IA y con alguien que responde de ellas: calidad, legalidad, copias y mantenimiento.",
     clients: "Confían en mí",
     primary: "Cuéntame tu caso",
     demoLabel: "Demos de proyectos recientes",

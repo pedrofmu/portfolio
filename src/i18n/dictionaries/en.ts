@@ -35,7 +35,7 @@ export const en: Dictionary = {
   },
   hero: {
     title: { start: "Software certified", highlight: "by people", end: "" },
-    lead: "I build custom software for small businesses worldwide from Alcoy, Spain. I use AI to keep costs down. I review the code myself and maintain it after launch.",
+    lead: "Custom tools at more competitive prices thanks to AI, with someone who answers for them: quality, compliance, backups and maintenance. Remotely from Spain, on European time.",
     clients: "They trust me",
     primary: "Tell me about your project",
     demoLabel: "Demos of recent projects",

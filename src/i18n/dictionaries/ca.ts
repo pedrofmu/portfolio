@@ -33,7 +33,7 @@ export const ca: Dictionary = {
   },
   hero: {
     title: { start: "Programari certificat", highlight: "per persones", end: "" },
-    lead: "Des d’Alcoi (Alacant) faig programari a mida per a pimes d’arreu del món. Use la IA per a reduir costos. Jo revise el codi i m’encarregue del manteniment.",
+    lead: "Des d’Alcoi, eines a mida per a la teua pime, amb preus més competitius gràcies a la IA i amb algú que en respon: qualitat, legalitat, còpies i manteniment.",
     clients: "Confien en mi",
     primary: "Conta’m el teu cas",
     demoLabel: "Demostracions de projectes recents",
