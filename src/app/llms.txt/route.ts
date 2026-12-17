@@ -1,3 +1,4 @@
+import { getCredentials } from "../../lib/credentials";
 import { SITE } from "../../lib/site";
 import { DEFAULT_LOCALE, LOCALES, LOCALE_NAMES, localePath } from "../../i18n/config";
 import { getDictionary } from "../../i18n";
@@ -19,7 +20,6 @@ export const dynamic = "force-static";
 export function GET() {
   const t = getDictionary(DEFAULT_LOCALE);
   const talk = getTalkDictionary(DEFAULT_LOCALE);
-  const home = `${SITE.url}${localePath(DEFAULT_LOCALE)}`;
   const appIa = `${SITE.url}${appIaPath(DEFAULT_LOCALE)}`;
   const headline = [t.hero.title.start, t.hero.title.highlight, t.hero.title.end]
     .filter(Boolean)
@@ -36,11 +36,14 @@ export function GET() {
     "",
     t.servicios.intro,
     "",
-    ...t.servicios.pasos.map(
-      (paso) => `- **${paso.service}** (${paso.problem.toLowerCase()}): ${paso.lead} ${paso.price}, ${paso.time.toLowerCase()}.`,
-    ),
-    "",
-    t.servicios.also,
+    ...t.servicios.groups.flatMap(({ title, items, offer }) => [
+      `### ${title}`,
+      ...items.map(({ title, slug, lead }) =>
+        `- [${title}](${SITE.url}${postPath({ lang: DEFAULT_LOCALE, slug })}): ${lead}`,
+      ),
+      ...(offer ? [`${offer.scope}: ${offer.price}, ${offer.time.toLowerCase()}.`] : []),
+      "",
+    ]),
     t.servicios.pricesNote,
     "",
     `### [${t.appIa.hero.title}](${appIa})`,
@@ -59,14 +62,17 @@ export function GET() {
     "",
     `## ${t.casos.title}`,
     "",
-    ...Object.values(t.casos.items).map(
-      (caso) => `- [${caso.name}](${home}#casos): ${caso.result} ${caso.now}`,
+    ...Object.entries(t.casos.items).map(
+      ([slug, caso]) => `- [${caso.name}](${SITE.url}${postPath({ lang: DEFAULT_LOCALE, slug })}): ${caso.result}`,
     ),
     "",
     `## ${t.nav.sections["sobre-mi"]}`,
     "",
-    ...t.sobreMi.paragraphs.flatMap((paragraph) => [paragraph, ""]),
-    `${t.sobreMi.credentialsLabel} ${t.sobreMi.credentials}`,
+    t.sobreMi.intro,
+    "",
+    t.sobreMi.story,
+    "",
+    ...getCredentials(t.sobreMi).map(({ label, href }) => `- [${label}](${href})`),
     "",
     `## ${t.contacto.title}`,
     "",

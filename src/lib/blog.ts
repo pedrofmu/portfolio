@@ -15,7 +15,7 @@ import { SITE } from "./site";
  * con portada sin `coverAlt`…) rompe el build en lugar de publicarse a medias.
  */
 
-export type PostType = "articulo" | "charla";
+export type PostType = "articulo" | "charla" | "caso" | "servicio";
 
 export type PostEvent = {
   name: string;
@@ -39,6 +39,8 @@ export type Post = {
   slug: string;
   type: PostType;
   tags: string[];
+  /** Servicio relacionado con un caso de éxito, en el mismo idioma. */
+  serviceSlug?: string;
   cover?: string;
   coverAlt?: string;
   /** Artículo copiado de Medium: su URL original, enlazada en la entrada. No es la canónica. */
@@ -78,7 +80,8 @@ function readPost(lang: Locale, file: string): Post {
   if (data.updated && !DATE.test(data.updated)) fail(file, "updated debe ser YYYY-MM-DD");
   if (data.lang !== lang) fail(file, `lang (${data.lang}) no coincide con la carpeta (${lang})`);
   if (data.slug !== path.basename(file, ".md")) fail(file, "slug no coincide con el nombre del fichero");
-  if (data.type !== "articulo" && data.type !== "charla") fail(file, "type debe ser articulo o charla");
+  if (data.type !== "articulo" && data.type !== "charla" && data.type !== "caso" && data.type !== "servicio")
+    fail(file, "type debe ser articulo, charla, caso o servicio");
   if (data.cover && !data.coverAlt) fail(file, "una portada necesita coverAlt");
   if (data.type === "charla" && !data.event) fail(file, "una charla necesita event");
   if (`${data.seoTitle ?? data.title} · ${SITE.legalName}`.length > 66)
@@ -157,8 +160,9 @@ export function relatedPosts(post: Post, count = 3): Post[] {
   const others = getAllPosts().filter(
     (other) => other !== post && !Object.values(post.translations).includes(other.slug),
   );
-  // Etiquetas en común y, a igualdad, el mismo tipo (artículo con artículo).
+  // Primero enlazamos cada caso con su servicio y viceversa.
   const shared = (other: Post) =>
+    (post.serviceSlug === other.slug || other.serviceSlug === post.slug ? 100 : 0) +
     other.tags.filter((tag) => post.tags.includes(tag)).length * 2 + (other.type === post.type ? 1 : 0);
   const sameLang = others.filter((other) => other.lang === post.lang);
   const otherLang = others.filter((other) => other.lang !== post.lang && other.type === "articulo");

@@ -2,7 +2,7 @@ import Breadcrumbs from "../Breadcrumbs";
 import Blocks from "./Blocks";
 import Rich, { linkClass } from "./Rich";
 import TalkShell from "./TalkShell";
-import { InkButtonLabel, Section, SectionHeading, containerClass } from "../ui";
+import { Section, SectionHeading, containerClass } from "../ui";
 import { ridgeFrame, ridgePoints, toPath, type RidgeShape } from "../../lib/inkRidge";
 import { SITE } from "../../lib/site";
 import { localePath, type Locale } from "../../i18n/config";
@@ -37,7 +37,7 @@ const RIDGES: (RidgeShape & { color: string; opacity: number })[] = [
     base: 132,
     rough: 2.4,
     seed: 23,
-    color: "#7D8C87",
+    color: "var(--gris)",
     opacity: 0.18,
     peaks: [
       { x: 820, h: 92, w: 120 },
@@ -50,7 +50,7 @@ const RIDGES: (RidgeShape & { color: string; opacity: number })[] = [
     base: 162,
     rough: 2.8,
     seed: 47,
-    color: "#5F6F69",
+    color: "var(--gris)",
     opacity: 0.2,
     peaks: [
       { x: 120, h: 30, w: 170 },
@@ -101,15 +101,15 @@ function CtaButtons({ lang, center = false }: { lang: Locale; center?: boolean }
       <div className={`flex flex-wrap gap-3 max-[620px]:flex-col ${center ? "justify-center" : ""}`}>
         <a
           href={`mailto:${SITE.email}`}
-          className="inline-flex items-center justify-center rounded-[13px] bg-brand px-7 py-[15px] text-[16px] font-bold whitespace-nowrap text-cream no-underline shadow-[0_12px_30px_rgba(15,114,99,0.2)] ink-button hover:text-cream"
+          className="inline-flex items-center justify-center action-button px-7 py-[15px] text-[16px] font-bold whitespace-nowrap"
         >
-          <InkButtonLabel>{t.ui.emailCta}</InkButtonLabel>
+          {t.ui.emailCta}
         </a>
         <a
           href={`https://wa.me/${SITE.phone.replace(/\D/g, "")}`}
           target="_blank"
           rel="noopener"
-          className="inline-flex items-center justify-center rounded-[13px] border border-[#CBC4B4] bg-cream/70 px-7 py-[15px] text-[16px] font-bold whitespace-nowrap text-charcoal no-underline transition duration-200 hover:border-brand hover:text-brand active:scale-[0.97]"
+          className="inline-flex items-center justify-center action-button action-outline border px-7 py-[15px] text-[16px] font-bold whitespace-nowrap"
         >
           {t.ui.whatsappCta}
           <span className="sr-only"> {newTab}</span>
@@ -166,7 +166,7 @@ function Closing({ lang, current, white }: { lang: Locale; current?: TalkResourc
         <div className="mx-auto flex max-w-[560px] flex-col items-center gap-4 text-center">
           <h2
             id="contacto-charla-title"
-            className="m-0 font-display text-[clamp(26px,3.4vw,34px)] leading-[1.15] font-bold tracking-[-0.025em] text-[#171915] text-balance"
+            className="m-0 font-display text-[clamp(26px,3.4vw,34px)] leading-[1.15] font-bold tracking-[-0.025em] text-ink text-balance"
           >
             {t.ui.contactTitle}
           </h2>
@@ -193,9 +193,10 @@ export function TalkHome({ lang }: PageProps) {
   return (
     <TalkShell lang={lang}>
       <section
+        data-theme="tinta"
         aria-labelledby="charla-title"
         style={{ paddingBottom: `max(clamp(120px, 14vw, 190px), calc(${FRAME.heightVw}vw + 32px))` }}
-        className="relative overflow-hidden bg-paper pt-[clamp(28px,5vw,64px)]"
+        className="relative overflow-hidden focus-light bg-ink pt-[clamp(28px,5vw,64px)]"
       >
         <svg
           viewBox={FRAME.viewBox}
@@ -212,21 +213,21 @@ export function TalkHome({ lang }: PageProps) {
           <TalkBreadcrumbs lang={lang} />
           <h1
             id="charla-title"
-            className="m-0 font-display text-[clamp(3rem,10vw,6rem)] leading-[0.98] font-bold tracking-[-0.052em] text-[#171915]"
+            className="m-0 font-display text-[clamp(3rem,10vw,6rem)] leading-[0.98] font-bold tracking-[-0.052em] text-paper"
           >
             {t.ui.talkTitle}
           </h1>
-          <p className="m-0 max-w-[30ch] font-display text-[clamp(1.25rem,2.6vw,1.6rem)] leading-[1.3] font-medium tracking-[-0.02em] text-charcoal text-balance">
+          <p className="m-0 max-w-[30ch] font-display text-[clamp(1.25rem,2.6vw,1.6rem)] leading-[1.3] font-medium tracking-[-0.02em] text-paper text-balance">
             {t.ui.subtitle}
           </p>
-          <p className="m-0 max-w-[60ch] text-[17px] leading-[1.65] text-ink-soft text-pretty">
+          <p className="m-0 max-w-[60ch] text-[17px] leading-[1.65] text-muted text-pretty">
             <Rich text={t.home.lead} lang={lang} newTab={newTab} />
           </p>
           <div className="mt-1">
             <CtaButtons lang={lang} />
           </div>
           <div className="mt-1 flex flex-col gap-1">
-            <p className="m-0 text-[15px] font-semibold text-[#4F5852]">{t.ui.byline}</p>
+            <p className="m-0 text-[15px] font-semibold text-muted">{t.ui.byline}</p>
             <Updated lang={lang} />
           </div>
         </div>
@@ -249,7 +250,7 @@ export function TalkResourcePage({ lang, resource }: PageProps & { resource: Tal
           <TalkBreadcrumbs lang={lang} resource={resource} />
           <h1
             id="recurso-title"
-            className="m-0 font-display text-[clamp(2.3rem,6vw,3.6rem)] leading-[1.04] font-bold tracking-[-0.045em] text-[#171915] text-balance"
+            className="m-0 font-display text-[clamp(2.3rem,6vw,3.6rem)] leading-[1.04] font-bold tracking-[-0.045em] text-ink text-balance"
           >
             {page.title}
           </h1>

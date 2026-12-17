@@ -34,181 +34,105 @@ export const ca: Dictionary = {
   hero: {
     title: { start: "Programari certificat", highlight: "per persones", end: "" },
     lead: "Des d’Alcoi, eines a mida per a la teua pime, amb preus més competitius gràcies a la IA i amb algú que en respon: qualitat, legalitat, còpies i manteniment.",
+    clients: "Confien en mi",
     primary: "Conta’m el teu cas",
     demoLabel: "Demostracions de projectes recents",
     seeProjects: "Veure projectes",
     demoPick: "Triar demostració",
   },
+  alcoy: {
+    title: "Alcoi ja va viure un canvi així",
+    lead: "Quan les màquines van arribar a les fàbriques d’Alcoi, produir es va fer més ràpid i més barat. Algú encara havia de revisar cada peça i respondre’n.",
+    body: "Amb el programari passa el mateix. La IA escriu part del codi i això abarateix el teu projecte. Jo revise i prove cada entrega, en responc per contracte i m’encarregue del manteniment. Parles sempre amb mi.",
+  },
   servicios: {
     title: "Serveis",
-    intro: "Comence pel teu problema, no per la tecnologia.",
+    intro: "Desenvolupe programari per a pimes i el connecte amb els programes que ja uses. En cada servei t’explique com treballe.",
     groups: [
       {
-        title: "Gestió de la teua empresa",
+        title: "Gestió de l’empresa",
         items: [
           {
             id: "crm",
-            title: "CRM",
-            lead: "Clients i pressupostos en un sol lloc.",
+            slug: "crm-a-mida",
+            title: "CRM per a clients i pressupostos",
+            lead: "Et prepare una fitxa per client amb les ofertes, l’última conversa i la data de la pròxima telefonada.",
           },
           {
             id: "erp",
-            title: "ERP",
-            lead: "Comandes, estoc i factures connectats.",
-          },
-          {
-            id: "tienda",
-            title: "Botigues en línia",
-            lead: "Ven per internet sense duplicar faena.",
+            slug: "erp-per-a-pimes",
+            title: "ERP per a comandes i magatzem",
+            lead: "Connecte vendes, magatzem i facturació perquè pugues seguir cada comanda des de la reserva de material fins al cobrament.",
           },
           {
             id: "cuadros",
+            slug: "quadres-de-comandament",
             title: "Quadres de comandament",
-            lead: "Tota la teua informació en un panell, al dia.",
-            caso: { id: "biocultura", label: "Veure el cas de BioCultura" },
+            lead: "Reunisc vendes, marges i comandes pendents en un panell. Pots obrir el detall de cada xifra.",
+          },
+          {
+            id: "tienda",
+            slug: "botiga-en-linia",
+            title: "Botigues en línia",
+            lead: "Cree la teua botiga o connecte la que tens amb el magatzem perquè cada venda actualitze les existències.",
           },
         ],
+        offer: {
+          scope: "CRM, ERP i quadres de comandament",
+          price: "Des de 1.500\u00a0€",
+          time: "A punt en 2–4\u00a0setmanes",
+        },
+        caso: { id: "biocultura", label: "Veure el cas de BioCultura" },
       },
       {
-        title: "Automatització i IA",
+        title: "IA i automatitzacions",
         items: [
           {
             id: "automatizaciones",
-            title: "Automatitzacions",
-            lead: "Les tasques repetitives es fan soles.",
+            slug: "automatitzar-comandes",
+            title: "Automatització de tasques",
+            lead: "Faig que les comandes que reps per correu es registren en el teu programa i que el magatzem reba un avís.",
           },
           {
             id: "agentes",
-            title: "Agents d’IA",
-            lead: "Un assistent que fa faena, no sols respon.",
+            slug: "agents-ia",
+            title: "Agents d’IA per al teu equip",
+            lead: "Cree un assistent que consulta els teus programes i prepara accions, com ara redactar una oferta perquè l’aproves.",
           },
           {
             id: "chatbots",
-            title: "Chatbots",
-            lead: "Respostes als teus clients a qualsevol hora.",
-            caso: { id: "apcoatings", label: "Veure el cas d’APCoatings" },
-          },
-          {
-            id: "documentos",
-            title: "Digitalitzar documents",
-            lead: "Del paper a dades amb una foto.",
-            caso: { id: "signature-recognition", label: "Veure el cas de Signature recognition" },
+            slug: "xatbot-web",
+            title: "Xatbot amb IA per al teu web",
+            lead: "Instal·le un xat que respon amb el teu catàleg i les condicions d’enviament. Si cal parlar amb vendes, et passa la consulta.",
           },
         ],
+        offer: {
+          scope: "Automatitzacions i agents d’IA",
+          price: "Des de 500\u00a0€",
+          time: "A punt en 1\u00a0setmana",
+        },
+        caso: { id: "primilla", label: "Veure l’agent d’IA Primilla" },
       },
       {
-        title: "El teu programari",
+        title: "Desenvolupament a mida",
         items: [
           {
-            id: "mantener",
-            title: "Mantindre i escalar la teua app feta amb IA",
-            lead: "El que ja funciona, a punt per a usar-se de debò.",
-          },
-          {
             id: "soluciones",
-            title: "Solucions específiques",
-            lead: "Per al que no encaixa en cap caixa.",
+            slug: "programari-a-mida",
+            title: "Programari a mida",
+            lead: "Desenvolupe aplicacions per a processos propis de la teua empresa, com ara planificar torns o gestionar comunicats de treball.",
           },
         ],
+        caso: { id: "signature-recognition", label: "Veure com Jield comprova les signatures" },
       },
     ],
-    pasos: [
-      {
-        id: "crm",
-        problem: "La teua informació està repartida entre correus, Excel i WhatsApp",
-        service: "CRM, ERP i quadres de comandament",
-        lead: "Clients, pressupostos i xifres en un sol lloc, al dia.",
-        caso: { id: "biocultura", label: "Veure el cas de BioCultura" },
-        price: "Des de 1.500\u00a0€",
-        time: "A punt en 2–4\u00a0setmanes",
-      },
-      {
-        id: "automatizaciones",
-        problem: "Passes les vesprades copiant dades d’un lloc a un altre",
-        service: "Automatitzacions",
-        lead: "Les comandes, factures i avisos passen sols d’un programa a un altre.",
-        price: "Des de 500\u00a0€",
-        time: "A punt en 1\u00a0setmana",
-      },
-      {
-        id: "documentos",
-        problem: "Revises papers a mà, un per un",
-        service: "Digitalitzar documents",
-        lead: "Fas una foto i el document es converteix en dades revisades.",
-        caso: { id: "signature-recognition", label: "Veure el cas de Signature recognition" },
-        price: "Des de 1.000\u00a0€",
-        time: "A punt en 2–3\u00a0setmanes",
-      },
-      {
-        id: "chatbots",
-        problem: "Els teus clients pregunten el mateix 20 vegades al dia",
-        service: "Chatbot",
-        lead: "Respon a qualsevol hora i et passa qui de veritat vol comprar.",
-        caso: { id: "apcoatings", label: "Veure el cas d’APCoatings" },
-        price: "Des de 800\u00a0€",
-        time: "A punt en 2–3\u00a0setmanes",
-      },
-    ],
-    demos: {
-      chat: {
-        label: "Xat de la teua web",
-        question: "Feu enviaments a València?",
-        answer: "Sí, en 24 o 48\u00a0hores. Quantes unitats necessites?",
-        reply: "Unes 200, per a divendres.",
-        note: "Client interessat: avisat a vendes",
-      },
-      email: {
-        label: "Correu entrant",
-        subject: "Comanda #1043",
-        from: "Distribucions Llopis",
-        body: "12 caixes de la referència A-220. Entrega dijous.",
-        columns: ["Comanda", "Client", "Caixes"],
-        rows: [
-          ["#1041", "Ferrer", "4"],
-          ["#1042", "Molina", "20"],
-        ],
-        newRow: ["#1043", "Llopis", "12"],
-        note: "Processada sense copiar res a mà",
-      },
-      documento: {
-        label: "Albarà d’entrega",
-        box: "Requadre",
-        signature: "Signatura",
-        found: "3 requadres detectats",
-        note: "Signat: a punt per a arxivar",
-      },
-      tablero: {
-        label: "Pressupostos",
-        from: "Enviat",
-        to: "Acceptat",
-        cards: [
-          ["Molina", "950\u00a0€"],
-          ["Ferrer", "2.400\u00a0€"],
-          ["Llopis", "4.100\u00a0€"],
-        ],
-        metric: "Acceptat este mes",
-        before: "18.600\u00a0€",
-        after: "21.000\u00a0€",
-      },
-    },
-    also: "També: botigues en línia, agents d’IA i solucions a mida per al que no encaixa en cap caixa.",
     pricesNote: "Preus i terminis orientatius, sense IVA. El pressupost final depén del teu cas.",
     destacado: {
-      title: "Vas fer la teua app amb IA i funciona… fins que no?",
-      body: "Lovable, Bolt, Cursor o v0 et porten al primer 80\u00a0%. Jo m’encarregue de la resta: que siga segura, legal, que aguante més usuaris i que algú responga quan falle.",
-      cta: "Conta’m quina app tens",
+      id: "mantener",
+      title: "Manteniment d’apps fetes amb IA",
+      lead: "Revise el codi i els permisos de la teua app. M’encarregue de les còpies de seguretat, les actualitzacions i les incidències.",
       prices: ["Revisió inicial des de 600\u00a0€, en 1\u00a0setmana", "Manteniment des de 65\u00a0€ al mes"],
-      more: "Com treballe amb apps fetes amb IA",
-      auditTitle: "El que revise i mantinc",
-      audit: [
-        "Revisió de seguretat",
-        "Base de dades i permisos",
-        "Còpies de seguretat",
-        "RGPD i normativa",
-        "Desplegament en AWS o en els teus servidors",
-        "Manteniment mensual",
-      ],
-      result: "A punt per a usar-se de debò",
+      more: "Veure què inclou",
     },
   },
   appIa: {
@@ -397,70 +321,42 @@ export const ca: Dictionary = {
     },
   },
   casos: {
-    title: "Casos reals de digitalització de pimes",
-    before: "Abans",
-    now: "Ara",
+    title: "Projectes",
     readFull: "Llegir el cas complet",
-    hideFull: "Amagar el cas complet",
     pause: "Pausar el vídeo",
     play: "Reproduir el vídeo",
     items: {
+      primilla: {
+        name: "Primilla (Agent d’IA)",
+        result: "Pregunta quins equips tenen incidències obertes i rep la llista per ubicació, amb els permisos del teu compte.",
+        linkLabel: "jield.dev",
+      },
       biocultura: {
         name: "Intranet BioCultura",
-        result: "Tota la gestió de l’esdeveniment en un sol lloc.",
-        before:
-          "A VidaSana, les propostes d’activitats arribaven per correu i a una web antiquada. Tot l’equip compartia un compte i els ponents eixien duplicats.",
-        now: "Un formulari públic arreplega les propostes i un panell privat servix per a revisar-les, validar-les i publicar-les, amb un compte per persona, filtres i exportació a Excel.",
-        detail: [
-          "Les propostes d’activitats es gestionaven per correu i a través d’una web antiquada en què ningú no trobava res: la interfície no guiava, i cada tasca començava per esbrinar on estava cada cosa i com s’usava.",
-          "Per davall, el problema era pitjor. Els usuaris estaven escrits en el mateix codi i tot l’equip compartia un únic compte. La base de dades no exigia unicitat, així que registres com els ponents apareixien duplicats i filtrar era impossible. Tampoc no hi havia manera d’exportar a Excel.",
-          "La intranet ho reordena de dalt a baix: un formulari públic per a rebre les propostes i un panell privat per a revisar-les, validar-les i publicar-les, amb un compte per persona, registres únics, filtres que funcionen i exportació a Excel.",
-        ],
+        result: "L’equip de VidaSana rep propostes, assigna sales i publica el programa de cada fira des de la mateixa intranet.",
         videoLabel:
           "Vídeo sense so, en castellà: una activitat passa de la proposta al programa de BioCultura.",
         linkLabel: "Veure el projecte a LinkedIn",
-        /** La captura que hace de portada del vídeo. */
-        imageAlt: "Panell privat de la intranet de BioCultura: llista de propostes d’activitats amb el seu estat (publicat, pendent o anul·lat), filtres i exportació",
       },
       apcoatings: {
         name: "Xatbot APCoatings",
-        result: "Les visites a la web es convertixen en clients potencials qualificats.",
-        before:
-          "A la web d’Abad Pinturas, qui tenia un dubte concret havia de buscar la resposta entre el catàleg i unes fitxes tècniques que no tothom entén.",
-        now: "El xatbot creua el catàleg amb les fitxes tècniques i recomana el producte en llenguatge planer, a qualsevol hora. L’equip rep la consulta ja encaminada.",
-        detail: [
-          "Qui entra a la web d’APCoatings sol arribar amb un dubte molt concret: quin producte usar per a una superfície o una situació determinada. La resposta existix, però està repartida entre el catàleg i les fitxes tècniques, i escrita en un llenguatge que no tothom domina.",
-          "El xatbot creua el catàleg de la web amb eixes fitxes tècniques i recomana producte segons el cas d’ús, explicant-ho en llenguatge planer. Funciona a qualsevol hora, també quan no hi ha ningú a l’altra banda.",
-          "Així una visita que se n’hauria anat sense resposta es convertix en un client potencial qualificat, i l’equip rep la consulta ja encaminada.",
-        ],
+        result: "El client descriu què vol pintar i rep orientació amb les fitxes del catàleg, fins i tot fora d’horari.",
         videoLabel:
           "Vídeo sense so, en castellà: el xatbot d’APCoatings recomana un sistema de pintura a un client.",
         linkLabel: "apcoatings.net",
-        /** La captura que hace de portada del vídeo. */
-        imageAlt: "Xat de l’assistent d’AP Coatings: recomana pintura en pols de polièster per a alumini en exterior i ofereix el contacte de l’equip tècnic",
       },
       "signature-recognition": {
         name: "Signature recognition",
-        result: "Signatures comprovades des d’una foto, sense revisió manual.",
-        before:
-          "En el gestor de permisos de Jield BV, que s’usa en laboratoris, els permisos se signen a mà en paper. Saber quines signatures faltaven obligava a revisar-los un per un.",
-        now: "Basta una foto del paper signat, encara que tinga ombres o estiga en angle: el servei troba cada casella i comprova si està signada. Si no en pot llegir una, demana una altra foto.",
-        detail: [
-          "Jield BV té un gestor de permisos que s’usa en laboratoris. Els permisos se signen a mà en paper, i saber qui ha signat i quines signatures falten requeria revisar-los un per un.",
-          "Desenvolupí un servei amb FastAPI i OpenCV que afig a cada casella de signatura del PDF dos marcadors ArUco i un codi DataMatrix amb el seu identificador. En rebre una foto del paper signat, el servei localitza les caselles, corregix la perspectiva de cadascuna i compara la tinta amb el paper del voltant per a detectar si està signada.",
-          "Així, el gestor de permisos sap quines signatures hi ha i quines falten, sense revisió manual ni escàner. La comparació amb el paper permet treballar amb ombres i fotos fetes en angle, fins i tot des de mòbils bàsics. Si no es pot llegir l’identificador d’una casella, el servei demana una altra foto en lloc d’atribuir la signatura a una persona equivocada.",
-        ],
+        result: "Amb una foto del permís en paper es pot detectar quines caselles queden per signar.",
         videoLabel:
           "Vídeo sense so, en castellà: el servei detecta quines caselles d’un permís estan signades a partir d’una foto.",
         linkLabel: "jield.dev",
-        /** La captura que hace de portada del vídeo. */
-        imageAlt: "Eina de Signature recognition: es marquen les caselles de signatura sobre un PDF abans d’imprimir-lo",
       },
     },
   },
   opiniones: {
     title: "El que diuen els qui ja treballen amb mi",
-    summary: "{rating} de 5 a Google, amb {count} ressenyes",
+    summary: "{rating} estreles a Google",
     profileLink: "Veure les ressenyes a Google",
     // Les paraules originals, en castellà (`quoteLang`).
     reviews: {
@@ -546,15 +442,10 @@ export const ca: Dictionary = {
   },
   sobreMi: {
     portraitAlt: "Retrat de Pedro Fernández Muñoz",
-    paragraphs: [
-      "Em dic Pedro i treballe com a programador i desenvolupador de programari freelance a Alcoi. Ajude pimes de l’Alcoià, el Comtat i tota la Comunitat Valenciana, en persona o en remot, a digitalitzar les seues operacions: menys faena manual, menys errors i eines que de veritat s’usen.",
-      "Quan treballes amb mi, parles sempre amb la mateixa persona: qui entén el teu problema és qui el programa. Sense comercials pel mig, sense projectes que passen per cinc mans.",
-    ],
-    credentialsLabel: "Garantia tècnica:",
-    credentials:
-      "Tècnic Superior en Administració de Sistemes Informàtics en Xarxa (ASIX), titulat pel CIPFP Batoi, i certificat per AWS. Desenvolupe amb Next.js, React, Laravel, Go, TypeScript i Node.js, amb infraestructura a AWS o en els teus propis servidors.",
-    /** Enlace al perfil de LinkedIn, donde están los títulos y certificados. */
-    linkedin: "Veure les certificacions a LinkedIn",
+    intro: "Soc programador a Alcoi. Treballe amb pimes de tota la Comunitat Valenciana. Sempre parles amb mi. Soc qui t’escolta i qui escriu, revisa i manté el teu programari.",
+    degree: "Tècnic Superior en ASIX, CIPFP Batoi",
+    story: "Els meus avis treballaven a les bobinadores, enrotllant el fil de les madeixes en cons. La màquina anava de pressa, però ells vigilaven cada con. Jo faig el mateix amb el codi.",
+    summary: "Xarrada «IA sense fum» a BioCultura Madrid 2026. Valoració de {rating} a Google.",
   },
   contacto: {
     title: "Conta’m el teu cas",
@@ -574,18 +465,20 @@ export const ca: Dictionary = {
   },
   blog: {
     /** `<h1>` del listado. */
-    title: "Articles i xarrades",
+    title: "Blog",
     /** `<title>` del listado: 60 caracteres como mucho. */
     metaTitle: "Blog: articles i xarrades · Pedro Fernández Muñoz",
     description: "Articles i xarrades de Pedro Fernández Muñoz, programador freelance a Alcoi: IA per a pimes, React, Go, Docker i administració de servidors.",
-    intro: "El que aprenc programant i el que conte en xarrades.",
-    /** Listado de un idioma sin artículos propios: los que están en inglés, en su propio bloque. */
-    otherLanguage: "Articles en anglés",
+    intro: "Com he resolt problemes dels meus clients, el que aprenc programant i el que conte en xarrades.",
+    /** Artículos técnicos publicados en Medium. */
+    mediumArticles: "Articles en anglés",
     /** Listado: los artículos son los mismos que en Medium. Le sigue el enlace «Medium». */
     mediumNote: "Els articles tècnics estan escrits en anglés i són els mateixos que publique a",
     /** Entrada copiada de Medium: le sigue el enlace «Medium» a la original. */
     alsoOnMedium: "Aquest article també està publicat a",
-    types: { articulo: "Article", charla: "Xarrada" },
+    cases: "Casos d’èxit",
+    talks: "Xarrades",
+    types: { servicio: "Servei", caso: "Cas d’èxit", articulo: "Article", charla: "Xarrada" },
     readingTime: (minutes: number) => `${minutes}\u00a0min de lectura`,
     updated: "Actualitzat el",
     breadcrumb: "Ruta de navegació",

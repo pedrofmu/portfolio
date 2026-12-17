@@ -8,7 +8,7 @@ import { ExternalArrow } from "../ui";
 const TOKEN = /\*\*(.+?)\*\*|\[([^[\]]+)\]\(([^)\s]+)\)/g;
 
 export const linkClass =
-  "font-semibold text-green underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-green-dark hover:decoration-current";
+  "font-semibold text-brand underline underline-offset-4 text-link";
 
 /** Resuelve `@`, `@recurso` y `@recurso#ancla` a la ruta del idioma. */
 function resolve(href: string, lang: Locale) {
@@ -34,7 +34,7 @@ export default function Rich({ text, lang, newTab }: RichProps) {
     const [, bold, label, href] = match;
     if (bold !== undefined) {
       parts.push(
-        <strong key={index} className="font-semibold text-charcoal">
+        <strong key={index} className="font-semibold text-ink">
           {bold}
         </strong>,
       );
@@ -42,7 +42,7 @@ export default function Rich({ text, lang, newTab }: RichProps) {
       parts.push(
         <a key={index} href={href} target="_blank" rel="noopener" className={`${linkClass} group`}>
           {label}
-          <ExternalArrow className="ml-1 inline align-[-1px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ExternalArrow className="ml-1 inline align-[-1px]" />
           <span className="sr-only"> {newTab}</span>
         </a>,
       );

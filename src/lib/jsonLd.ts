@@ -16,7 +16,7 @@ export const personRef = {
   "@id": PERSON_ID,
   name: SITE.legalName,
   url: HOME_URL,
-  sameAs: [SITE.linkedin, SITE.medium],
+  sameAs: [SITE.linkedin, SITE.medium, SITE.github],
 };
 
 export const publisherRef = {
@@ -24,7 +24,7 @@ export const publisherRef = {
   "@id": BUSINESS_ID,
   name: SITE.legalName,
   url: HOME_URL,
-  logo: `${SITE.url}/opengraph-image.png`,
+  logo: `${SITE.url}/marca/favicon-512.png`,
 };
 
 /** `<script type="application/ld+json">` listo para `dangerouslySetInnerHTML`: JSON estático, sin entrada de usuario. */

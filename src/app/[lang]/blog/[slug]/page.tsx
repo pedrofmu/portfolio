@@ -10,7 +10,7 @@ import BlogShell from "../../../../components/blog/BlogShell";
 import Markdown from "../../../../components/blog/Markdown";
 import PostList from "../../../../components/blog/PostList";
 import Blocks from "../../../../components/charla/Blocks";
-import { InkButtonLabel, InkLabel, containerClass } from "../../../../components/ui";
+import { ExternalArrow, containerClass } from "../../../../components/ui";
 import { HREFLANG, OG_LOCALES, hreflangs, localePath } from "../../../../i18n/config";
 import { getDictionary } from "../../../../i18n";
 import { getTalkDictionary } from "../../../../i18n/charla";
@@ -85,6 +85,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function buildJsonLd(post: Post) {
   const url = `${SITE.url}${postPath(post)}`;
   const image = `${SITE.url}${post.cover ?? OG_IMAGE.url}`;
+  const service = post.type === "servicio" ? post : post.serviceSlug ? getPost(post.lang, post.serviceSlug) : undefined;
+  if (post.serviceSlug && service?.type !== "servicio") {
+    throw new Error(`Servicio desconocido en ${url}: ${post.serviceSlug}`);
+  }
+  const serviceUrl = service && SITE.url + postPath(service);
   const posting = {
     "@type": "BlogPosting",
     "@id": `${url}#post`,
@@ -101,6 +106,16 @@ function buildJsonLd(post: Post) {
     publisher: publisherRef,
     isPartOf: [{ "@id": `${SITE.url}${blogPath(post.lang)}#blog` }, { "@id": WEBSITE_ID }],
     ...(post.originalUrl ? { isBasedOn: post.originalUrl } : {}),
+    ...(service && {
+      about: {
+        "@type": "Service",
+        "@id": `${serviceUrl}#service`,
+        url: serviceUrl,
+        name: service.title,
+        description: service.description,
+        provider: publisherRef,
+      },
+    }),
     ...(post.event ? { about: { "@id": `${url}#event` } } : {}),
   };
   const event = post.event && {
@@ -148,7 +163,7 @@ export default async function PostPage({ params }: Props) {
             />
             <h1
               id="post-title"
-              className="m-0 font-display text-[clamp(2.1rem,5.2vw,3.3rem)] leading-[1.06] font-bold tracking-[-0.045em] text-[#171915] text-balance"
+              className="m-0 font-display text-[clamp(2.1rem,5.2vw,3.3rem)] leading-[1.06] font-bold tracking-[-0.045em] text-ink text-balance"
             >
               {post.title}
             </h1>
@@ -172,7 +187,7 @@ export default async function PostPage({ params }: Props) {
                   href={post.originalUrl}
                   target="_blank"
                   rel="noopener"
-                  className="font-semibold text-green underline underline-offset-[3px] hover:text-green-dark"
+                  className="font-semibold text-link underline underline-offset-[3px]"
                 >
                   Medium
                   <span className="sr-only"> {site.newTab}</span>
@@ -182,7 +197,7 @@ export default async function PostPage({ params }: Props) {
             ) : null}
             {post.event ? (
               <div className="flex flex-col gap-1">
-                <p className="m-0 text-[15px] font-semibold text-[#4F5852]">
+                <p className="m-0 text-[15px] font-semibold text-muted">
                   {post.event.name}, {post.event.city}
                 </p>
                 {post.event.url ? (
@@ -190,9 +205,9 @@ export default async function PostPage({ params }: Props) {
                     href={post.event.url}
                     target="_blank"
                     rel="noopener"
-                    className="ink-link inline-flex min-h-11 items-center gap-1.5 self-start text-[15px] font-semibold text-green no-underline"
+                    className="text-link inline-flex min-h-11 items-center gap-1.5 self-start text-[15px] font-semibold"
                   >
-                    <InkLabel arrow="external">{t.officialLink}</InkLabel>
+                    {t.officialLink} <ExternalArrow className="shrink-0" />
                     <span className="sr-only"> {site.newTab}</span>
                   </a>
                 ) : null}
@@ -209,9 +224,9 @@ export default async function PostPage({ params }: Props) {
                 alt={cover.alt}
                 width={cover.width}
                 height={cover.height}
-                priority
+                loading="lazy"
                 sizes="(width < 860px) calc(100vw - 40px), 780px"
-                className="mb-10 block h-auto w-full rounded-lg border border-line"
+                className="mb-10 block h-auto w-full rounded-none border border-line"
               />
             ) : null}
             <div className="blog-prose">
@@ -223,19 +238,19 @@ export default async function PostPage({ params }: Props) {
         {post.talk ? <TalkResources lang={lang} newTab={site.newTab} title={t.talkResources} /> : null}
       </article>
 
-      <section aria-labelledby="post-cta-title" className="border-t border-line bg-[#FFFDF8] px-5 py-[clamp(48px,7vw,72px)] print:hidden">
+      <section aria-labelledby="post-cta-title" className="border-t border-line bg-paper px-5 py-[clamp(48px,7vw,72px)] print:hidden">
         <div className="mx-auto flex max-w-[560px] flex-col items-center gap-6 text-center">
           <h2
             id="post-cta-title"
-            className="m-0 font-display text-[clamp(26px,3.4vw,34px)] leading-[1.15] font-bold tracking-[-0.025em] text-[#171915] text-balance"
+            className="m-0 font-display text-[clamp(26px,3.4vw,34px)] leading-[1.15] font-bold tracking-[-0.025em] text-ink text-balance"
           >
             {t.ctaTitle}
           </h2>
           <a
             href={`${localePath(lang)}#contacto`}
-            className="inline-flex items-center justify-center rounded-[13px] bg-brand px-7 py-[15px] text-[16px] font-bold whitespace-nowrap text-cream no-underline shadow-[0_12px_30px_rgba(15,114,99,0.2)] ink-button hover:text-cream"
+            className="inline-flex items-center justify-center action-button px-7 py-[15px] text-[16px] font-bold whitespace-nowrap"
           >
-            <InkButtonLabel>{site.nav.cta}</InkButtonLabel>
+            {site.nav.cta}
           </a>
         </div>
       </section>
@@ -245,16 +260,16 @@ export default async function PostPage({ params }: Props) {
           <div className={`${containerClass} [&>*]:max-w-[860px]`}>
             <h2
               id="related-title"
-              className="mt-0 mb-6 font-display text-[clamp(26px,3.4vw,34px)] leading-[1.15] font-bold tracking-[-0.025em] text-[#171915]"
+              className="mt-0 mb-6 font-display text-[clamp(26px,3.4vw,34px)] leading-[1.15] font-bold tracking-[-0.025em] text-ink"
             >
               {t.related}
             </h2>
             <PostList posts={related} lang={lang} t={t} headingLevel="h3" />
             <a
               href={blogPath(lang)}
-              className="ink-link mt-6 inline-flex min-h-11 items-center gap-1.5 text-[16px] font-semibold text-green no-underline"
+              className="text-link mt-6 inline-flex min-h-11 items-center gap-1.5 text-[16px] font-semibold"
             >
-              <InkLabel arrow="internal">{t.allPosts}</InkLabel>
+              {t.allPosts}
             </a>
           </div>
         </section>
@@ -272,20 +287,20 @@ function TalkResources({ lang, newTab, title }: { lang: Post["lang"]; newTab: st
     .flatMap((section) => section.blocks)
     .flatMap((block) => (block.type === "resources" ? block.items : []));
   return (
-    <section aria-labelledby="talk-resources-title" className="border-t border-line bg-[#FFFDF8] py-[clamp(48px,7vw,72px)]">
+    <section aria-labelledby="talk-resources-title" className="border-t border-line bg-paper py-[clamp(48px,7vw,72px)]">
       <div className={`${containerClass} [&>*]:max-w-[860px]`}>
         <h2
           id="talk-resources-title"
-          className="mt-0 mb-6 font-display text-[clamp(26px,3.4vw,34px)] leading-[1.15] font-bold tracking-[-0.025em] text-[#171915]"
+          className="mt-0 mb-6 font-display text-[clamp(26px,3.4vw,34px)] leading-[1.15] font-bold tracking-[-0.025em] text-ink"
         >
           {title}
         </h2>
         <a
           href={talkPath(lang)}
           hrefLang={HREFLANG[lang]}
-          className="ink-link mb-4 inline-flex min-h-11 items-center gap-1.5 text-[16px] font-semibold text-green no-underline"
+          className="text-link mb-4 inline-flex min-h-11 items-center gap-1.5 text-[16px] font-semibold"
         >
-          <InkLabel arrow="internal">{talk.home.title}</InkLabel>
+          {talk.home.title}
         </a>
         <Blocks
           blocks={[{ type: "resources", items: TALK_RESOURCES.map((resource) => items.find((item) => item.resource === resource)!) }]}

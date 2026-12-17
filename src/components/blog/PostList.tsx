@@ -3,7 +3,13 @@ import type { Dictionary } from "../../i18n";
 import { formatDate, postPath, type Post } from "../../lib/blog";
 
 type PostListProps = {
-  posts: Post[];
+  posts: (Post | {
+    type: "servicio";
+    lang: Locale;
+    title: string;
+    description: string;
+    href: string;
+  })[];
   /** Idioma de la página: las entradas en otro idioma llevan su `lang` y `hrefLang`. */
   lang: Locale;
   t: Dictionary["blog"];
@@ -21,21 +27,22 @@ export default function PostList({ posts, lang, t, headingLevel = "h2" }: PostLi
   return (
     <ul className="m-0 list-none border-b border-line p-0">
       {posts.map((post) => {
+        const href = "href" in post ? post.href : postPath(post);
         const foreign = post.lang !== lang;
         return (
-          <li key={`${post.lang}/${post.slug}`} className="border-t border-line">
+          <li key={href} className="border-t border-line">
             <a
-              href={postPath(post)}
+              href={href}
               {...(foreign && { hrefLang: HREFLANG[post.lang] })}
               className="group flex min-h-11 flex-col gap-2 py-6 no-underline"
             >
               <span className="flex flex-wrap gap-x-4 gap-y-1 text-[14px] font-semibold text-muted">
                 <span>{t.types[post.type]}</span>
-                <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
+                {"date" in post && <time dateTime={post.date}>{formatDate(post.date, lang)}</time>}
               </span>
               <Heading
                 {...(foreign && { lang: post.lang })}
-                className="m-0 font-display text-[clamp(21px,2.4vw,26px)] leading-[1.2] font-semibold tracking-[-0.02em] text-[#171915] text-balance transition-colors duration-200 group-hover:text-brand"
+                className="m-0 font-display text-[clamp(21px,2.4vw,26px)] leading-[1.2] font-semibold tracking-[-0.02em] text-ink text-balance linked-title"
               >
                 {post.title}
               </Heading>

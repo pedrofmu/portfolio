@@ -26,7 +26,7 @@ const EASE = [0.22, 0.61, 0.21, 1] as const;
 
 /** Marco de papel de las demos (paper slip sobre el fondo de la sección). */
 const SLIP =
-  "rounded-[6px] border border-[#D6CFBF] bg-[rgba(251,248,242,0.93)] p-6 shadow-soft max-[620px]:p-5";
+  "bg-mist p-6 max-[620px]:p-5 max-[380px]:p-3";
 
 const TITLE =
   "font-display text-[clamp(28px,3.3vw,40px)] leading-[1.1] font-bold tracking-[-0.035em] text-balance";
@@ -34,10 +34,9 @@ const TITLE =
 /**
  * Pasos con demo. Desde 1024 px, scroll fijo con el scroll de la página: la
  * columna izquierda pasa y la demo del paso activo se queda fija a la
- * derecha. Por debajo, cada paso apilado con su demo encima, que se reproduce
+ * derecha. Por debajo, el texto precede a la demo, que se reproduce
  * una vez al entrar en pantalla. Las dos versiones salen en el HTML y se
- * alternan con CSS (sin saltos al hidratar). Lo usan Servicios y la página de
- * apps hechas con IA.
+ * alternan con CSS (sin saltos al hidratar). Se usa en la página de apps hechas con IA.
  */
 export default function StickySteps({ steps }: { steps: StickyStep[] }) {
   return (
@@ -49,7 +48,6 @@ export default function StickySteps({ steps }: { steps: StickyStep[] }) {
 }
 
 function Desktop({ steps }: { steps: StickyStep[] }) {
-  const ref = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLOListElement>(null);
   const reduce = useReducedMotion();
@@ -57,19 +55,16 @@ function Desktop({ steps }: { steps: StickyStep[] }) {
   // La primera demo espera a verse: si no, se reproduciría fuera de pantalla.
   const play = useInView(stage, { once: true, amount: 0.5 });
 
-  // El scroll de la página, no uno propio (`target` + `offset`). En cada
-  // cambio, el paso activo es el que tiene su centro más cerca del centro de
-  // la ventana: así el texto activo queda siempre a la altura de la demo fija.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  useMotionValueEvent(scrollYProgress, "change", () => {
+  // El título más cercano al borde superior de la demo marca el paso activo.
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", () => {
     const items = list.current?.children;
-    if (!items) return;
-    const middle = window.innerHeight / 2;
+    if (!items || !stage.current) return;
+    const top = stage.current.getBoundingClientRect().top;
     let best = 0;
     let bestDistance = Infinity;
     for (let i = 0; i < items.length; i++) {
-      const box = items[i].getBoundingClientRect();
-      const distance = Math.abs(box.top + box.height / 2 - middle);
+      const distance = Math.abs(items[i].getBoundingClientRect().top - top);
       if (distance < bestDistance) {
         best = i;
         bestDistance = distance;
@@ -78,26 +73,24 @@ function Desktop({ steps }: { steps: StickyStep[] }) {
     setActive(best);
   });
 
-  /** Clic en un paso: scroll suave hasta dejarlo en el centro. */
   const goTo = (i: number) => {
-    const item = list.current?.children[i];
-    if (!item) return;
-    const box = item.getBoundingClientRect();
-    const top = window.scrollY + box.top + box.height / 2 - window.innerHeight / 2;
-    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+    list.current?.children[i]?.scrollIntoView({
+      block: "start",
+      behavior: reduce ? "auto" : "smooth",
+    });
   };
 
   const step = steps[active];
 
   return (
-    <div ref={ref} className="relative hidden grid-cols-[minmax(0,1fr)_minmax(0,450px)] gap-x-16 lg:grid">
+    <div className="service-steps relative mt-14 hidden grid-cols-[minmax(0,1fr)_minmax(0,450px)] gap-x-16 lg:grid">
       <ol ref={list} role="list" className="m-0 list-none p-0">
         {steps.map((s, i) => (
           <m.li
             key={s.id}
-            animate={{ opacity: i === active ? 1 : 0.3 }}
+            animate={{ opacity: i === active ? 1 : 0.78 }}
             transition={reduce ? { duration: 0 } : { duration: 0.35, ease: EASE }}
-            className="flex min-h-[55svh] flex-col justify-center"
+            className="flex min-h-[max(55svh,var(--demo-height))] scroll-mt-[calc(var(--demo-top)-80px)] flex-col pb-12 last:pb-0"
           >
             <h3 className={TITLE}>
               <button
@@ -114,8 +107,8 @@ function Desktop({ steps }: { steps: StickyStep[] }) {
         ))}
       </ol>
 
-      <div className="sticky top-0 flex h-svh flex-col justify-center">
-        <div ref={stage} className={`${SLIP} flex h-[420px] flex-col justify-center overflow-hidden`}>
+      <div className="sticky top-(--demo-top) self-start">
+        <div ref={stage} className={`${SLIP} flex h-(--card-height) flex-col justify-center overflow-hidden`}>
           <AnimatePresence mode="wait" initial={false}>
             <m.div
               key={step.id}
@@ -131,12 +124,12 @@ function Desktop({ steps }: { steps: StickyStep[] }) {
           </AnimatePresence>
         </div>
 
-        {/* Progreso: un trazo fino por paso, en verde los recorridos. */}
+        {/* Progreso: un trazo fino por paso, en óxido los recorridos. */}
         <div aria-hidden="true" className="mt-5 flex gap-2">
           {steps.map((s, i) => (
             <span
               key={s.id}
-              className={`h-[3px] flex-1 rounded-[2px] transition-colors duration-300 ${i <= active ? "bg-brand" : "bg-[#D6CFBF]"}`}
+              className={`h-[3px] flex-1 rounded-[2px] transition-colors duration-300 ${i <= active ? "bg-rust" : "bg-line"}`}
             />
           ))}
         </div>
@@ -147,16 +140,16 @@ function Desktop({ steps }: { steps: StickyStep[] }) {
 
 function Mobile({ steps }: { steps: StickyStep[] }) {
   return (
-    <ol role="list" className="m-0 flex list-none flex-col gap-16 p-0 max-[620px]:gap-14 lg:hidden">
+    <ol role="list" className="mt-10 flex list-none flex-col gap-16 p-0 max-[620px]:gap-14 lg:hidden">
       {steps.map((s) => (
-        <li key={s.id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-12 max-[820px]:grid-cols-1">
-          <DemoPlay mode="inView" className={`${SLIP} mb-7 min-[821px]:mb-0`}>
-            {s.demo}
-          </DemoPlay>
+        <li key={s.id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-x-12 gap-y-5 max-[820px]:grid-cols-1">
           <div className="flex flex-col">
             <h3 className={TITLE}>{s.title}</h3>
             {s.body}
           </div>
+          <DemoPlay mode="inView" className={SLIP}>
+            {s.demo}
+          </DemoPlay>
         </li>
       ))}
     </ol>

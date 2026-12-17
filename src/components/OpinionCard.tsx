@@ -70,12 +70,12 @@ export default function OpinionCard({
   }, [expanded]);
 
   return (
-    <figure className="group relative m-0 flex min-h-[270px] max-w-[720px] flex-col justify-between rounded-md border border-[#D6CFBF] bg-[#FFFDF8] p-[29px] shadow-[0_1px_0_rgba(36,49,44,0.05)] transition duration-200 before:font-[Georgia,serif] before:text-[74px] before:leading-[0.65] before:text-green-light before:transition-colors before:duration-200 hover:border-brand/70 hover:shadow-soft hover:before:text-green-dark before:content-['“']">
+    <figure className="group relative m-0 flex min-h-[270px] max-w-[720px] flex-col justify-between rounded-none border border-line bg-paper p-[29px]  transition duration-200 before:font-[Georgia,serif] before:text-[74px] before:leading-[0.65] before:text-rust before:transition-colors before:duration-200 hover:border-brand/70 hover:shadow-soft hover:before:text-ink before:content-['“']">
       <blockquote
         ref={quoteRef}
         id={quoteId}
         lang={lang}
-        className={`mt-[18px] mb-0 text-[16.5px] leading-[1.65] text-ink italic ${
+        className={`mt-[18px] mb-0 text-[16.5px] leading-[1.65] text-ink ${
           expanded ? "" : "line-clamp-5"
         }`}
       >
@@ -93,24 +93,24 @@ export default function OpinionCard({
       </blockquote>
       <button
         type="button"
-        hidden={!showToggle}
+        style={{ visibility: showToggle ? "visible" : "hidden" }}
         aria-controls={quoteId}
         aria-expanded={expanded}
         onClick={() => setExpanded((v) => !v)}
-        className="mt-[6px] min-h-[38px] cursor-pointer self-start border-0 bg-transparent py-[6px] text-[14px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
+        className="mt-[6px] min-h-11 cursor-pointer self-start border-0 bg-transparent py-[6px] text-[14px] font-semibold text-link after:absolute after:inset-0"
       >
-        <span className="ink-link-label">{expanded ? less : more}</span>
+        {expanded ? less : more}
         <span className="sr-only">
           {toggleSuffix} {author}
         </span>
       </button>
       <figcaption className="mt-auto flex flex-col gap-[3px] border-t border-line pt-5 text-[15px]">
         <strong>{author}</strong>
-        <time dateTime={date} className="mt-[2px] text-[12.5px] text-muted">
+        <time dateTime={date} className="mt-[2px] text-[14px] text-muted">
           {dateLabel}
         </time>
         {translatedNote ? (
-          <span className="mt-[2px] text-[12.5px] text-muted">{translatedNote}</span>
+          <span className="mt-[2px] text-[14px] text-muted">{translatedNote}</span>
         ) : null}
       </figcaption>
     </figure>

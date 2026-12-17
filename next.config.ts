@@ -2,9 +2,9 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Exportación estática: GitHub Pages solo sirve ficheros, sin servidor Node.
+  // Exportación estática: Firebase Hosting solo sirve ficheros, sin servidor Node.
   output: "export",
-  // Cada idioma es una carpeta (`out/es/index.html`): GitHub Pages sirve
+  // Cada idioma es una carpeta (`out/es/index.html`): Firebase Hosting sirve
   // `/es/` y redirige `/es` a `/es/`. Sin esto saldría `es.html` y `/es/` daría 404.
   trailingSlash: true,
   reactCompiler: true,

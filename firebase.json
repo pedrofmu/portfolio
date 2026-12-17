@@ -4,6 +4,21 @@
     "trailingSlash": true,
     "redirects": [
       {
+        "regex": "^/es/blog/revisar-app-ia/?$",
+        "destination": "/es/mantenimiento-app-hecha-con-ia/",
+        "type": 301
+      },
+      {
+        "regex": "^/ca/blog/revisar-app-ia/?$",
+        "destination": "/ca/manteniment-app-feta-amb-ia/",
+        "type": 301
+      },
+      {
+        "regex": "^/en/blog/review-ai-built-app/?$",
+        "destination": "/en/ai-built-app-maintenance/",
+        "type": 301
+      },
+      {
         "source": "/",
         "destination": "/es/",
         "type": 301

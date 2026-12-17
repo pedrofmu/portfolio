@@ -1,12 +1,12 @@
 import type { Dictionary } from "../i18n";
-import { InkLabel, containerClass } from "./ui";
+import { containerClass } from "./ui";
 
 export default function Proceso({ t }: { t: Dictionary["proceso"] }) {
   return (
     <section
       id="proceso"
       aria-labelledby="proceso-title"
-      className="border-t border-line bg-washi pt-[100px] pb-[112px] text-ink max-[820px]:pt-[76px] max-[820px]:pb-[88px] max-[620px]:py-14"
+      className="border-t border-line bg-paper pt-[100px] pb-[112px] text-ink max-[820px]:pt-[76px] max-[820px]:pb-[88px] max-[620px]:py-14"
     >
       <div
         className={`${containerClass} grid grid-cols-[1fr_1.15fr] items-start gap-x-20 gap-y-12 max-[820px]:grid-cols-1 max-[620px]:gap-y-10`}
@@ -23,9 +23,9 @@ export default function Proceso({ t }: { t: Dictionary["proceso"] }) {
           </p>
           <a
             href="#contacto"
-            className="mt-6 inline-flex min-h-11 items-center text-[17px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
+            className="mt-6 inline-flex min-h-11 items-center text-[17px] font-semibold text-link"
           >
-            <InkLabel arrow="internal">{t.cta}</InkLabel>
+            {t.cta}
           </a>
         </div>
 

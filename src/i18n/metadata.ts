@@ -9,11 +9,11 @@ import { getDictionary } from ".";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0f7263",
+  themeColor: "#1b2126",
 };
 
 /**
- * La imagen OG es un PNG estático en `src/app/` (ver `scripts/opengraph-image.tsx`).
+ * La imagen OG es un PNG estático en `src/app/`.
  * Se declara a mano: un `openGraph` en un segmento hijo sustituye entero al del
  * padre, y con él la imagen que Next añade sola. El texto alternativo se lee de
  * `opengraph-image.alt.txt` en el build, para que no se desincronice al cambiar

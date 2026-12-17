@@ -1,0 +1,29 @@
+import { useEffect, useState } from "react";
+
+export function usePastHeroContact() {
+  const [pastContact, setPastContact] = useState(false);
+
+  useEffect(() => {
+    const contact = document.getElementById("hero-contact");
+    const header = document.querySelector(".masthead");
+    if (!contact || !header) return;
+
+    // La cabecera fija tapa parte del hero y cambia de altura en móvil.
+    let observer: IntersectionObserver | undefined;
+    const resize = new ResizeObserver(() => {
+      observer?.disconnect();
+      const height = header.clientHeight;
+      observer = new IntersectionObserver(([entry]) => {
+        setPastContact(entry.boundingClientRect.bottom <= height);
+      }, { rootMargin: `-${height}px 0px 0px`, threshold: [0, 0.001] });
+      observer.observe(contact);
+    });
+    resize.observe(header);
+    return () => {
+      resize.disconnect();
+      observer?.disconnect();
+    };
+  }, []);
+
+  return pastContact;
+}

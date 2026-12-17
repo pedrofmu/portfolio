@@ -1,53 +1,44 @@
 import type { Dictionary } from "../i18n";
+import type { Locale } from "../i18n/config";
+import { postPath } from "../lib/blogRoutes";
 import CasoLink from "./CasoLink";
-import ServicioIcon from "./ServicioIcon";
-import { ServicioDemo } from "./ServiciosDemos";
-import StickySteps from "./StickySteps";
-import { InkLabel } from "./ui";
 
-type Props = { t: Dictionary["servicios"] };
-type Paso = Props["t"]["pasos"][number];
+type Props = { lang: Locale; t: Dictionary["servicios"] };
 
-/**
- * Los pasos de Servicios, por problema: el servicio que lo resuelve, qué
- * aporta, precio y plazo orientativos y, si lo hay, el caso real. El scroll
- * fijo y las dos versiones (escritorio y móvil) viven en `StickySteps`.
- */
-export default function ServiciosPasos({ t }: Props) {
+export default function ServiciosPasos({ lang, t }: Props) {
   return (
-    <StickySteps
-      steps={t.pasos.map((paso) => ({
-        id: paso.id,
-        title: paso.problem,
-        body: <PasoTexto paso={paso} />,
-        demo: <ServicioDemo id={paso.id} t={t.demos} />,
-      }))}
-    />
-  );
-}
-
-function PasoTexto({ paso }: { paso: Paso }) {
-  return (
-    <>
-      <p className="mt-5 flex items-center gap-3 text-[15px] font-semibold text-charcoal">
-        <ServicioIcon id={paso.id} />
-        {paso.service}
-      </p>
-      <p className="mt-2 max-w-[44ch] text-[17px] leading-[1.6] text-ink-soft text-pretty">
-        {paso.lead}
-      </p>
-      <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
-        <span className="font-semibold text-ink">{paso.price}</span>
-        <span className="text-muted">{paso.time}</span>
-      </p>
-      {paso.caso && (
-        <CasoLink
-          caso={paso.caso.id}
-          className="mt-1 inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
-        >
-          <InkLabel arrow="internal">{paso.caso.label}</InkLabel>
-        </CasoLink>
-      )}
-    </>
+    <div className="mt-10 divide-y divide-line border-y border-line">
+      {t.groups.map(({ title, items, offer, caso }) => (
+        <div key={title} className="grid items-start gap-x-20 gap-y-4 py-8 min-[821px]:grid-cols-[1fr_1.15fr]">
+          <div>
+            <h3 className="font-display text-[clamp(28px,3.3vw,40px)] leading-[1.1] font-bold tracking-[-0.035em]">
+              {title}
+            </h3>
+            {offer && (
+              <div className="mt-5">
+                <p className="mb-1 font-bold">{offer.scope}</p>
+                <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <span className="font-display text-2xl font-bold text-brand">{offer.price}</span>
+                  <span className="text-muted">{offer.time}</span>
+                </p>
+              </div>
+            )}
+            <CasoLink caso={caso.id} className="text-link inline-flex min-h-11 items-center">
+              {caso.label}
+            </CasoLink>
+          </div>
+          <ul className="grid gap-4">
+            {items.map(({ id, slug, title, lead }) => (
+              <li key={id}>
+                <a href={postPath({ lang, slug })} className="text-link inline-flex min-h-11 items-center text-[19px] font-bold underline underline-offset-4">
+                  {title}
+                </a>
+                <p className="max-w-[56ch] text-[17px] leading-relaxed text-ink-soft text-pretty">{lead}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }

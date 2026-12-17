@@ -1,3 +1,4 @@
+import BrandName from "next/image";
 import type { ReactNode } from "react";
 
 import Footer from "../Footer";
@@ -25,21 +26,22 @@ export default function BlogShell({ lang, hrefs, isIndex = false, children }: Bl
 
   return (
     <>
-      <header id="inicio" className="border-b border-line bg-paper print:hidden">
+      <header id="inicio" data-theme="tinta" className="focus-light border-b border-line bg-ink print:hidden">
         <div className={`${containerClass} flex min-h-16 items-center justify-between gap-4 py-2`}>
           <div className="flex min-w-0 items-center gap-3">
             <a
               href={localePath(lang)}
               aria-label={t.nav.home}
-              className="font-display text-[20px] font-extrabold whitespace-nowrap text-charcoal no-underline"
+              className="font-display text-[20px] font-extrabold whitespace-nowrap text-ink no-underline"
             >
-              pedrofm<span className="text-brand">.</span>
+              <BrandName src="/marca/nombre-papel.svg" width={226} height={16} alt="Pedro Fernández Muñoz" className="hidden sm:block" />
+              <BrandName src="/marca/nombre-apilado-papel.svg" width={140} height={32} alt="Pedro Fernández Muñoz" className="sm:hidden" />
             </a>
-            <span aria-hidden="true" className="h-5 w-px shrink-0 bg-[#D6CFBF]" />
+            <span aria-hidden="true" className="hidden h-5 w-px shrink-0 bg-line sm:block" />
             <a
               href={blogPath(lang)}
               aria-current={isIndex ? "page" : undefined}
-              className="inline-flex min-h-11 items-center truncate text-[15px] font-semibold text-[#5E6B64] no-underline transition-colors duration-200 hover:text-brand"
+              className="hidden min-h-11 items-center sm:inline-flex text-[15px] font-semibold text-muted no-underline accent-link"
             >
               {t.nav.blog}
             </a>

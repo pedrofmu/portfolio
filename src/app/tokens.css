@@ -1,0 +1,126 @@
+/* OnlyFonts se carga en el head de cada layout. */
+/* Pedro Fernández Muñoz — generated from tokens.json */
+:root, [data-theme="papel"] {
+  --tinta: #1b2126; /* Tinta acero. Fondo oscuro (cabecera, hero, portadas, pie) y texto principal sobre claro. Sustituye al negro. */
+  --tinta-2: #262e34; /* Segundo plano dentro de lo oscuro: cajas, bordes, hover de un botón oscuro. */
+  --oxido: #b5552a; /* Color de marca: filetes, detalles, gráficos, la fila de conos. Como texto, solo a 24 px o más (4,1:1 sobre papel). */
+  --oxido-oscuro: #9a4420; /* Texto y enlaces en óxido sobre fondo claro (cifras, nombres de servicio, cursivas destacadas) y franjas de llamada a la acción con texto papel (5,5:1). */
+  --oxido-claro: #f0a877; /* Botones con texto en tinta (8,2:1), acentos y enlaces sobre fondo oscuro, disco del avatar. */
+  --papel: #ecebe7; /* Papel hormigón. Fondo claro y texto sobre oscuro. Sustituye al blanco. */
+  --papel-2: #e0dfda; /* Superficies secundarias sobre papel: franja de reseñas, tarjetas, fila de totales. */
+  --gris: #5e6266; /* Texto secundario sobre papel (5,2:1): notas, plazos, pies de foto, letra pequeña. */
+  --gris-claro: #a3a9ae; /* Texto secundario sobre tinta (6,8:1). */
+  --linea: #cdccc6; /* Filetes y separadores sobre claro (tablas, listas). */
+  --verde: #23705a; /* Solo «revisado y certificado por Pedro», sobre claro (5,0:1). */
+  --verde-claro: #5fc4a0; /* Lo mismo que verde, sobre oscuro. */
+  --duo-industria-medio: #b5552a; /* Duotono de industria y objetos: tonos medios. Sombras en tinta. */
+  --duo-industria-luz: #f2dccb; /* Duotono de industria y objetos: luces cálidas. */
+  --duo-persona-medio: #55616a; /* Duotono de personas (retratos): tonos medios en gris acero. Sombras en tinta. */
+  --duo-persona-luz: #f2efea; /* Duotono de personas: luces frías. */
+  --fondo: var(--papel); /* Fondo de la pieza según el tema. */
+  --fondo-2: var(--papel-2); /* Superficie secundaria según el tema. */
+  --texto: var(--tinta); /* Texto principal según el tema. */
+  --texto-suave: var(--gris); /* Texto secundario según el tema. */
+  --acento: var(--oxido-oscuro); /* Enlaces y el único elemento destacado de una pieza, según el tema. */
+  --boton: var(--tinta); /* Fondo del botón principal según el tema; el texto va en papel sobre tinta y en tinta sobre óxido claro. */
+  --revisado: var(--verde); /* Marca de revisado según el tema. */
+  --separador: var(--linea); /* Filetes según el tema. */
+}
+[data-theme="tinta"] {
+  --fondo: var(--tinta);
+  --fondo-2: var(--tinta-2);
+  --texto: var(--papel);
+  --texto-suave: var(--gris-claro);
+  --acento: var(--oxido-claro);
+  --boton: var(--oxido-claro);
+  --revisado: var(--verde-claro);
+  --separador: #353e45;
+}
+:root {
+  --paso-1: 8px; /* Entre una etiqueta y su valor, entre icono y texto. */
+  --paso-2: 16px; /* Entre párrafos y entre filas de una lista o tabla. */
+  --paso-3: 32px; /* Entre un rótulo y su contenido, relleno de una caja. */
+  --paso-4: 64px; /* Entre bloques de una pieza. */
+  --radio-0: 0px; /* Imágenes, campos de color, tablas: la marca es de cantos vivos. */
+  --radio-1: 2px; /* Botones y etiquetas: lo justo para que no corte. */
+  --radio-sello: 9999px; /* Solo el avatar y la marca de revisado, que son discos. */
+  --grano-intensidad: 0.16; /* Cuánto ruido se suma a la luminancia antes de pasarla a duotono (0 a 1). 0.16 en vídeo, 0.07 en fotos fijas. El duotono usa los tokens duo-*. */
+  --grano-tamano: 0.75px; /* Tamaño de cada mota en pantalla. Por debajo del píxel CSS: grano de película, no pixel art. */
+  --grano-fps: 18; /* Cambios de grano por segundo en vídeo. En piezas estáticas el grano es fijo. */
+  --grano-capa: 0.35; /* Opacidad de la textura grano-tile.png cuando se pone encima de un campo de color plano (portadas de PDF o diapositivas). */
+  --font-rotulo: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --font-texto: Redaction, Georgia, "Times New Roman", serif;
+  --text-rotulo-xl: 800 120px/0.92 var(--font-rotulo); /* Portadas: hero web, portada de presentación. En mayúsculas. Una sola frase. */
+  --text-rotulo-l: 800 72px/0.95 var(--font-rotulo); /* Título de sección o de diapositiva. Mayúsculas o frase normal, nunca mezclado en la misma pieza. */
+  --text-rotulo-m: 800 40px/1 var(--font-rotulo); /* Título de bloque: nombre de servicio, título de email, nombre del presupuesto. */
+  --text-rotulo-s: 700 26px/1.1 var(--font-rotulo); /* Subtítulos, conceptos de una lista, importes grandes. */
+  --text-entradilla: 400 22px/1.45 var(--font-texto); /* Primer párrafo de una pieza, frase de apoyo bajo un rótulo. */
+  --text-problema: italic 400 24px/1.3 var(--font-texto); /* La cursiva se reserva para hablar del problema del cliente, con sus palabras. */
+  --text-cuerpo: 400 17px/1.65 var(--font-texto); /* Texto corrido en web y presentaciones. En email 16 px, en PDF 11 pt. */
+  --text-cuerpo-fuerte: 700 17px/1.65 var(--font-texto); /* Negrita dentro de un párrafo y botones. */
+  --text-nota: 400 14px/1.5 var(--font-texto); /* Letra pequeña, plazos, créditos. Nunca por debajo de 13 px en pantalla ni de 9 pt en PDF. */
+}
+.rotulo-xl {
+  font-family: var(--font-rotulo);
+  font-size: 120px;
+  line-height: 0.92;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.rotulo-l {
+  font-family: var(--font-rotulo);
+  font-size: 72px;
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.rotulo-m {
+  font-family: var(--font-rotulo);
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.rotulo-s {
+  font-family: var(--font-rotulo);
+  font-size: 26px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.entradilla {
+  font-family: var(--font-texto);
+  font-size: 22px;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.problema {
+  font-family: var(--font-texto);
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.cuerpo {
+  font-family: var(--font-texto);
+  font-size: 17px;
+  line-height: 1.65;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.cuerpo-fuerte {
+  font-family: var(--font-texto);
+  font-size: 17px;
+  line-height: 1.65;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.nota {
+  font-family: var(--font-texto);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}

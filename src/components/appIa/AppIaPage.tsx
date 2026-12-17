@@ -1,3 +1,5 @@
+import { Icon } from "../Icons";
+import BrandName from "next/image";
 import type { ReactNode } from "react";
 
 import { localePath, type Locale } from "../../i18n/config";
@@ -10,9 +12,8 @@ import Breadcrumbs from "../Breadcrumbs";
 import Contacto from "../Contacto";
 import Footer from "../Footer";
 import LanguageSwitcher from "../LanguageSwitcher";
-import { BrushCheck, BrushCross } from "../ServiciosDemos";
 import StickySteps from "../StickySteps";
-import { InkButtonLabel, Section, containerClass } from "../ui";
+import { Section, containerClass } from "../ui";
 import { AppIaDemo, type AppIaStepId } from "./AppIaDemos";
 
 const H2 =
@@ -22,7 +23,7 @@ const INTRO = "mt-4 max-w-[56ch] text-[18px] leading-[1.6] text-ink-soft text-pr
 /**
  * Página del servicio «Mantener y escalar tu app hecha con IA». Las mismas
  * piezas que la home (secciones con su tono, scroll fijo con demos, el
- * informe de `AuditCard`, el Contacto verde) para que se lea como parte de
+ * informe de `AuditCard`, el Contacto en tinta) para que se lea como parte de
  * ella. Todo su texto sale en el HTML: las preguntas en `<details>`.
  */
 export default function AppIaPage({ lang }: { lang: Locale }) {
@@ -83,20 +84,21 @@ export default function AppIaPage({ lang }: { lang: Locale }) {
 
   return (
     <>
-      <header id="inicio" className="border-b border-line bg-paper">
+      <header id="inicio" data-theme="tinta" className="focus-light border-b border-line bg-ink">
         <div className={`${containerClass} flex min-h-16 items-center justify-between gap-4 py-2`}>
           <div className="flex min-w-0 items-center gap-3">
             <a
               href={home}
               aria-label={site.nav.home}
-              className="font-display text-[20px] font-extrabold whitespace-nowrap text-charcoal no-underline"
+              className="font-display text-[20px] font-extrabold whitespace-nowrap text-ink no-underline"
             >
-              pedrofm<span className="text-brand">.</span>
+              <BrandName src="/marca/nombre-papel.svg" width={226} height={16} alt="Pedro Fernández Muñoz" className="hidden sm:block" />
+              <BrandName src="/marca/nombre-apilado-papel.svg" width={140} height={32} alt="Pedro Fernández Muñoz" className="sm:hidden" />
             </a>
-            <span aria-hidden="true" className="h-5 w-px shrink-0 bg-[#D6CFBF]" />
+            <span aria-hidden="true" className="hidden h-5 w-px shrink-0 bg-line sm:block" />
             <a
               href={`${home}#servicios`}
-              className="inline-flex min-h-11 items-center truncate text-[15px] font-semibold text-[#5E6B64] no-underline transition-colors duration-200 hover:text-brand"
+              className="hidden min-h-11 items-center sm:inline-flex text-[15px] font-semibold text-muted no-underline accent-link"
             >
               {t.crumbServices}
             </a>
@@ -105,7 +107,7 @@ export default function AppIaPage({ lang }: { lang: Locale }) {
             <LanguageSwitcher lang={lang} label={site.nav.language} hrefs={hrefs} />
             <a
               href="#contacto"
-              className="hidden items-center rounded-[11px] bg-brand px-[18px] py-[10px] text-[14.5px] font-semibold whitespace-nowrap text-cream no-underline ink-button hover:text-cream sm:inline-flex"
+              className="hidden items-center action-button px-[18px] py-[10px] text-[14.5px] font-semibold whitespace-nowrap md:inline-flex"
             >
               {site.nav.cta}
             </a>
@@ -115,7 +117,7 @@ export default function AppIaPage({ lang }: { lang: Locale }) {
 
       <main id="contenido" tabIndex={-1} className="outline-none">
         {/* Hero: el servicio, su precio y el informe que se va resolviendo. */}
-        <section aria-labelledby="app-ia-title" className="bg-paper pt-[clamp(20px,4vw,40px)] pb-[clamp(64px,9vw,110px)]">
+        <section data-theme="tinta" aria-labelledby="app-ia-title" className="focus-light bg-ink pt-[clamp(20px,4vw,40px)] pb-[clamp(64px,9vw,110px)]">
           <div className={containerClass}>
             <Breadcrumbs
               label={t.breadcrumb}
@@ -129,23 +131,23 @@ export default function AppIaPage({ lang }: { lang: Locale }) {
               <div>
                 <h1
                   id="app-ia-title"
-                  className="animate-fade-up font-display text-[clamp(2.6rem,6vw,4.3rem)] leading-[1.02] font-bold tracking-[-0.05em] text-[#171915] text-balance"
+                  className="animate-fade-up font-display text-[clamp(2.6rem,6vw,4.3rem)] leading-[1.02] font-bold tracking-[-0.05em] text-paper text-balance"
                 >
                   {t.hero.title}
                 </h1>
-                <p className="animate-fade-up mt-6 max-w-[54ch] text-[clamp(1.05rem,1.5vw,1.22rem)] leading-[1.6] text-[#3E4641] text-pretty">
+                <p className="animate-fade-up mt-6 max-w-[54ch] text-[clamp(1.05rem,1.5vw,1.22rem)] leading-[1.6] text-muted text-pretty">
                   {t.hero.lead}
                 </p>
-                <ul role="list" className="animate-fade-up m-0 mt-6 flex list-none flex-col gap-1 p-0 text-[16px] font-semibold text-ink">
+                <ul role="list" className="animate-fade-up m-0 mt-6 flex list-none flex-col gap-1 p-0 text-[16px] font-semibold text-paper">
                   {t.hero.prices.map((price) => (
                     <li key={price}>{price}</li>
                   ))}
                 </ul>
                 <a
                   href="#contacto"
-                  className="animate-fade-up mt-8 inline-flex items-center justify-center rounded-[13px] bg-brand px-7 py-[15px] text-[16px] font-bold text-cream no-underline shadow-[0_12px_30px_rgba(15,114,99,0.2)] ink-button hover:text-cream max-[620px]:w-full"
+                  className="animate-fade-up mt-8 inline-flex items-center justify-center action-button px-7 py-[15px] text-[16px] font-bold max-[620px]:w-full"
                 >
-                  <InkButtonLabel touchArrow>{t.hero.cta}</InkButtonLabel>
+                  {t.hero.cta}
                 </a>
               </div>
               <AuditCard
@@ -153,7 +155,7 @@ export default function AppIaPage({ lang }: { lang: Locale }) {
                 items={t.hero.audit}
                 result={t.hero.result}
                 start="load"
-                className="animate-card-in -rotate-[0.8deg] shadow-soft"
+                className="animate-card-in  shadow-soft"
               />
             </div>
           </div>
@@ -171,8 +173,8 @@ export default function AppIaPage({ lang }: { lang: Locale }) {
                   key={item}
                   className="flex items-start gap-4 border-t border-line py-5 text-[18px] leading-[1.5] text-ink text-pretty max-[620px]:text-[17px]"
                 >
-                  <span aria-hidden="true" className="mt-1 shrink-0 text-[#7B766B]">
-                    <BrushCross size={18} />
+                  <span aria-hidden="true" className="mt-1 shrink-0 text-muted">
+                    <Icon name="cross" size={18} />
                   </span>
                   {item}
                 </li>
@@ -194,7 +196,7 @@ export default function AppIaPage({ lang }: { lang: Locale }) {
                   className="grid grid-cols-[14rem_1fr] items-baseline gap-x-10 gap-y-3 border-t border-line py-7 max-[820px]:grid-cols-1"
                 >
                   <dt className="text-[15px] font-semibold text-muted">{group.title}</dt>
-                  <dd className="m-0 flex flex-wrap gap-x-9 gap-y-2 font-display text-[clamp(24px,3vw,32px)] leading-[1.2] font-bold tracking-[-0.03em] text-charcoal">
+                  <dd className="m-0 flex flex-wrap gap-x-9 gap-y-2 font-display text-[clamp(24px,3vw,32px)] leading-[1.2] font-bold tracking-[-0.03em] text-ink">
                     {group.items.map((tool) => (
                       <span key={tool} translate="no">
                         {tool}
@@ -245,9 +247,9 @@ export default function AppIaPage({ lang }: { lang: Locale }) {
                 <section
                   key={plan.name}
                   aria-labelledby={`app-ia-plan-${i}`}
-                  className={`rounded-md border border-[#D6CFBF] bg-paper px-8 py-9 shadow-soft max-[620px]:px-6 max-[620px]:py-7 ${i === 0 ? "-rotate-[0.6deg]" : "rotate-[0.5deg]"}`}
+                  className={`rounded-none border border-line bg-paper px-8 py-9 shadow-soft max-[620px]:px-6 max-[620px]:py-7 ${i === 0 ? "" : ""}`}
                 >
-                  <h3 id={`app-ia-plan-${i}`} className="text-[16px] font-semibold text-charcoal">
+                  <h3 id={`app-ia-plan-${i}`} className="text-[16px] font-semibold text-ink">
                     {plan.name}
                   </h3>
                   <p className="mt-3 font-display text-[clamp(30px,3.6vw,40px)] leading-[1.05] font-bold tracking-[-0.035em] text-ink">
@@ -261,7 +263,7 @@ export default function AppIaPage({ lang }: { lang: Locale }) {
                         className="flex items-start gap-3 border-t border-line py-3 text-[16px] leading-[1.45] text-ink"
                       >
                         <span aria-hidden="true" className="mt-0.5 shrink-0 text-brand">
-                          <BrushCheck size={16} />
+                          <Icon name="check" size={16} />
                         </span>
                         {item}
                       </li>
@@ -273,7 +275,7 @@ export default function AppIaPage({ lang }: { lang: Locale }) {
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <a
                 href="#contacto"
-                className="inline-flex items-center justify-center rounded-[13px] border border-[#CBC4B4] bg-cream/70 px-7 py-[14px] text-[16px] font-bold text-charcoal no-underline transition-colors duration-200 hover:border-brand hover:text-brand active:scale-[0.97] max-[620px]:w-full"
+                className="inline-flex items-center justify-center action-button action-outline border px-7 py-[14px] text-[16px] font-bold max-[620px]:w-full"
               >
                 {t.precios.cta}
               </a>
@@ -290,9 +292,9 @@ export default function AppIaPage({ lang }: { lang: Locale }) {
             <div>
               {t.faq.items.map((item) => (
                 <details key={item.q} className="group border-t border-line last:border-b">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-6 py-5 font-display text-[clamp(19px,2vw,22px)] leading-[1.3] font-semibold tracking-[-0.015em] text-ink transition-colors duration-200 hover:text-brand [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-6 py-5 font-display text-[clamp(19px,2vw,22px)] leading-[1.3] font-semibold tracking-[-0.015em] text-ink accent-link [&::-webkit-details-marker]:hidden">
                     {item.q}
-                    <BrushPlus />
+                    <Icon name="plus" size={18} className="mt-1.5 shrink-0 group-open:rotate-45" />
                   </summary>
                   <p className="animate-fade-in max-w-[62ch] pb-6 text-[17px] leading-[1.65] text-ink-soft text-pretty">
                     {item.a}
@@ -318,22 +320,5 @@ function StepBody({ body, children }: { body: string; children?: ReactNode }) {
       <p className="mt-4 max-w-[44ch] text-[17px] leading-[1.6] text-ink-soft text-pretty">{body}</p>
       {children}
     </>
-  );
-}
-
-/** Más a pincel, que gira a aspa al abrir la pregunta (solo `transform`). */
-function BrushPlus() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 18 18"
-      fill="none"
-      aria-hidden="true"
-      className="mt-1.5 shrink-0 text-[#26312C]/80 transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
-    >
-      <path d="M9.2 2.4c-.3 4.4-.3 8.8.1 13.2" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M2.4 8.8c4.4-.3 8.8-.2 13.2.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
   );
 }

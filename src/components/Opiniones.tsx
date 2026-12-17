@@ -4,7 +4,7 @@ import { GOOGLE_REVIEWS } from "../lib/reviews";
 import { SITE } from "../lib/site";
 import OpinionCard from "./OpinionCard";
 import Reveal from "./Reveal";
-import { InkLabel, Section, SectionHeading, containerClass } from "./ui";
+import { ExternalArrow, Section, SectionHeading, containerClass } from "./ui";
 
 type OpinionesProps = {
   lang: Locale;
@@ -13,39 +13,34 @@ type OpinionesProps = {
   newTab: string;
 };
 
-/**
- * Estrella a pincel (DESIGN.md: «hand-made over generic»): lados algo curvos y
- * puntas desiguales, en la cuadrícula de 28 de los iconos de Servicios.
- */
-const STAR =
-  "M14 3.6Q15.4 7.8 16.9 11Q20.4 11.4 24.5 11.6Q20.9 14.1 18.4 16.4Q19.3 20.2 20.8 24.4Q17.2 21.8 14 20Q11 21.4 7.6 23.8Q8.8 19.9 9.5 16.5Q6.9 14.1 3.3 11.5Q7.6 11.5 11.2 11.1Q12.7 7.9 14 3.6Z";
+const STAR = "M14 2L17.6 9.5L26 10.7L20 16.6L21.4 25L14 21L6.6 25L8 16.6L2 10.7L10.4 9.5Z";
 
-/** Cada estrella algo girada, como si se hubieran pintado una a una. */
-const STAR_TILT = [-4, 2, -1, 3, -2];
+export function GoogleRating({ lang, t }: Pick<OpinionesProps, "lang" | "t">) {
+  const { rating } = GOOGLE_REVIEWS;
+  return (
+    <span className="inline-flex items-center gap-3 font-semibold">
+      <RatingStars rating={rating} />
+      {t.summary.replace("{rating}", rating.toLocaleString(lang))}
+    </span>
+  );
+}
 
-/**
- * La nota de Google en estrellas verdes (el único color del sitio). Una
- * estrella vacía es solo el contorno; la nota se lee en el texto de al lado,
- * así que el SVG es decorativo.
- */
-function BrushStars({ rating }: { rating: number }) {
+function RatingStars({ rating }: { rating: number }) {
   return (
     <span className="inline-flex shrink-0 gap-[3px]" aria-hidden="true">
-      {STAR_TILT.map((tilt, i) => (
+      {Array.from({ length: 5 }, (_, i) => (
         <svg
           key={i}
           width="22"
           height="22"
           viewBox="0 0 28 28"
-          className="text-brand"
-          style={{ rotate: `${tilt}deg` }}
+          className="text-[var(--acento)]"
         >
           <path
             d={STAR}
             fill={i < Math.round(rating) ? "currentColor" : "none"}
             stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinejoin="round"
+            strokeWidth="1.5"
           />
         </svg>
       ))}
@@ -54,13 +49,6 @@ function BrushStars({ rating }: { rating: number }) {
 }
 
 export default function Opiniones({ lang, t, newTab }: OpinionesProps) {
-  const rating = new Intl.NumberFormat(lang, {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  }).format(GOOGLE_REVIEWS.rating);
-  const summary = t.summary
-    .replace("{rating}", rating)
-    .replace("{count}", String(GOOGLE_REVIEWS.count));
   // Fechas formateadas en el build: así no cambian al hidratar.
   const monthYear = new Intl.DateTimeFormat(lang, {
     month: "long",
@@ -76,18 +64,15 @@ export default function Opiniones({ lang, t, newTab }: OpinionesProps) {
           titleId="opiniones-title"
           copy={
             <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <span className="inline-flex items-center gap-3">
-                <BrushStars rating={GOOGLE_REVIEWS.rating} />
-                <span className="font-semibold text-ink">{summary}</span>
-              </span>
+              <GoogleRating lang={lang} t={t} />
               {SITE.googleBusinessProfile ? (
                 <a
                   href={SITE.googleBusinessProfile}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-[6px] text-[15px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
+                  className="inline-flex min-h-11 items-center gap-[6px] text-[15px] font-semibold text-link"
                 >
-                  <InkLabel arrow="external">{t.profileLink}</InkLabel>
+                  {t.profileLink} <ExternalArrow className="shrink-0" />
                   <span className="sr-only"> {newTab}</span>
                 </a>
               ) : null}

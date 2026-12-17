@@ -4,39 +4,29 @@
  * referencia: su forma es el tipo `Dictionary` que cumplen los demás.
  */
 import type { CasoId } from "../../components/Casos";
-import type { ServicioId } from "../../components/ServicioIcon";
 
-/** Un servicio: su icono (`id`), lo que aporta (`lead`) y, si lo hay, el caso
- * real de Proyectos que lo demuestra. */
-type Servicio = {
-  id: ServicioId;
-  title: string;
-  lead: string;
-  caso?: { id: CasoId; label: string };
-};
-
-/** Un paso de Servicios: el problema del cliente (título), el servicio que lo
- * resuelve con su icono (`id`), qué aporta y, si lo hay, el caso real. */
-type Paso = {
-  id: ServicioId;
-  problem: string;
-  service: string;
-  lead: string;
-  caso?: { id: CasoId; label: string };
-  /** Precio y plazo orientativos (sin IVA; ver `pricesNote`). */
+type Oferta = {
   price: string;
   time: string;
 };
 
+type Servicio = {
+  id: string;
+  slug: string;
+  title: string;
+  lead: string;
+};
+
+type Grupo = {
+  title: string;
+  items: Servicio[];
+  caso: { id: CasoId; label: string };
+  offer?: Oferta & { scope: string };
+};
+
 export const es = {
   meta: {
-    /** 60 caracteres: entra entero en el SERP. Primero el servicio, luego el nombre. */
-    title: "Desarrollo de software a medida para pymes · Pedro Fernández Muñoz",
-    /**
-     * 153 caracteres: por debajo del corte del SERP. El título no lleva ciudad
-     * (se trabaja con toda España); la señal local va aquí: «programador» y
-     * «Alcoy», «Alicante» y «alrededores», que Google resalta si se buscan.
-     */
+    title: "Pedro Fernández Muñoz – Programador freelance en Alcoy",
     description:
       "Programador freelance en Alcoy. Software a medida y mantenido para pymes de Alicante y alrededores, y en remoto para toda España. Primera llamada gratis.",
   },
@@ -62,187 +52,105 @@ export const es = {
   hero: {
     title: { start: "Software certificado", highlight: "por personas", end: "" },
     lead: "Herramientas a medida para tu pyme, con precios más competitivos gracias a la IA y con alguien que responde de ellas: calidad, legalidad, copias y mantenimiento.",
+    clients: "Confían en mí",
     primary: "Cuéntame tu caso",
     demoLabel: "Demos de proyectos recientes",
     seeProjects: "Ver proyectos",
     demoPick: "Elegir demo",
   },
+  alcoy: {
+    title: "Alcoy ya vivió un cambio así",
+    lead: "Cuando llegaron las máquinas a las fábricas de Alcoy, producir se hizo más rápido y más barato. Alguien seguía teniendo que revisar cada pieza y responder de ella.",
+    body: "Con el software pasa lo mismo. La IA escribe parte del código y eso abarata tu proyecto. Yo reviso y pruebo cada entrega, respondo por contrato y me encargo del mantenimiento. Hablas siempre conmigo.",
+  },
   servicios: {
     title: "Servicios",
-    intro: "Empiezo por tu problema, no por la tecnología.",
-    /**
-     * `groups` ya no se pinta en la sección (ahora va por problemas, en
-     * `pasos`), pero sigue siendo el catálogo completo de servicios del
-     * JSON-LD y de llms.txt.
-     */
+    intro: "Desarrollo software para pymes y lo conecto con los programas que ya usas. En cada servicio te cuento cómo trabajo.",
     groups: [
       {
-        title: "Gestión de tu empresa",
+        title: "Gestión de la empresa",
         items: [
           {
             id: "crm",
-            title: "CRM",
-            lead: "Clientes y presupuestos en un solo sitio.",
+            slug: "crm-a-medida",
+            title: "CRM para clientes y presupuestos",
+            lead: "Te preparo una ficha por cliente con sus ofertas, la última conversación y la fecha de la próxima llamada.",
           },
           {
             id: "erp",
-            title: "ERP",
-            lead: "Pedidos, stock y facturas conectados.",
-          },
-          {
-            id: "tienda",
-            title: "Tiendas online",
-            lead: "Vende por internet sin duplicar trabajo.",
+            slug: "erp-para-pymes",
+            title: "ERP para pedidos y almacén",
+            lead: "Conecto ventas, almacén y facturación para que puedas seguir cada pedido desde la reserva de material hasta el cobro.",
           },
           {
             id: "cuadros",
+            slug: "cuadros-de-mando",
             title: "Cuadros de mando",
-            lead: "Toda tu información en un panel, al día.",
-            caso: { id: "biocultura", label: "Ver el caso de BioCultura" },
+            lead: "Reúno ventas, márgenes y pedidos pendientes en un panel. Puedes abrir el detalle de cada cifra.",
           },
-        ] as Servicio[],
+          {
+            id: "tienda",
+            slug: "tienda-online",
+            title: "Tiendas online",
+            lead: "Creo tu tienda o conecto la que tienes con el almacén para que cada venta actualice las existencias.",
+          },
+        ],
+        offer: {
+          scope: "CRM, ERP y cuadros de mando",
+          price: "Desde 1.500\u00a0€",
+          time: "Listo en 2–4\u00a0semanas",
+        },
+        caso: { id: "biocultura", label: "Ver el caso de BioCultura" },
       },
       {
-        title: "Automatización e IA",
+        title: "IA y automatizaciones",
         items: [
           {
             id: "automatizaciones",
-            title: "Automatizaciones",
-            lead: "Las tareas repetitivas se hacen solas.",
+            slug: "automatizar-pedidos",
+            title: "Automatización de tareas",
+            lead: "Hago que los pedidos que recibes por correo se registren en tu programa y que el almacén reciba un aviso.",
           },
           {
             id: "agentes",
-            title: "Agentes de IA",
-            lead: "Un asistente que hace trabajo, no solo responde.",
+            slug: "agentes-de-ia",
+            title: "Agentes de IA para tu equipo",
+            lead: "Creo un asistente que consulta tus programas y prepara acciones, como redactar una oferta para que la apruebes.",
           },
           {
             id: "chatbots",
-            title: "Chatbots",
-            lead: "Respuestas a tus clientes a cualquier hora.",
-            caso: { id: "apcoatings", label: "Ver el caso de APCoatings" },
+            slug: "chatbot-web",
+            title: "Chatbot con IA para tu web",
+            lead: "Instalo un chat que responde con tu catálogo y tus condiciones de envío. Si hace falta hablar con ventas, te pasa la consulta.",
           },
-          {
-            id: "documentos",
-            title: "Digitalizar documentos",
-            lead: "Del papel a datos con una foto.",
-            caso: { id: "signature-recognition", label: "Ver el caso de Signature recognition" },
-          },
-        ] as Servicio[],
+        ],
+        offer: {
+          scope: "Automatizaciones y agentes de IA",
+          price: "Desde 500\u00a0€",
+          time: "Listo en 1\u00a0semana",
+        },
+        caso: { id: "primilla", label: "Ver el agente de IA Primilla" },
       },
       {
-        title: "Tu software",
+        title: "Desarrollo a medida",
         items: [
           {
-            id: "mantener",
-            title: "Mantener y escalar tu app hecha con IA",
-            lead: "Lo que ya funciona, listo para usarse en serio.",
-          },
-          {
             id: "soluciones",
-            title: "Soluciones específicas",
-            lead: "Para lo que no encaja en ninguna caja.",
+            slug: "software-a-medida",
+            title: "Software a medida",
+            lead: "Desarrollo aplicaciones para procesos propios de tu empresa, como planificar turnos o gestionar partes de taller.",
           },
-        ] as Servicio[],
-      },
-    ],
-    pasos: [
-      {
-        id: "crm",
-        problem: "Tu información está repartida entre correos, Excel y WhatsApp",
-        service: "CRM, ERP y cuadros de mando",
-        lead: "Clientes, presupuestos y cifras en un solo sitio, al día.",
-        caso: { id: "biocultura", label: "Ver el caso de BioCultura" },
-        price: "Desde 1.500\u00a0€",
-        time: "Listo en 2–4\u00a0semanas",
-      },
-      {
-        id: "automatizaciones",
-        problem: "Pasas las tardes copiando datos de un sitio a otro",
-        service: "Automatizaciones",
-        lead: "Los pedidos, facturas y avisos pasan solos de un programa a otro.",
-        price: "Desde 500\u00a0€",
-        time: "Listo en 1\u00a0semana",
-      },
-      {
-        id: "documentos",
-        problem: "Revisas papeles a mano, uno por uno",
-        service: "Digitalizar documentos",
-        lead: "Haces una foto y el documento se convierte en datos revisados.",
-        caso: { id: "signature-recognition", label: "Ver el caso de Signature recognition" },
-        price: "Desde 1.000\u00a0€",
-        time: "Listo en 2–3\u00a0semanas",
-      },
-      {
-        id: "chatbots",
-        problem: "Tus clientes preguntan lo mismo 20 veces al día",
-        service: "Chatbot",
-        lead: "Responde a cualquier hora y te pasa a quien de verdad quiere comprar.",
-        caso: { id: "apcoatings", label: "Ver el caso de APCoatings" },
-        price: "Desde 800\u00a0€",
-        time: "Listo en 2–3\u00a0semanas",
-      },
-    ] as Paso[],
-    /** Textos de las demos de cada paso (decorativas, `aria-hidden`). */
-    demos: {
-      chat: {
-        label: "Chat de tu web",
-        question: "¿Hacéis envíos a Valencia?",
-        answer: "Sí, en 24 a 48\u00a0horas. ¿Cuántas unidades necesitas?",
-        reply: "Unas 200, para el viernes.",
-        note: "Cliente interesado: avisado a ventas",
-      },
-      email: {
-        label: "Correo entrante",
-        subject: "Pedido #1043",
-        from: "Distribuciones Llopis",
-        body: "12 cajas de la referencia A-220. Entrega el jueves.",
-        columns: ["Pedido", "Cliente", "Cajas"],
-        rows: [
-          ["#1041", "Ferrer", "4"],
-          ["#1042", "Molina", "20"],
         ],
-        newRow: ["#1043", "Llopis", "12"],
-        note: "Procesado sin copiar nada a mano",
+        caso: { id: "signature-recognition", label: "Ver cómo Jield comprueba las firmas" },
       },
-      documento: {
-        label: "Albarán de entrega",
-        box: "Recuadro",
-        signature: "Firma",
-        found: "3 recuadros detectados",
-        note: "Firmado: listo para archivar",
-      },
-      tablero: {
-        label: "Presupuestos",
-        from: "Enviado",
-        to: "Aceptado",
-        cards: [
-          ["Molina", "950\u00a0€"],
-          ["Ferrer", "2.400\u00a0€"],
-          ["Llopis", "4.100\u00a0€"],
-        ],
-        metric: "Aceptado este mes",
-        before: "18.600\u00a0€",
-        after: "21.000\u00a0€",
-      },
-    },
-    also: "También: tiendas online, agentes de IA y soluciones a medida para lo que no encaja en ninguna caja.",
+    ] as Grupo[],
     pricesNote: "Precios y plazos orientativos, sin IVA. El presupuesto final depende de tu caso.",
     destacado: {
-      title: "¿Hiciste tu app con IA y funciona… hasta que no?",
-      body: "Lovable, Bolt, Cursor o v0 te llevan al primer 80\u00a0%. Yo me encargo del resto: que sea segura, legal, que aguante más usuarios y que alguien responda cuando falle.",
-      cta: "Cuéntame qué app tienes",
+      id: "mantener",
+      title: "Mantenimiento de apps hechas con IA",
+      lead: "Reviso el código y los permisos de tu app. Me encargo de las copias de seguridad, las actualizaciones y los fallos.",
       prices: ["Revisión inicial desde 600\u00a0€, en 1\u00a0semana", "Mantenimiento desde 65\u00a0€ al mes"],
-      more: "Cómo trabajo con apps hechas con IA",
-      auditTitle: "Lo que reviso y mantengo",
-      audit: [
-        "Revisión de seguridad",
-        "Base de datos y permisos",
-        "Copias de seguridad",
-        "RGPD y normativa",
-        "Despliegue en AWS o en tus servidores",
-        "Mantenimiento mensual",
-      ],
-      result: "Lista para usarse en serio",
+      more: "Ver qué incluye",
     },
   },
   /** Página del servicio de apps hechas con IA (`/es/mantenimiento-app-hecha-con-ia/`). */
@@ -434,71 +342,43 @@ export const es = {
     },
   },
   casos: {
-    title: "Casos reales de digitalización de pymes",
-    before: "Antes",
-    now: "Ahora",
+    title: "Proyectos",
     readFull: "Leer el caso completo",
-    hideFull: "Ocultar el caso completo",
     pause: "Pausar vídeo",
     play: "Reproducir vídeo",
     items: {
+      primilla: {
+        name: "Primilla (Agente de IA)",
+        result: "Pregunta qué equipos tienen incidencias abiertas y recibe la lista por ubicación, con los permisos de tu cuenta.",
+        linkLabel: "jield.dev",
+      },
       biocultura: {
         name: "Intranet BioCultura",
-        result: "Toda la gestión del evento en un solo sitio.",
-        before:
-          "En VidaSana, las propuestas de actividades llegaban por correo y a una web anticuada. Todo el equipo compartía una cuenta y los ponentes salían duplicados.",
-        now: "Un formulario público recoge las propuestas y un panel privado sirve para revisarlas, validarlas y publicarlas, con una cuenta por persona, filtros y exportación a Excel.",
-        detail: [
-          "Las propuestas de actividades se gestionaban por correo y a través de una web anticuada en la que nadie encontraba nada: la interfaz no guiaba, y cada tarea empezaba por averiguar dónde estaba cada cosa y cómo se usaba.",
-          "Por debajo el problema era peor. Los usuarios estaban escritos en el propio código y todo el equipo compartía una única cuenta. La base de datos no exigía unicidad, así que registros como los ponentes aparecían duplicados y filtrar era imposible. Tampoco había forma de exportar a Excel.",
-          "La intranet lo reordena de arriba abajo: un formulario público para recibir las propuestas y un panel privado para revisarlas, validarlas y publicarlas, con una cuenta por persona, registros únicos, filtros que funcionan y exportación a Excel.",
-        ],
+        result: "El equipo de VidaSana recibe propuestas, asigna salas y publica el programa de cada feria desde la misma intranet.",
         videoLabel:
           "Vídeo sin sonido: una actividad pasa de la propuesta al programa de BioCultura.",
         linkLabel: "Ver el proyecto en LinkedIn",
-        /** La captura que hace de portada del vídeo. */
-        imageAlt: "Panel privado de la intranet de BioCultura: lista de propuestas de actividades con su estado (publicado, pendiente o anulado), filtros y exportación",
       },
       apcoatings: {
         name: "Chatbot APCoatings",
-        result: "Las visitas a la web se convierten en leads cualificados.",
-        before:
-          "En la web de Abad Pinturas, quien tenía una duda concreta debía buscar la respuesta entre el catálogo y unas fichas técnicas que no todo el mundo entiende.",
-        now: "El chatbot cruza el catálogo con las fichas técnicas y recomienda el producto en lenguaje llano, a cualquier hora. El equipo recibe la consulta ya encauzada.",
-        detail: [
-          "Quien entra en la web de APCoatings suele llegar con una duda muy concreta: qué producto usar para una superficie o una situación determinada. La respuesta existe, pero está repartida entre el catálogo y las fichas técnicas, y escrita en un lenguaje que no todo el mundo maneja.",
-          "El chatbot cruza el catálogo de la web con esas fichas técnicas y recomienda producto según el caso de uso, explicándolo en lenguaje llano. Funciona a cualquier hora, también cuando no hay nadie al otro lado.",
-          "Así una visita que se habría ido sin respuesta se convierte en un lead cualificado, y el equipo recibe la consulta ya encauzada.",
-        ],
+        result: "El cliente describe qué quiere pintar y recibe orientación con las fichas del catálogo, incluso fuera de horario.",
         videoLabel:
           "Vídeo sin sonido: el chatbot de APCoatings recomienda un sistema de pintura a un cliente.",
         linkLabel: "apcoatings.net",
-        /** La captura que hace de portada del vídeo. */
-        imageAlt: "Chat del asistente de AP Coatings: recomienda pintura en polvo de poliéster para aluminio en exterior y ofrece el contacto del equipo técnico",
       },
       "signature-recognition": {
         name: "Signature recognition",
-        result: "Firmas comprobadas desde una foto, sin revisión manual.",
-        before:
-          "En el gestor de permisos de Jield BV, que se usa en laboratorios, los permisos se firman a mano en papel. Saber qué firmas faltaban obligaba a revisarlos uno a uno.",
-        now: "Basta una foto del papel firmado, aunque tenga sombras o esté en ángulo: el servicio encuentra cada casilla y comprueba si está firmada. Si no puede leer una, pide otra foto.",
-        detail: [
-          "Jield BV tiene un gestor de permisos que se usa en laboratorios. Los permisos se firman a mano en papel, y saber quién ha firmado y qué firmas faltan requería revisar cada uno.",
-          "Desarrollé un servicio con FastAPI y OpenCV que añade a cada casilla de firma del PDF dos marcadores ArUco y un código DataMatrix con su identificador. Al recibir una foto del papel firmado, el servicio localiza las casillas, corrige la perspectiva de cada una y compara la tinta con el papel de alrededor para detectar si está firmada.",
-          "Así, el gestor de permisos sabe qué firmas están y cuáles faltan, sin revisión manual ni escáner. La comparación con el papel permite trabajar con sombras y fotos tomadas en ángulo, incluso desde móviles básicos. Si no se puede leer el identificador de una casilla, el servicio pide otra foto en lugar de atribuir la firma a una persona equivocada.",
-        ],
+        result: "Una foto del permiso en papel basta para detectar qué casillas siguen sin firmar.",
         videoLabel:
           "Vídeo sin sonido: el servicio detecta qué casillas de un permiso están firmadas a partir de una foto.",
         linkLabel: "jield.dev",
-        /** La captura que hace de portada del vídeo. */
-        imageAlt: "Herramienta de Signature recognition: se marcan las casillas de firma sobre un PDF antes de imprimirlo",
       },
     },
   },
   opiniones: {
     title: "Lo que dicen quienes ya trabajan conmigo",
-    /** `{rating}` y `{count}` salen de `GOOGLE_REVIEWS` (`src/lib/reviews.ts`). */
-    summary: "{rating} de 5 en Google, con {count} reseñas",
+    /** `{rating}` sale de `GOOGLE_REVIEWS` (`src/lib/reviews.ts`). */
+    summary: "{rating} estrellas en Google",
     profileLink: "Ver las reseñas en Google",
     /**
      * Las reseñas de Google, párrafo a párrafo, con las palabras exactas de
@@ -590,15 +470,10 @@ export const es = {
   },
   sobreMi: {
     portraitAlt: "Retrato de Pedro Fernández Muñoz",
-    paragraphs: [
-      "Soy Pedro, programador y desarrollador de software freelance en Alcoy (Alicante). Trabajo con pymes de toda España, en remoto o en persona, para digitalizar sus operaciones: menos trabajo manual, menos errores y herramientas que de verdad se usan.",
-      "Cuando trabajas conmigo, hablas siempre con la misma persona: quien entiende tu problema es quien lo programa. Sin comerciales de por medio, sin proyectos que pasan por cinco manos.",
-    ],
-    credentialsLabel: "Garantía técnica:",
-    credentials:
-      "Técnico Superior en Administración de Sistemas Informáticos en Red (ASIR), titulado por el CIPFP Batoi, y certificado por AWS. Desarrollo con Next.js, React, Laravel, Go, TypeScript y Node.js, con infraestructura en AWS o en tus propios servidores.",
-    /** Enlace al perfil de LinkedIn, donde están los títulos y certificados. */
-    linkedin: "Ver certificaciones en LinkedIn",
+    intro: "Programador en Alcoy. Trabajo con pymes de toda España. Siempre hablas conmigo. Soy quien te escucha y quien escribe, revisa y mantiene tu software.",
+    degree: "Técnico en administración de sistemas. ASIR CIPFP Batoi.",
+    story: "Mis abuelos trabajaban en las coneras, enrollando el hilo de las madejas en conos. La máquina iba rápido, pero ellos vigilaban cada cono. Yo hago lo mismo con el código.",
+    summary: "Charla «IA sin humo» en BioCultura Madrid 2026. Valoración {rating} en Google.",
   },
   contacto: {
     title: "Cuéntame tu caso",
@@ -619,18 +494,20 @@ export const es = {
   },
   blog: {
     /** `<h1>` del listado. */
-    title: "Artículos y charlas",
+    title: "Blog",
     /** `<title>` del listado: 60 caracteres como mucho. */
     metaTitle: "Blog: artículos y charlas · Pedro Fernández Muñoz",
     description: "Artículos y charlas de Pedro Fernández Muñoz, programador freelance en Alcoy: IA para pymes, React, Go, Docker y administración de servidores.",
-    intro: "Lo que aprendo programando y lo que cuento en charlas.",
-    /** Listado de un idioma sin artículos propios: los que están en inglés, en su propio bloque. */
-    otherLanguage: "Artículos en inglés",
+    intro: "Cómo resolví problemas de mis clientes, lo que aprendo programando y lo que cuento en charlas.",
+    /** Artículos técnicos publicados en Medium. */
+    mediumArticles: "Artículos en inglés",
     /** Listado: los artículos son los mismos que en Medium. Le sigue el enlace «Medium». */
     mediumNote: "Los artículos técnicos están escritos en inglés y son los mismos que publico en",
     /** Entrada copiada de Medium: le sigue el enlace «Medium» a la original. */
     alsoOnMedium: "Este artículo también está publicado en",
-    types: { articulo: "Artículo", charla: "Charla" },
+    cases: "Casos de éxito",
+    talks: "Charlas",
+    types: { servicio: "Servicio", caso: "Caso de éxito", articulo: "Artículo", charla: "Charla" },
     readingTime: (minutes: number) => `${minutes}\u00a0min de lectura`,
     updated: "Actualizado el",
     breadcrumb: "Ruta de navegación",

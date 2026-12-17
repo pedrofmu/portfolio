@@ -23,12 +23,13 @@ export const SITE = {
    * sitemap. Se actualiza a mano: un `new Date()` por build le enseñaría a
    * Google a ignorar el dato.
    */
-  contentUpdated: "2026-12-07",
+  contentUpdated: "2026-12-17",
 
   email: "hola@pedrofm.dev",
   phone: "+34673314676",
   linkedin:
     "https://www.linkedin.com/in/pedro-fern%C3%A1ndez-mu%C3%B1oz-4148a9287/",
+  github: "https://github.com/pedrofmu",
   medium: "https://medium.com/@pedrofm",
 
   /**
@@ -45,8 +46,8 @@ export const SITE = {
   /**
    * Zona en la que se trabaja en persona: las comarcas de alrededor de Alcoy,
    * a unos 60 km como mucho (`serviceRadius`). Es la señal local del JSON-LD
-   * para las búsquedas de la zona; el título no lleva ciudad porque se trabaja
-   * con toda España. Ciudades de más cercana a más lejana, luego comarcas y
+   * para las búsquedas de la zona.
+   * Ciudades de más cercana a más lejana, luego comarcas y
    * regiones. Cada lugar con su nombre en castellano y en valenciano: se busca
    * de las dos formas («Alcoy» y «Alcoi», «Elche» y «Elx»). Por encima de
    * todas, el país y la UE (con su nombre en el diccionario): en remoto.
@@ -102,6 +103,8 @@ export const SITE = {
   /** Idiomas de trabajo (BCP-47), declarados como atributo profesional. */
   languages: ["es", "ca", "en"],
 } as const;
+
+export const WHATSAPP_URL = `https://wa.me/${SITE.phone.slice(1)}`;
 
 /**
  * JS en línea, al principio de cada página: fuera de pedrofm.dev (los dominios

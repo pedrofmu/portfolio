@@ -1,8 +1,7 @@
 "use client";
 
+import { CheckBox, Icon } from "./Icons";
 import { m, useReducedMotion, type Variants } from "motion/react";
-
-import { BrushCheck, BrushCross, Seal } from "./ServiciosDemos";
 
 type AuditCardProps = {
   title: string;
@@ -18,7 +17,7 @@ const EASE = [0.22, 0.61, 0.21, 1] as const;
 
 /**
  * Informe de revisión: cada línea pasa del aspa en tinta apagada al visto en
- * verde, una tras otra, y cierra el sello. Es una lista real (lo que incluye
+ * óxido, una tras otra. Es una lista real (lo que incluye
  * el servicio), no decoración: solo las marcas son `aria-hidden`.
  */
 export default function AuditCard({ title, items, result, start = "inView", className = "" }: AuditCardProps) {
@@ -40,13 +39,14 @@ export default function AuditCard({ title, items, result, start = "inView", clas
 
   return (
     <m.div
+      data-theme="papel"
       initial="hidden"
       animate={now ? "shown" : undefined}
       whileInView={now ? undefined : "shown"}
       viewport={{ once: true, amount: 0.4 }}
-      className={`rounded-[6px] border border-line bg-[#FFFDF8] px-6 py-6 max-[620px]:px-5 ${className}`}
+      className={`rounded-none border border-line bg-mist px-6 py-6 max-[620px]:px-5 ${className}`}
     >
-      <p className="border-b border-line pb-3 text-[15px] font-semibold text-charcoal">{title}</p>
+      <p className="border-b border-line pb-3 text-[15px] font-semibold text-ink">{title}</p>
       <ul role="list" className="m-0 list-none p-0">
         {items.map((item, i) => (
           <li
@@ -54,11 +54,11 @@ export default function AuditCard({ title, items, result, start = "inView", clas
             className="flex items-center gap-3.5 border-b border-line py-3 text-[16px] leading-[1.4] text-ink last:border-b-0"
           >
             <span aria-hidden="true" className="relative grid h-5 w-5 shrink-0 place-items-center">
-              <m.span variants={cross(i)} className="absolute inset-0 grid place-items-center text-[#7B766B]/70">
-                <BrushCross size={15} />
+              <m.span variants={cross(i)} className="absolute inset-0 grid place-items-center text-muted/70">
+                <Icon name="cross" size={15} />
               </m.span>
               <m.span variants={check(i)} className="absolute inset-0 grid place-items-center text-brand">
-                <BrushCheck size={18} />
+                <Icon name="check" size={18} />
               </m.span>
             </span>
             {item}
@@ -67,9 +67,9 @@ export default function AuditCard({ title, items, result, start = "inView", clas
       </ul>
       <m.p
         variants={done}
-        className="mt-3 flex items-center gap-3 border-t border-line pt-4 text-[16px] font-semibold text-brand-dark"
+        className="mt-3 flex items-center gap-3 border-t border-line pt-4 text-[16px] font-semibold text-ink"
       >
-        <Seal />
+        <CheckBox />
         {result}
       </m.p>
     </m.div>

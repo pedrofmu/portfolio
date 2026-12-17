@@ -1,13 +1,14 @@
 "use client";
 
+import { Icon } from "../Icons";
 import { m, useReducedMotion, type Variants } from "motion/react";
 
 import type { Dictionary } from "../../i18n";
-import { BrushCheck, DemoLabel, Note, SHEET, useFade } from "../ServiciosDemos";
+import { DemoLabel, Note, SHEET, useFade } from "../ServiciosDemos";
 
 /**
  * Demos del proceso de la página de apps hechas con IA, en el mismo lenguaje
- * que las de Servicios: interfaz real simplificada, papel y tinta, verde solo
+ * que las de Servicios: interfaz real simplificada, papel y tinta, óxido solo
  * para lo resuelto. Sin rojo: lo urgente va en tinta oscura.
  */
 
@@ -21,8 +22,8 @@ function RevisionDemo({ t }: { t: Demos["revision"] }) {
     i === t.rows.length - 1
       ? "border-brand/40 text-brand"
       : i < 2
-        ? "border-charcoal/50 text-charcoal"
-        : "border-[#CBC4B4] text-muted";
+        ? "border-ink/50 text-ink"
+        : "border-line text-muted";
 
   return (
     <div>
@@ -35,7 +36,7 @@ function RevisionDemo({ t }: { t: Demos["revision"] }) {
             className="flex items-center justify-between gap-4 border-b border-line py-3 last:border-b-0"
           >
             <span className="text-[14.5px] leading-[1.4] text-ink">{finding}</span>
-            <span className={`shrink-0 rounded-[4px] border px-2 py-0.5 text-[12.5px] font-semibold ${tone(i)}`}>
+            <span className={`shrink-0 rounded-none border px-2 py-0.5 text-[13px] font-semibold ${tone(i)}`}>
               {level}
             </span>
           </m.div>
@@ -49,7 +50,7 @@ function RevisionDemo({ t }: { t: Demos["revision"] }) {
 function UrgenteDemo({ t }: { t: Demos["urgente"] }) {
   const fade = useFade();
   const reduce = useReducedMotion();
-  const grid = "grid grid-cols-[4rem_1fr_auto] items-center gap-x-4";
+  const grid = "grid grid-cols-[4rem_1fr_auto] items-center gap-x-2 sm:gap-x-4";
   // Las filas de otros clientes se apagan y se tachan: Luis ya no las ve.
   const dim: Variants = {
     hidden: { opacity: 1 },
@@ -74,7 +75,7 @@ function UrgenteDemo({ t }: { t: Demos["urgente"] }) {
           <span>{t.own[0]}</span>
           <span>{t.own[1]}</span>
           <span className="text-brand">
-            <BrushCheck size={14} />
+            <Icon name="check" size={14} />
           </span>
         </div>
         {t.others.map(([order, name], i) => (
@@ -84,10 +85,10 @@ function UrgenteDemo({ t }: { t: Demos["urgente"] }) {
               <span>{name}</span>
               <m.span
                 variants={strike(i)}
-                className="absolute top-1/2 left-0 h-[1.5px] w-full origin-left bg-[#26312C]/70"
+                className="absolute top-1/2 left-0 h-[1.5px] w-full origin-left bg-ink/70"
               />
             </m.span>
-            <m.span variants={fade(1.6 + i * 0.2, { y: 4 })} className="text-[12.5px] font-semibold text-charcoal">
+            <m.span variants={fade(1.6 + i * 0.2, { y: 4 })} className="text-[13px] font-semibold text-ink">
               {t.blocked}
             </m.span>
           </div>
@@ -111,7 +112,7 @@ function DespliegueDemo({ t }: { t: Demos["despliegue"] }) {
             className="flex items-center gap-3 border-b border-line py-3 text-[14.5px] text-ink last:border-b-0"
           >
             <m.span variants={fade(0.55 + i * 0.5, { scale: 0.6 })} className="text-brand">
-              <BrushCheck size={15} />
+              <Icon name="check" size={15} />
             </m.span>
             {step}
           </m.li>
@@ -127,7 +128,7 @@ function MantenimientoDemo({ t }: { t: Demos["mantenimiento"] }) {
   return (
     <div>
       <DemoLabel>{t.label}</DemoLabel>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid gap-3 min-[380px]:grid-cols-2">
         {t.metrics.map(([name, value], i) => (
           <m.div key={name} variants={fade(0.2 + i * 0.3)} className={`${SHEET} px-4 py-3.5`}>
             <p className="text-[13px] text-muted">{name}</p>

@@ -21,7 +21,7 @@ export default function Breadcrumbs({ items, label }: { items: Crumb[]; label: s
 
   return (
     <nav aria-label={label} className="print:hidden">
-      <ol className="m-0 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0 text-[14px] font-semibold text-[#5E6B64]">
+      <ol className="m-0 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0 text-[14px] font-semibold text-muted">
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (
@@ -34,7 +34,7 @@ export default function Breadcrumbs({ items, label }: { items: Crumb[]; label: s
                 <>
                   <a
                     href={item.href}
-                    className="inline-flex min-h-11 items-center text-[#5E6B64] no-underline transition-colors duration-200 hover:text-brand"
+                    className="inline-flex min-h-11 items-center text-muted no-underline accent-link"
                   >
                     {item.name}
                   </a>

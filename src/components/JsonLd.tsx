@@ -1,7 +1,8 @@
 import { SITE } from "../lib/site";
 import { GOOGLE_REVIEWS } from "../lib/reviews";
-import { BUSINESS_ID, HOME_URL, PERSON_ID, WEBSITE_ID } from "../lib/jsonLd";
+import { BUSINESS_ID, HOME_URL, PERSON_ID, WEBSITE_ID, personRef, publisherRef } from "../lib/jsonLd";
 import { localePath, type Locale } from "../i18n/config";
+import { postPath } from "../lib/blogRoutes";
 import { appIaPath } from "../lib/appIa";
 import { getDictionary, type Dictionary } from "../i18n";
 
@@ -82,6 +83,7 @@ function buildGraph(lang: Locale, t: Dictionary) {
         url: HOME_URL,
         email: SITE.email,
         telephone: SITE.phone,
+        logo: publisherRef.logo,
         image: `${SITE.url}/opengraph-image.png`,
         description: t.meta.description,
         // El posicionamiento, tal cual lo dice el titular de la home.
@@ -120,7 +122,9 @@ function buildGraph(lang: Locale, t: Dictionary) {
           "@type": "OfferCatalog",
           name: jsonLd.catalogName,
           // Los mismos servicios que la sección: nombre y lo que aporta.
-          itemListElement: t.servicios.groups.flatMap((group) => group.items).map((service) => ({
+          itemListElement: [...t.servicios.groups.flatMap((group) =>
+            group.items.map((service) => ({ ...service, url: SITE.url + postPath({ lang, slug: service.slug }) })),
+          ), { ...t.servicios.destacado, url: SITE.url + appIaPath(lang) }].map((service) => ({
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
@@ -128,8 +132,8 @@ function buildGraph(lang: Locale, t: Dictionary) {
               serviceType: jsonLd.serviceType,
               name: service.title,
               description: service.lead,
-              // El servicio con página propia la enlaza: refuerza esa URL.
-              ...(service.id === "mantener" ? { url: `${SITE.url}${appIaPath(lang)}` } : {}),
+              "@id": `${service.url}#service`,
+              url: service.url,
               provider: { "@id": businessId },
               areaServed,
             },
@@ -137,18 +141,15 @@ function buildGraph(lang: Locale, t: Dictionary) {
         },
       },
       {
-        "@type": "Person",
-        "@id": personId,
-        name: SITE.legalName,
+        ...personRef,
         // Mucha gente busca solo con el primer apellido.
         alternateName: "Pedro Fernández",
         givenName: SITE.givenName,
         familyName: SITE.familyName,
-        url: HOME_URL,
         mainEntityOfPage: { "@id": webpageId },
         email: SITE.email,
         telephone: SITE.phone,
-        image: `${SITE.url}/assets/pedro-fernandez.webp`,
+        image: `${SITE.url}/marca/pedro.webp`,
         jobTitle: jsonLd.jobTitle,
         description: jsonLd.personDescription,
         knowsLanguage: SITE.languages,
@@ -188,7 +189,6 @@ function buildGraph(lang: Locale, t: Dictionary) {
             addressCountry: SITE.address.country,
           },
         },
-        sameAs: [SITE.linkedin, SITE.medium],
         worksFor: { "@id": businessId },
       },
       {

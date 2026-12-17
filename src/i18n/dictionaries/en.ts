@@ -34,181 +34,105 @@ export const en: Dictionary = {
   hero: {
     title: { start: "Software certified", highlight: "by people", end: "" },
     lead: "Custom tools at more competitive prices thanks to AI, with someone who answers for them: quality, compliance, backups and maintenance. Remotely from Spain, on European time.",
+    clients: "They trust me",
     primary: "Tell me about your project",
     demoLabel: "Demos of recent projects",
     seeProjects: "See projects",
     demoPick: "Choose a demo",
   },
+  alcoy: {
+    title: "Alcoy has seen this change before",
+    lead: "When machines arrived in the factories of my hometown, Alcoy, production became faster and cheaper. Someone still had to check each piece and take responsibility for it.",
+    body: "Software works much the same way. AI writes part of the code, which brings down the cost of your project. I review and test every release, take responsibility for it under our contract and maintain it over time. You always deal directly with me.",
+  },
   servicios: {
     title: "Services",
-    intro: "I start with your problem, not with the technology.",
+    intro: "I build software for small businesses and connect it to the tools you already use. Each service links to a guide to how I work.",
     groups: [
       {
-        title: "Running your business",
+        title: "Business management",
         items: [
           {
             id: "crm",
-            title: "CRM",
-            lead: "Clients and quotes in one place.",
+            slug: "custom-crm",
+            title: "CRM for customers and quotes",
+            lead: "I put each customer’s quotes, last conversation and next call date together in one record.",
           },
           {
             id: "erp",
-            title: "ERP",
-            lead: "Orders, stock and invoices, connected.",
-          },
-          {
-            id: "tienda",
-            title: "Online shops",
-            lead: "Sell online without doubling the work.",
+            slug: "erp-for-small-businesses",
+            title: "ERP for orders and stock",
+            lead: "I connect sales, stock and invoicing so you can track an order from stock reservation to payment.",
           },
           {
             id: "cuadros",
-            title: "Dashboards",
-            lead: "All your information in one panel, always current.",
-            caso: { id: "biocultura", label: "See the BioCultura case study" },
+            slug: "business-dashboards",
+            title: "Business dashboards",
+            lead: "I bring sales, margins and outstanding orders into one dashboard. You can trace each figure back to individual orders.",
+          },
+          {
+            id: "tienda",
+            slug: "online-shop",
+            title: "Online shops",
+            lead: "I build your shop or connect your existing one to your warehouse so each sale updates stock.",
           },
         ],
+        offer: {
+          scope: "CRM, ERP and dashboards",
+          price: "From €1,500",
+          time: "Ready in 2–4 weeks",
+        },
+        caso: { id: "biocultura", label: "See the BioCultura case study" },
       },
       {
-        title: "Automation and AI",
+        title: "AI and automation",
         items: [
           {
             id: "automatizaciones",
-            title: "Automations",
-            lead: "Repetitive tasks that run themselves.",
+            slug: "order-automation",
+            title: "Task automation",
+            lead: "I set up your software to record orders from incoming emails and notify the warehouse.",
           },
           {
             id: "agentes",
-            title: "AI agents",
-            lead: "An assistant that does work, not just answers.",
+            slug: "ai-agents",
+            title: "AI agents for your team",
+            lead: "I build an assistant that looks up information in your systems and prepares work for approval, such as a draft quote.",
           },
           {
             id: "chatbots",
-            title: "Chatbots",
-            lead: "Answers for your customers at any hour.",
-            caso: { id: "apcoatings", label: "See the APCoatings case study" },
-          },
-          {
-            id: "documentos",
-            title: "Document digitisation",
-            lead: "From paper to data with a photo.",
-            caso: { id: "signature-recognition", label: "See the Signature recognition case study" },
+            slug: "website-chatbot",
+            title: "AI chatbot for your website",
+            lead: "I build a chat that answers questions using your catalogue and delivery terms. It passes enquiries to sales when a customer needs help.",
           },
         ],
+        offer: {
+          scope: "Automation and AI agents",
+          price: "From €500",
+          time: "Ready in 1 week",
+        },
+        caso: { id: "primilla", label: "See the Primilla AI agent" },
       },
       {
-        title: "Your software",
+        title: "Bespoke development",
         items: [
           {
-            id: "mantener",
-            title: "Maintaining and scaling your AI-built app",
-            lead: "What already works, ready for real use.",
-          },
-          {
             id: "soluciones",
-            title: "Bespoke solutions",
-            lead: "For problems that don’t fit any box.",
+            slug: "bespoke-software",
+            title: "Bespoke software",
+            lead: "I build applications around the way you work, from shift planning to workshop job sheets.",
           },
         ],
+        caso: { id: "signature-recognition", label: "See how Jield checks signatures" },
       },
     ],
-    pasos: [
-      {
-        id: "crm",
-        problem: "Your information is scattered across emails, Excel and WhatsApp",
-        service: "CRM, ERP and dashboards",
-        lead: "Customers, quotes and figures in one place, always up to date.",
-        caso: { id: "biocultura", label: "See the BioCultura case study" },
-        price: "From €1,500",
-        time: "Ready in 2–4 weeks",
-      },
-      {
-        id: "automatizaciones",
-        problem: "You spend your afternoons copying data from one place to another",
-        service: "Automations",
-        lead: "Orders, invoices and alerts move from one program to the next on their own.",
-        price: "From €500",
-        time: "Ready in 1 week",
-      },
-      {
-        id: "documentos",
-        problem: "You check paperwork by hand, one sheet at a time",
-        service: "Document digitisation",
-        lead: "Take a photo and the document becomes checked data.",
-        caso: { id: "signature-recognition", label: "See the Signature recognition case study" },
-        price: "From €1,000",
-        time: "Ready in 2–3 weeks",
-      },
-      {
-        id: "chatbots",
-        problem: "Your customers ask the same question 20 times a day",
-        service: "Chatbot",
-        lead: "It answers at any hour and passes you the people who really want to buy.",
-        caso: { id: "apcoatings", label: "See the APCoatings case study" },
-        price: "From €800",
-        time: "Ready in 2–3 weeks",
-      },
-    ],
-    demos: {
-      chat: {
-        label: "Chat on your website",
-        question: "Do you deliver to Valencia?",
-        answer: "Yes, within 24 to 48\u00a0hours. How many units do you need?",
-        reply: "About 200, by Friday.",
-        note: "Interested customer: sales notified",
-      },
-      email: {
-        label: "Incoming email",
-        subject: "Order #1043",
-        from: "Llopis Distribution",
-        body: "12 boxes of item A-220. Delivery on Thursday.",
-        columns: ["Order", "Customer", "Boxes"],
-        rows: [
-          ["#1041", "Ferrer", "4"],
-          ["#1042", "Molina", "20"],
-        ],
-        newRow: ["#1043", "Llopis", "12"],
-        note: "Processed without copying anything by hand",
-      },
-      documento: {
-        label: "Delivery note",
-        box: "Box",
-        signature: "Signature",
-        found: "3 boxes detected",
-        note: "Signed: ready to file",
-      },
-      tablero: {
-        label: "Quotes",
-        from: "Sent",
-        to: "Accepted",
-        cards: [
-          ["Molina", "€950"],
-          ["Ferrer", "€2,400"],
-          ["Llopis", "€4,100"],
-        ],
-        metric: "Accepted this month",
-        before: "€18,600",
-        after: "€21,000",
-      },
-    },
-    also: "Also: online shops, AI agents and bespoke solutions for whatever doesn’t fit in a box.",
     pricesNote: "Guide prices and timescales, excluding VAT. The final quote depends on your project.",
     destacado: {
-      title: "Built your app with AI, and it works… until it doesn’t?",
-      body: "Lovable, Bolt, Cursor or v0 get you the first 80%. I take care of the rest: making it secure and compliant, able to handle more users, with someone who answers when it breaks.",
-      cta: "Tell me about your app",
+      id: "mantener",
+      title: "Maintenance for AI-built apps",
+      lead: "I review your app’s code and permissions, then look after backups, updates and bug fixes.",
       prices: ["Initial review from €600, in 1 week", "Maintenance from €65 a month"],
-      more: "How I work with AI-built apps",
-      auditTitle: "What I check and maintain",
-      audit: [
-        "Security review",
-        "Database and permissions",
-        "Backups",
-        "GDPR and compliance",
-        "Deployment on AWS or your own servers",
-        "Monthly maintenance",
-      ],
-      result: "Ready for real use",
+      more: "See what’s included",
     },
   },
   appIa: {
@@ -397,68 +321,40 @@ export const en: Dictionary = {
     },
   },
   casos: {
-    title: "Real digitalisation projects for small businesses",
-    before: "Before",
-    now: "Now",
+    title: "Projects",
     readFull: "Read the full case study",
-    hideFull: "Hide the full case study",
     pause: "Pause video",
     play: "Play video",
     items: {
+      primilla: {
+        name: "Primilla (AI Agent)",
+        result: "Ask which machines have open issues and get a list grouped by location, using your own account permissions.",
+        linkLabel: "jield.dev",
+      },
       biocultura: {
         name: "BioCultura intranet",
-        result: "All event management in one place.",
-        before:
-          "At VidaSana, which runs the BioCultura fairs in Spain, activity proposals arrived by email and through an outdated website. The whole team shared one account, and speakers showed up twice.",
-        now: "A public form collects the proposals and a private dashboard is used to review, approve and publish them, with one account per person, filters and export to Excel.",
-        detail: [
-          "Activity proposals were handled by email and through an outdated website where nobody could find anything: the interface gave no guidance, and every task began with working out where things were and how they worked.",
-          "Underneath, the problem was worse. Users were hard-coded and the whole team shared a single account. The database didn’t enforce uniqueness, so records such as speakers appeared twice and filtering was impossible. There was no way to export to Excel either.",
-          "The intranet reorganises it from top to bottom: a public form to receive proposals and a private dashboard to review, approve and publish them, with one account per person, unique records, filters that work and export to Excel.",
-        ],
+        result: "VidaSana staff collect proposals, allocate rooms and publish each fair’s programme from one intranet.",
         videoLabel: "Silent video: an activity goes from proposal to the BioCultura programme.",
         linkLabel: "See the project on LinkedIn",
-        /** La captura que hace de portada del vídeo. */
-        imageAlt: "BioCultura intranet private panel: a list of activity proposals with their status (published, pending or cancelled), filters and export",
       },
       apcoatings: {
         name: "APCoatings chatbot",
-        result: "Website visits turn into qualified leads.",
-        before:
-          "On the website of Abad Pinturas, a Spanish paint company, anyone with a specific question had to hunt for the answer in the catalogue and in technical data sheets not everyone understands.",
-        now: "The chatbot cross-references the catalogue with the data sheets and recommends the right product in plain language, at any hour. The team receives the enquiry already narrowed down.",
-        detail: [
-          "People who visit the APCoatings website usually arrive with a very specific question: which product to use for a given surface or situation. The answer exists, but it is spread across the catalogue and the technical data sheets, and written in language not everyone is comfortable with.",
-          "The chatbot cross-references the website’s catalogue with those data sheets and recommends products for each use case, explaining them in plain language. It works at any hour, including when nobody is on the other end.",
-          "So a visit that would have left without an answer becomes a qualified lead, and the team receives the enquiry already narrowed down.",
-        ],
+        result: "Customers describe what they need to paint and get guidance from the product sheets, even after hours.",
         videoLabel: "Silent video: the APCoatings chatbot recommends a paint system to a customer.",
         linkLabel: "apcoatings.net",
-        /** La captura que hace de portada del vídeo. */
-        imageAlt: "AP Coatings assistant chat: it recommends polyester powder coating for outdoor aluminium and offers the technical team’s contact details",
       },
       "signature-recognition": {
         name: "Signature recognition",
-        result: "Signatures checked from a photo, with no manual review.",
-        before:
-          "In Jield BV’s permit manager, used in laboratories, permits are signed by hand on paper. Finding out which signatures were missing meant checking them one by one.",
-        now: "A photo of the signed paper is enough, even with shadows or taken at an angle: the service finds each box and checks whether it is signed. If it can’t read one, it asks for another photo.",
-        detail: [
-          "Jield BV has a permit manager used in laboratories. Permits are signed by hand on paper, and knowing who had signed and which signatures were missing meant reviewing each one.",
-          "I built a service with FastAPI and OpenCV that adds two ArUco markers and a DataMatrix code with its identifier to every signature box in the PDF. When it receives a photo of the signed paper, the service locates the boxes, corrects the perspective of each one and compares the ink with the surrounding paper to detect whether it is signed.",
-          "As a result, the permit manager knows which signatures are there and which are missing, without manual review or a scanner. Comparing against the paper means it copes with shadows and photos taken at an angle, even from basic phones. If a box’s identifier can’t be read, the service asks for another photo rather than attributing the signature to the wrong person.",
-        ],
+        result: "A photo of a paper permit shows which signature boxes are still blank.",
         videoLabel:
           "Silent video: the service detects which boxes on a permit are signed from a photo.",
         linkLabel: "jield.dev",
-        /** La captura que hace de portada del vídeo. */
-        imageAlt: "Signature recognition tool: signature boxes are marked on a PDF before it is printed",
       },
     },
   },
   opiniones: {
     title: "What clients say",
-    summary: "{rating} out of 5 on Google, from {count} reviews",
+    summary: "{rating} stars on Google",
     profileLink: "Read the reviews on Google",
     reviews: {
       antonio: [
@@ -543,16 +439,10 @@ export const en: Dictionary = {
   },
   sobreMi: {
     portraitAlt: "Portrait of Pedro Fernández Muñoz",
-    paragraphs: [
-      "I’m Pedro, a freelance software developer based in Alcoy, Spain. I work remotely with companies across Europe, and in person with businesses in Spain, to digitalise their operations: less manual work, fewer errors and tools people actually use.",
-      "When you work with me, you always talk to the same person: whoever understands your problem is the one who builds the solution. No salespeople in between, no projects passed through five pairs of hands.",
-      "I work in English, Spanish and Valencian, on Central European Time and under EU data protection law (GDPR).",
-    ],
-    credentialsLabel: "Credentials:",
-    credentials:
-      "Higher Technician in Network Computer Systems Administration (ASIR), qualified at CIPFP Batoi, and AWS certified. I build with Next.js, React, Laravel, Go, TypeScript and Node.js, with infrastructure on AWS or on your own servers.",
-    /** Enlace al perfil de LinkedIn, donde están los títulos y certificados. */
-    linkedin: "See my certifications on LinkedIn",
+    intro: "I’m a software developer in Alcoy, Spain. I work with small businesses across Europe. You talk directly to me, the person who listens to you and writes, reviews and maintains your software.",
+    degree: "Network administration, CIPFP Batoi",
+    story: "My grandparents ran winding machines that wound yarn from skeins onto cones. The machines ran fast, but my grandparents checked every cone. I do the same with code.",
+    summary: "I gave a talk on AI without the hype at BioCultura Madrid 2026. Rated {rating} on Google.",
   },
   contacto: {
     title: "Tell me about your project",
@@ -572,18 +462,20 @@ export const en: Dictionary = {
   },
   blog: {
     /** `<h1>` del listado. */
-    title: "Articles and talks",
+    title: "Blog",
     /** `<title>` del listado: 60 caracteres como mucho. */
     metaTitle: "Blog: articles and talks · Pedro Fernández Muñoz",
     description: "Articles and talks by Pedro Fernández Muñoz, a freelance developer in Alcoy, Spain: AI for small businesses, React, Go, Docker and server administration.",
-    intro: "What I learn while building software, and what I share in talks.",
-    /** Listado de un idioma sin artículos propios: los que están en inglés, en su propio bloque. */
-    otherLanguage: "Articles in English",
+    intro: "How I solved problems for clients, what I learn while building software and what I share in talks.",
+    /** Artículos técnicos publicados en Medium. */
+    mediumArticles: "Technical articles",
     /** Listado: los artículos son los mismos que en Medium. Le sigue el enlace «Medium». */
-    mediumNote: "These are the same articles I publish on",
+    mediumNote: "I also publish my technical articles on",
     /** Entrada copiada de Medium: le sigue el enlace «Medium» a la original. */
     alsoOnMedium: "This article is also published on",
-    types: { articulo: "Article", charla: "Talk" },
+    cases: "Case studies",
+    talks: "Talks",
+    types: { servicio: "Service", caso: "Case study", articulo: "Article", charla: "Talk" },
     readingTime: (minutes: number) => `${minutes}\u00a0min read`,
     updated: "Updated on",
     breadcrumb: "Breadcrumb",

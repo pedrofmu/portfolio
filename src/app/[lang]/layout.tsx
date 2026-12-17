@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import MotionProvider from "../../components/MotionProvider";
-import { fontVariables } from "../fonts";
 import { LOCALES, hasLocale } from "../../i18n/config";
 import { getDictionary } from "../../i18n";
 import { localeMetadata } from "../../i18n/metadata";
@@ -29,14 +28,15 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   const t = getDictionary(lang);
 
   return (
-    <html lang={lang} className={fontVariables}>
+    <html lang={lang} data-theme="papel">
       <head>
+        <link rel="stylesheet" href="https://cdn.onlyfonts.ai/css2?family=Big+Shoulders+Display:wght@700;800&family=Redaction:ital,wght@0,400;0,700;1,400&display=swap" />
         <script dangerouslySetInnerHTML={{ __html: NOINDEX_OTHER_HOSTS_JS }} />
       </head>
       <body>
         <a
           href="#contenido"
-          className="sr-only z-[100] rounded-[10px] bg-brand font-semibold text-cream no-underline focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3 hover:text-cream"
+          className="sr-only z-[100] rounded-none bg-brand font-semibold text-paper no-underline focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3 hover:text-paper"
         >
           {t.skipLink}
         </a>

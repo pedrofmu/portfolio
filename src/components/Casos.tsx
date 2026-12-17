@@ -1,408 +1,61 @@
-"use client";
-
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
-import Image, { type StaticImageData } from "next/image";
 import { VIDEO_LOCALE, type Locale } from "../i18n/config";
 import type { Dictionary } from "../i18n";
-import Reveal from "./Reveal";
-import { InkLabel, Section, SectionHeading, containerClass } from "./ui";
-import casoApcoatings from "../../public/assets/caso-apcoatings.webp";
-import casoBiocultura from "../../public/assets/caso-intranet-biocultura.webp";
-import casoSignatureRecognition from "../../public/assets/caso-signature-recognition.webp";
+import ProjectDemo from "./ProjectDemo";
+import { postPath } from "../lib/blogRoutes";
+import { ExternalArrow, Section } from "./ui";
 
-/** Identificador estable de cada caso: sostiene el ancla `#caso-<id>`. */
-export type CasoId = "biocultura" | "apcoatings" | "signature-recognition";
+export type CasoId = keyof typeof projects;
 
-/** Ancla que lleva a la sección Casos con ese caso abierto. */
-export const casoHref = (id: CasoId) => `#caso-${id}`;
-
-/** Por debajo, una sola columna: la lámina va dentro del caso abierto. */
-const UNA_COLUMNA = "(width < 900px)";
-const REDUCIR_MOVIMIENTO = "(prefers-reduced-motion: reduce)";
-
-const suscribirReducir = (onChange: () => void) => {
-  const query = window.matchMedia(REDUCIR_MOVIMIENTO);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-};
-
-/** Como `useReducedMotion`, pero hidrata con `false`, igual que el HTML del
- * servidor, y se corrige justo después: de ello depende el texto del botón. */
-export function useReducirMovimiento() {
-  return useSyncExternalStore(
-    suscribirReducir,
-    () => window.matchMedia(REDUCIR_MOVIMIENTO).matches,
-    () => false,
-  );
-}
-
-/** Lo que no cambia con el idioma; los textos están en el diccionario (`casos.items`). */
-type Caso = {
-  id: CasoId;
-  /** Portada: se ve mientras el vídeo no se reproduce. */
-  image: StaticImageData;
-  /** La captura es apaisada y la lámina cuadrada: recorte o captura entera sobre su fondo. */
-  imageFit?: "cover" | "contain";
-  imagePosition?: string;
-  imageBackground?: string;
-  rotation: number;
-  linkHref: string;
-};
-
-type Textos = Dictionary["casos"];
-
-const casos: Caso[] = [
-  {
-    id: "biocultura",
-    image: casoBiocultura,
-    imagePosition: "left top",
-    rotation: -1,
-    linkHref:
-      "https://www.linkedin.com/posts/pedro-fern%C3%A1ndez-mu%C3%B1oz-4148a9287_saas-intranet-gestiaejndeeventos-ugcPost-7480987992707284992-JmTG/",
+const projects = {
+  primilla: { href: "https://jield.dev", cover: "primilla" },
+  biocultura: {
+    href: "https://www.linkedin.com/posts/pedro-fern%C3%A1ndez-mu%C3%B1oz-4148a9287_saas-intranet-gestiaejndeeventos-ugcPost-7480987992707284992-JmTG/",
+    cover: "intranet_biocultura",
   },
-  {
-    id: "apcoatings",
-    image: casoApcoatings,
-    imageFit: "contain",
-    imageBackground: "#171D2A",
-    rotation: 0.8,
-    linkHref: "https://apcoatings.net",
-  },
-  {
-    id: "signature-recognition",
-    image: casoSignatureRecognition,
-    imagePosition: "left top",
-    rotation: -0.6,
-    linkHref: "https://jield.dev",
-  },
-];
-
-/**
- * Demo sin sonido, cuadrada, en `public/assets/casos/`. Hay una por idioma de
- * grabación (`<id>-es.mp4`, `<id>-en.mp4`) porque los rótulos van en el vídeo.
- */
-export const videoSrc = (id: CasoId, lang: Locale) =>
-  `/assets/casos/${id}-${VIDEO_LOCALE[lang]}.mp4`;
-
-/** Primer rótulo de la demo (`<id>-<idioma>-portada.webp`, ~10–50 kB): la
- * portada del hero, que no puede cargar las capturas grandes de Casos. */
-export const videoPoster = (id: CasoId, lang: Locale) =>
-  `/assets/casos/${id}-${VIDEO_LOCALE[lang]}-portada.webp`;
-
-/** Icono a pincel del botón del vídeo: dos trazos (pausar) o un triángulo (reproducir). */
-export function PlayPauseIcon({ playing }: { playing: boolean }) {
-  return (
-    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      {playing ? (
-        <path
-          d="M6.6 4.4c.3 3.8.2 7.4-.2 11.1M13.5 4.1c.3 3.9.3 7.7-.1 11.5"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-      ) : (
-        <path
-          d="M6.2 4.2c3.3 1.6 6.3 3.6 8.6 5.9-2.4 2.1-5.3 3.9-8.4 5.6-.4-3.8-.5-7.6-.2-11.5Z"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      )}
-    </svg>
-  );
-}
-
-function Chevron({ className = "" }: { className?: string }) {
-  return (
-    <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true" className={className}>
-      <path
-        d="m4 7.5 6 6 6-6"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-/**
- * Demo del caso como una lámina de papel. Solo se reproduce la del caso
- * abierto y mientras está en pantalla; parada, se ve la captura de portada.
- */
-type CasoVideoProps = {
-  caso: Caso;
-  src: string;
-  label: string;
-  /** Qué se ve en la captura que hace de portada. */
-  imageAlt: string;
-  t: Pick<Textos, "pause" | "play">;
-  activo: boolean;
+  apcoatings: { href: "https://apcoatings.net", cover: "apcoatings" },
+  "signature-recognition": { href: "https://jield.dev", cover: "signature-recognition" },
 };
 
-function CasoVideo({ caso, src, label, imageAlt, t, activo }: CasoVideoProps) {
-  const reduce = useReducirMovimiento();
-  const figureRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  /** Lo que ha pedido el visitante; en `auto` decide «reducir movimiento». */
-  const [eleccion, setEleccion] = useState<"auto" | "pausa" | "play">("auto");
-  const [reproduciendo, setReproduciendo] = useState(false);
-  const quiere = eleccion === "play" || (eleccion === "auto" && !reduce);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    const figure = figureRef.current;
-    if (!video || !figure) return;
-    if (!activo || !quiere) {
-      video.pause();
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) {
-          video.pause();
-          return;
-        }
-        video.play().catch((error: DOMException) => {
-          // El navegador no deja reproducir sin un gesto (p. ej. ahorro de
-          // batería en iOS): se queda la portada con el botón de reproducir.
-          if (error.name === "NotAllowedError") setEleccion("pausa");
-        });
-      },
-      { threshold: 0.4 },
-    );
-    observer.observe(figure);
-    return () => {
-      observer.disconnect();
-      video.pause();
-    };
-  }, [activo, quiere]);
-
-  const alternar = () => {
-    if (quiere) {
-      setEleccion("pausa");
-      return;
-    }
-    setEleccion("play");
-    // Dentro del gesto del visitante, que es cuando iOS deja empezar.
-    videoRef.current?.play().catch(() => {});
-  };
-
-  return (
-    <figure
-      ref={figureRef}
-      className="m-0 mb-7 w-full max-w-[520px] max-[900px]:order-first min-[900px]:absolute min-[900px]:top-0 min-[900px]:right-0 min-[900px]:mb-0 min-[900px]:w-[47%] min-[900px]:max-w-none"
-    >
-      <div
-        style={
-          { "--rot": `${caso.rotation}deg`, backgroundColor: caso.imageBackground } as CSSProperties
-        }
-        className="animate-print-in relative aspect-square rotate-[var(--rot)] overflow-hidden rounded-[6px] border-[6px] border-[#FFFDF8] bg-green-wash shadow-[0_0_0_1px_#D6CFBF,0_30px_44px_-28px_rgba(31,42,38,0.55)]"
-      >
-        <video
-          ref={videoRef}
-          src={src}
-          muted
-          loop
-          playsInline
-          preload="none"
-          disablePictureInPicture
-          aria-label={label}
-          onPlaying={() => setReproduciendo(true)}
-          onPause={() => setReproduciendo(false)}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <Image
-          src={caso.image}
-          alt={imageAlt}
-          fill
-          sizes="(width < 900px) min(100vw, 520px), 510px"
-          style={{ objectFit: caso.imageFit ?? "cover", objectPosition: caso.imagePosition }}
-          className={`transition-opacity duration-300 ${reproduciendo ? "opacity-0" : ""}`}
-        />
-      </div>
-      <button
-        type="button"
-        onClick={alternar}
-        className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-[14.5px] font-semibold text-ink-soft transition-colors duration-200 hover:text-green"
-      >
-        <PlayPauseIcon playing={quiere} />
-        {quiere ? t.pause : t.play}
-      </button>
-    </figure>
-  );
-}
-
-type CasosProps = {
-  lang: Locale;
-  t: Textos;
-  /** «(se abre en una pestaña nueva)» para los enlaces externos. */
-  newTab: string;
-};
-
-export default function Casos({ lang, t, newTab }: CasosProps) {
-  /** Siempre hay un caso abierto: en escritorio su lámina llena la columna derecha. */
-  const [activo, setActivo] = useState<CasoId>(casos[0].id);
-  const [completo, setCompleto] = useState<CasoId | null>(null);
-
-  // Anclas `#caso-<id>` (las usa el hero): el hash no apunta a ningún elemento,
-  // así que el navegador no salta y abrimos el caso y hacemos scroll nosotros.
-  useEffect(() => {
-    const irAlCaso = () => {
-      const id = window.location.hash.match(/^#caso-(.+)$/)?.[1];
-      const caso = casos.find((caso) => caso.id === id);
-      if (!caso) return;
-      setActivo(caso.id);
-      // En una columna el caso puede quedar lejos del título: se va a él.
-      const destino = window.matchMedia(UNA_COLUMNA).matches
-        ? document.getElementById(`caso-boton-${caso.id}`)
-        : document.getElementById("casos");
-      const behavior = window.matchMedia(REDUCIR_MOVIMIENTO).matches ? "auto" : "smooth";
-      // En el siguiente frame, con el caso ya abierto y el resto plegado.
-      requestAnimationFrame(() => destino?.scrollIntoView({ behavior }));
-    };
-
-    irAlCaso();
-    window.addEventListener("hashchange", irAlCaso);
-    return () => window.removeEventListener("hashchange", irAlCaso);
-  }, []);
-
-  const abrir = (id: CasoId, boton: HTMLElement) => {
-    setActivo(id);
-    // Al plegarse el caso de arriba la cabecera pulsada sube; si se sale por
-    // debajo de la barra fija (Safari no ancla el scroll), se vuelve a traer.
-    requestAnimationFrame(() => {
-      if (boton.getBoundingClientRect().top < 72) boton.scrollIntoView({ block: "start" });
-    });
-  };
+export default function Casos({ lang, t, newTab }: {
+  lang: Locale; t: Dictionary["casos"]; newTab: string;
+}) {
+  const locale = VIDEO_LOCALE[lang];
 
   return (
     <Section id="casos" tone="paper" labelledBy="casos-title">
-      <Reveal className={containerClass}>
-        <SectionHeading title={t.title} titleId="casos-title" />
-
-        {/* La lámina vive dentro de su caso (en móvil sale ahí, sobre el texto)
-            y en escritorio se coloca en la columna derecha con `absolute`. */}
-        <div className="relative min-[900px]:grid min-[900px]:grid-cols-[minmax(0,1fr)_47%] min-[900px]:gap-x-16">
-          <div className="border-b border-line">
-            {casos.map((caso) => {
-              const texto = t.items[caso.id];
-              const abierto = caso.id === activo;
-              const verCompleto = completo === caso.id;
-              const botonId = `caso-boton-${caso.id}`;
-              const panelId = `caso-panel-${caso.id}`;
-              const completoId = `caso-completo-${caso.id}`;
-              return (
-                <article key={caso.id} className="border-t border-line">
-                  <h3 className="m-0">
-                    <button
-                      id={botonId}
-                      type="button"
-                      aria-expanded={abierto}
-                      aria-controls={panelId}
-                      aria-disabled={abierto || undefined}
-                      onClick={(event) => {
-                        if (!abierto) abrir(caso.id, event.currentTarget);
-                      }}
-                      className={`group flex w-full scroll-mt-4 items-start justify-between gap-5 border-0 bg-transparent py-6 text-left max-[620px]:py-5 ${
-                        abierto ? "cursor-default" : "cursor-pointer"
-                      }`}
-                    >
-                      <span className="min-w-0">
-                        <span
-                          className={`block font-display text-[clamp(24px,2.6vw,30px)] leading-[1.15] font-semibold tracking-[-0.025em] text-balance transition-colors duration-200 ${
-                            abierto ? "text-[#171915]" : "text-muted group-hover:text-[#171915]"
-                          }`}
-                        >
-                          {texto.name}
-                        </span>
-                        <span
-                          className={`mt-2 block text-[16px] leading-[1.5] text-pretty ${
-                            abierto ? "text-ink-soft" : "text-muted"
-                          }`}
-                        >
-                          {texto.result}
-                        </span>
-                      </span>
-                      {abierto ? null : (
-                        <Chevron className="mt-2.5 shrink-0 text-muted transition-colors duration-200 group-hover:text-green" />
-                      )}
-                    </button>
-                  </h3>
-
-                  {/* Siempre en el HTML y solo oculto: si se montase al abrir, los
-                      buscadores y los rastreadores de IA nunca verían el caso. */}
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={botonId}
-                    hidden={!abierto}
-                    className="animate-fade-in flex flex-col pb-9 max-[620px]:pb-8"
-                  >
-                    <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-5 gap-y-3.5 text-[16px] leading-[1.62]">
-                      <dt className="text-[14.5px] font-semibold text-muted">{t.before}</dt>
-                      <dd className="m-0 max-w-[60ch] text-pretty text-ink-soft">{texto.before}</dd>
-                      <dt className="text-[14.5px] font-semibold text-green-dark">{t.now}</dt>
-                      <dd className="m-0 max-w-[60ch] text-pretty text-charcoal">{texto.now}</dd>
-                    </dl>
-
-                    <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-1">
-                      <button
-                        type="button"
-                        aria-expanded={verCompleto}
-                        aria-controls={completoId}
-                        onClick={() => setCompleto(verCompleto ? null : caso.id)}
-                        className="inline-flex min-h-11 cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-[15px] font-semibold text-green transition-colors duration-200 hover:text-green-dark"
-                      >
-                        {verCompleto ? t.hideFull : t.readFull}
-                        <Chevron
-                          className={`transition-transform duration-200 ${verCompleto ? "rotate-180" : ""}`}
-                        />
-                      </button>
-                      <a
-                        href={caso.linkHref}
-                        target="_blank"
-                        rel="noopener"
-                        className="inline-flex min-h-11 items-center gap-[6px] text-[15px] font-semibold text-green ink-link no-underline transition-colors duration-200 hover:text-green-dark"
-                      >
-                        <InkLabel arrow="external">{texto.linkLabel}</InkLabel>
-                        <span className="sr-only"> {newTab}</span>
-                      </a>
-                    </div>
-
-                    <div id={completoId} hidden={!verCompleto} className="animate-fade-in mt-4">
-                      {texto.detail.map((parrafo) => (
-                        <p
-                          key={parrafo}
-                          className="mb-[13px] max-w-[62ch] text-[15.5px] leading-[1.65] text-ink-soft text-pretty last:mb-0"
-                        >
-                          {parrafo}
-                        </p>
-                      ))}
-                    </div>
-
-                    {/* Se monta de nuevo al abrir el caso: el vídeo empieza de
-                        cero y vuelve a la reproducción automática. */}
-                    <CasoVideo
-                      key={abierto ? "abierto" : "cerrado"}
-                      caso={caso}
-                      src={videoSrc(caso.id, lang)}
-                      label={texto.videoLabel}
-                      imageAlt={texto.imageAlt}
-                      t={t}
-                      activo={abierto}
-                    />
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          {/* Reserva en la rejilla el alto de la lámina (absoluta) y su botón. */}
-          <div aria-hidden="true" className="mb-[60px] hidden aspect-square min-[900px]:block" />
+      <div className="frame">
+        <h2 id="casos-title" className="mb-8">{t.title}</h2>
+        <div className="border-b border-line">
+          {(Object.keys(projects) as CasoId[]).map((id) => {
+            const item = t.items[id];
+            const { href, cover } = projects[id];
+            return (
+              <article id={`caso-${id}`} key={id} className="project" aria-labelledby={`caso-${id}-title`}>
+                <header className="project-heading">
+                  <h3 id={`caso-${id}-title`}>{item.name}</h3>
+                  <a className="inline-flex min-h-11 items-center gap-2 font-bold underline underline-offset-4"
+                    href={href} target="_blank" rel="noopener">
+                    {item.linkLabel} <ExternalArrow /><span className="sr-only"> {newTab}</span>
+                  </a>
+                  <p>{item.result}</p>
+                </header>
+                <ProjectDemo
+                  src={`/assets/casos/video_demos/${id}-demo-${locale}.mp4`}
+                  poster={`/assets/casos/${cover}.webp`}
+                  description={"videoLabel" in item ? item.videoLabel : undefined}
+                  play={t.play}
+                  pause={t.pause}
+                  titleId={`caso-${id}-title`}
+                />
+                <a className="project-link text-link inline-flex min-h-11 items-center font-bold underline underline-offset-4"
+                  href={postPath({ lang, slug: id })}>
+                  {t.readFull}<span className="sr-only"> · {item.name}</span>
+                </a>
+              </article>
+            );
+          })}
         </div>
-      </Reveal>
+      </div>
     </Section>
   );
 }

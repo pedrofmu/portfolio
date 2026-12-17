@@ -13,30 +13,28 @@ import type { BundledLanguage, ThemeRegistrationRaw } from "shiki";
 import { unified } from "unified";
 
 /**
- * Tema de Shiki en tinta: carbón para el código, verde de la marca para las
- * palabras clave y su tono oscuro para los textos; grises de tinta para lo
- * secundario. Sin otros colores (ver DESIGN.md, «Blog») y sin cursivas.
+ * Shiki usa tinta sobre papel-2, óxido oscuro para las palabras clave y gris para los comentarios.
  */
 const INK_THEME: ThemeRegistrationRaw = {
   name: "ink",
   type: "light",
-  colors: { "editor.background": "#FFFDF8", "editor.foreground": "#24312C" },
+  colors: { "editor.background": "#E0DFDA", "editor.foreground": "#1B2126" },
   settings: [
-    { settings: { foreground: "#24312C", background: "#FFFDF8" } },
-    { scope: ["comment", "punctuation.definition.comment"], settings: { foreground: "#6B746E" } },
+    { settings: { foreground: "#1B2126", background: "#E0DFDA" } },
+    { scope: ["comment", "punctuation.definition.comment"], settings: { foreground: "#5E6266" } },
     {
       scope: ["keyword", "storage", "storage.type", "storage.modifier", "keyword.control", "keyword.operator.new"],
-      settings: { foreground: "#0F7263", fontStyle: "bold" },
+      settings: { foreground: "#9A4420", fontStyle: "bold" },
     },
-    { scope: ["string", "string.quoted", "markup.inline.raw"], settings: { foreground: "#0A5548" } },
+    { scope: ["string", "string.quoted", "markup.inline.raw"], settings: { foreground: "#1B2126" } },
     {
       scope: ["constant.numeric", "constant.language", "constant.character", "support.constant", "variable.other.constant"],
-      settings: { foreground: "#3D4B45" },
+      settings: { foreground: "#5E6266" },
     },
-    { scope: ["entity.name.function", "support.function", "meta.function-call"], settings: { foreground: "#16150F", fontStyle: "bold" } },
-    { scope: ["entity.name.type", "support.type", "entity.name.class", "entity.name.tag"], settings: { foreground: "#0A5548" } },
-    { scope: ["punctuation", "meta.brace", "keyword.operator"], settings: { foreground: "#5F6F69" } },
-    { scope: ["markup.heading", "markup.bold"], settings: { foreground: "#16150F", fontStyle: "bold" } },
+    { scope: ["entity.name.function", "support.function", "meta.function-call"], settings: { foreground: "#1B2126", fontStyle: "bold" } },
+    { scope: ["entity.name.type", "support.type", "entity.name.class", "entity.name.tag"], settings: { foreground: "#1B2126" } },
+    { scope: ["punctuation", "meta.brace", "keyword.operator"], settings: { foreground: "#5E6266" } },
+    { scope: ["markup.heading", "markup.bold"], settings: { foreground: "#1B2126", fontStyle: "bold" } },
   ],
 };
 
@@ -58,7 +56,7 @@ function BlogImage({ src, alt }: ComponentProps<"img">) {
       alt={alt}
       {...dimensions(src)}
       sizes="(width < 760px) calc(100vw - 40px), 700px"
-      className="block h-auto w-full rounded-lg border border-line"
+      className="block h-auto w-full rounded-none border border-line"
     />
   );
 }
