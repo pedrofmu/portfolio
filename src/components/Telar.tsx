@@ -32,19 +32,6 @@ export default function Telar({ pause, play }: { pause: string; play: string }) 
 
   return (
     <div className="loom">
-      <svg width="0" height="0" aria-hidden="true" className="absolute">
-        <defs>
-          <filter id="duotono" colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%">
-            <feColorMatrix type="saturate" values="0" />
-            <feComponentTransfer>
-              {/* Tinta, óxido y luz cálida en sRGB. */}
-              <feFuncR type="table" tableValues=".106 .710 .949" />
-              <feFuncG type="table" tableValues=".129 .333 .863" />
-              <feFuncB type="table" tableValues=".149 .165 .796" />
-            </feComponentTransfer>
-          </filter>
-        </defs>
-      </svg>
       <div className="loom-film" data-playing={playing} data-started={started}>
         <video ref={film} muted loop playsInline preload="none" aria-hidden="true"
           onPlaying={() => {

@@ -413,10 +413,9 @@ html:has(.whatsapp) { scroll-padding-bottom: calc(82px + env(safe-area-inset-bot
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  filter: url(#duotono);
   opacity: .29;
 }
-/* El grano se aplica antes del duotono y se detiene con el telar. */
+/* El vídeo ya incluye el duotono. El grano se detiene con el telar. */
 .loom-film[data-started="true"]::after {
   content: "";
   position: absolute;

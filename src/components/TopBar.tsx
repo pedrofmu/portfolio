@@ -28,7 +28,7 @@ export default function TopBar({ lang, nav, page }: Props) {
       <div className={`frame flex items-center justify-between gap-2 ${page ? "max-w-[1080px]" : ""}`}>
         <a className="relative min-w-0" href={page ? localePath(lang) : "#inicio"} aria-label={nav.home}>
           <Image className="hidden sm:block" src="/marca/nombre-papel.svg" width={255} height={18} alt="Pedro Fernández Muñoz" />
-          <Image className="compact-logo absolute top-1/2 -translate-y-1/2 min-[480px]:hidden" src={page?.kind === "service" ? "/marca/pedro-papel.webp" : "/marca/favicon-180.png"} width={36} height={36} alt="" />
+          <Image className="compact-logo absolute top-1/2 -translate-y-1/2 min-[480px]:hidden" src="/marca/pedro-papel-108.webp" width={36} height={36} alt="" />
           <Image className="stacked-logo sm:hidden" src="/marca/nombre-apilado-papel.svg" width={148} height={34} alt="Pedro Fernández Muñoz" />
         </a>
         <div className="flex shrink-0 items-center gap-2 lg:gap-4 xl:gap-6">
