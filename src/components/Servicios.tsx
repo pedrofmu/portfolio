@@ -12,15 +12,7 @@ export default function Servicios({ lang, t }: { lang: Locale; t: Dictionary["se
   return (
     <Section id="servicios" tone="paper" labelledBy="servicios-title">
       <div className={containerClass}>
-        <div className="mb-0 grid grid-cols-[1fr_1.15fr] items-end gap-x-20 gap-y-5 max-[820px]:grid-cols-1 ">
-          <h2
-            id="servicios-title"
-            className="font-display text-[clamp(38px,5vw,56px)] leading-[1.05] font-bold tracking-[-0.035em]"
-          >
-            {t.title}
-          </h2>
-          <p className="max-w-[48ch] text-[18px] leading-[1.6] text-pretty">{t.intro}</p>
-        </div>
+        <h2 id="servicios-title">{t.title}</h2>
 
         <ServiciosPasos lang={lang} t={t} />
 

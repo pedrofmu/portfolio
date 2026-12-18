@@ -46,6 +46,7 @@ export const ca: Dictionary = {
     body: "Amb el programari passa el mateix. La IA escriu part del codi i això abarateix el teu projecte. Jo revise i prove cada entrega, en responc per contracte i m’encarregue del manteniment. Parles sempre amb mi.",
   },
   servicios: {
+    more: "Veure més",
     title: "Serveis",
     intro: "Menys temps copiant dades i més marge per a atendre els clients. Tria què vols millorar i t’explique com connectar-ho amb les eines que ja uses.",
     groups: [
@@ -113,7 +114,7 @@ export const ca: Dictionary = {
         ],
         offers: [
           { services: ["automatizaciones"], scope: "Automatitzacions", price: "Des de 500\u00a0€", time: "A punt en 1\u00a0setmana" },
-          { services: ["agentes"], scope: "Agents d’IA", price: "Des de 750 €", time: "A punt en 2 setmanes" },
+          { services: ["agentes"], scope: "Agents d’IA", price: "Des de 900 €", time: "A punt en 2 setmanes" },
         ],
         caso: { id: "primilla", label: "Veure l’agent d’IA Primilla" },
       },
@@ -150,7 +151,7 @@ export const ca: Dictionary = {
     pricesNote: "Preus i terminis orientatius, sense IVA. El pressupost final depén del teu cas.",
     destacado: {
       id: "mantener",
-      title: "La teua app feta amb IA, al dia i en marxa",
+      title: "Manteniment d’apps fetes amb IA",
       lead: "M’encarregue del manteniment de la teua app. Revise els canvis, vigile les errades i responc quan necessites ajuda.",
       prices: ["Revisió inicial des de 600\u00a0€, en 1\u00a0setmana", "Manteniment des de 65\u00a0€ al mes"],
       more: "Veure què inclou",

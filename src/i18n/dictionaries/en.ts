@@ -48,6 +48,7 @@ export const en: Dictionary = {
     body: "Software works much the same way. AI writes part of the code, which brings down the cost of your project. I review and test every release, take responsibility for it under our contract and maintain it over time. You always deal directly with me.",
   },
   servicios: {
+    more: "Learn more",
     title: "Services",
     intro: "Spend less time copying data and more time with customers. Pick what you’d like to improve and I’ll explain how it can work with the tools you already use.",
     groups: [
@@ -115,7 +116,7 @@ export const en: Dictionary = {
         ],
         offers: [
           { services: ["automatizaciones"], scope: "Automation", price: "From €500", time: "Ready in 1 week" },
-          { services: ["agentes"], scope: "AI agents", price: "From €750", time: "Ready in 2 weeks" },
+          { services: ["agentes"], scope: "AI agents", price: "From €900", time: "Ready in 2 weeks" },
         ],
         caso: { id: "primilla", label: "See the Primilla AI agent" },
       },
@@ -152,7 +153,7 @@ export const en: Dictionary = {
     pricesNote: "Guide prices and timescales, excluding VAT. The final quote depends on your project.",
     destacado: {
       id: "mantener",
-      title: "Maintenance to keep your AI-built app running",
+      title: "Maintenance for AI-built apps",
       lead: "Keep improving your app with someone to review changes, monitor faults and respond when you need help.",
       prices: ["Initial review from €600, in 1 week", "Maintenance from €65 a month"],
       more: "See what’s included",

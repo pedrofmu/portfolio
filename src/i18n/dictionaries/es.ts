@@ -13,7 +13,7 @@ type Oferta = {
 };
 
 type Servicio = {
-  id: string;
+  id: "crm" | "erp" | "cuadros" | "tienda" | "automatizaciones" | "agentes" | "chatbots" | "soluciones";
   slug: string;
   heading: string;
   title: string;
@@ -68,6 +68,7 @@ export const es = {
     body: "Con el software pasa lo mismo. La IA escribe parte del código y eso abarata tu proyecto. Yo reviso y pruebo cada entrega, respondo por contrato y me encargo del mantenimiento. Hablas siempre conmigo.",
   },
   servicios: {
+    more: "Ver más",
     title: "Servicios",
     intro: "Menos tiempo copiando datos, más margen para atender a tus clientes. Elige qué quieres mejorar y te cuento cómo conectarlo con las herramientas que ya usas.",
     groups: [
@@ -135,7 +136,7 @@ export const es = {
         ],
         offers: [
           { services: ["automatizaciones"], scope: "Automatizaciones", price: "Desde 500\u00a0€", time: "Listo en 1\u00a0semana" },
-          { services: ["agentes"], scope: "Agentes de IA", price: "Desde 750 €", time: "Listo en 2 semanas" },
+          { services: ["agentes"], scope: "Agentes de IA", price: "Desde 900 €", time: "Listo en 2 semanas" },
         ],
         caso: { id: "primilla", label: "Ver el agente de IA Primilla" },
       },
@@ -175,7 +176,7 @@ export const es = {
     pricesNote: "Precios y plazos orientativos, sin IVA. El presupuesto final depende de tu caso.",
     destacado: {
       id: "mantener",
-      title: "Tu app hecha con IA, al día y en marcha",
+      title: "Mantenimiento de apps hechas con IA",
       lead: "Me encargo del mantenimiento de tu app. Reviso los cambios, vigilo los fallos y respondo cuando necesitas ayuda.",
       prices: ["Revisión inicial desde 600\u00a0€, en 1\u00a0semana", "Mantenimiento desde 65\u00a0€ al mes"],
       more: "Ver qué incluye",

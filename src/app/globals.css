@@ -442,7 +442,7 @@ main > section h2[id] { font: 800 clamp(44px,5.1vw,76px)/1 var(--font-rotulo); t
   line-height: 1.1;
 }
 .home #servicios { padding-top: clamp(36px, 6svh, 72px); }
-#casos h2 { text-transform: none; }
+#servicios h2, #casos h2 { text-transform: none; }
 .project {
   display: grid;
   grid-template-columns: minmax(0, 1fr) min(44%, 460px);
