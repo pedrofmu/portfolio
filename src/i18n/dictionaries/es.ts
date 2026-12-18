@@ -371,6 +371,12 @@ export const es = {
      * cada cliente. Autor y fecha, en `GOOGLE_REVIEWS`.
      */
     reviews: {
+      marga: [
+        "Estos últimos meses nos ha hecho unos trabajos de plataformas webs y gestión interna que han sido brutales 😍",
+        "Es un superprofesional, con muchísimo conocimiento y en su caso la juventud hace que tenga una capacidad adaptativa y visión de las cosas rapidísima. Con sugerencias que ni me había planteado y que hacen que el resultado del trabajo sea genia.",
+        "Y la disponibilidad 👌 al pedir cambios los hace muy rápido. Además es muy simpático y con mucha paciencia 🤭",
+        "Muy recomendable. Seguiré confiando en él para futuros trabajos.",
+      ],
       antonio: [
         "Quiero agradecer a Pedro el gran trabajo que ha hecho desarrollando el asistente de la web de AP Coatings. No me ofreció una solución genérica, escuchó cómo funciona nuestro negocio, qué preguntas nos hacen los clientes y cómo queríamos atenderlos, y lo trasladó todo al proyecto.",
         "El asistente responde de forma clara y profesional, atiende las consultas a cualquier hora y nos ha ahorrado mucho tiempo en el día a día. Se nota que detrás hay alguien que no solo domina la parte técnica, sino que también se pone en la piel del cliente.",

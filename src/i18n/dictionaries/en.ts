@@ -338,6 +338,12 @@ export const en: Dictionary = {
     summary: "{rating} stars on Google",
     profileLink: "Read the reviews on Google",
     reviews: {
+      marga: [
+        "Over the past few months, he’s done some amazing work for us on web platforms and internal management systems 😍",
+        "He’s incredibly professional and knowledgeable, and in his case, being young means he adapts and sees the big picture really quickly. He made suggestions I’d never even considered that made the end result fantastic.",
+        "And he’s so easy to reach 👌 When I ask for changes, he makes them very quickly. He’s also very friendly and patient 🤭",
+        "Highly recommended. I’ll keep coming back to him for future projects.",
+      ],
       antonio: [
         "I want to thank Pedro for the great work he has done building the assistant for the AP Coatings website. He didn’t offer me a generic solution: he listened to how our business works, what questions our customers ask us and how we wanted to look after them, and carried all of it into the project.",
         "The assistant answers clearly and professionally, handles enquiries at any time of day and has saved us a lot of time day to day. You can tell there’s someone behind it who not only masters the technical side but also puts himself in the client’s shoes.",
