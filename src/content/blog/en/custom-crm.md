@@ -18,6 +18,8 @@ When someone takes time off, a colleague can pick up their accounts. Opening the
 
 I bring contacts, emails, quotes and tasks into a CRM that follows your sales process. I tailor the stages and reminders so each opportunity has an owner and a clear next step.
 
+Already have a CRM? I can [connect it to your AI assistant](/en/connect-app-to-ai/) so you can check your sales pipeline from the chat.
+
 ## Your records from day one
 
 If you already use spreadsheets or another CRM, I test the import on a sample. I show you possible duplicates before merging records and we check which customers are due a call.

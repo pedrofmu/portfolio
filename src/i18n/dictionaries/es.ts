@@ -13,9 +13,10 @@ type Oferta = {
 };
 
 type Servicio = {
-  id: "crm" | "erp" | "cuadros" | "tienda" | "automatizaciones" | "agentes" | "chatbots" | "soluciones";
+  id: "crm" | "erp" | "cuadros" | "tienda" | "automatizaciones" | "agentes" | "chatbots" | "mcp" | "soluciones";
   slug: string;
   heading: string;
+  summaryTitle?: string;
   title: string;
   lead: string;
 };
@@ -133,9 +134,17 @@ export const es = {
             title: "Chatbots con IA para tu web",
             lead: "Tus clientes reciben respuestas incluso fuera de horario. Cuando necesitan hablar contigo, te llega la consulta con el contexto.",
           },
+          {
+            id: "mcp",
+            slug: "integrar-app-con-ia",
+            heading: "Conecta tu aplicación con tu asistente de IA",
+            summaryTitle: "Habla con tus apps desde Claude o ChatGPT",
+            title: "Habla con tus apps desde el chat",
+            lead: "Conecto tu aplicación con el asistente de IA que usas. Consulta datos, prepara informes y crea tareas sin salir del chat con una integración MCP a medida.",
+          },
         ],
         offers: [
-          { services: ["automatizaciones"], scope: "Automatizaciones", price: "Desde 500\u00a0€", time: "Listo en 1\u00a0semana" },
+          { services: ["automatizaciones", "mcp"], scope: "Automatizaciones y integraciones", price: "Desde 500\u00a0€", time: "Listo en 1\u00a0semana" },
           { services: ["agentes"], scope: "Agentes de IA", price: "Desde 900 €", time: "Listo en 2 semanas" },
         ],
         caso: { id: "primilla", label: "Ver el agente de IA Primilla" },
@@ -535,6 +544,7 @@ export const es = {
       "Digitalización de pymes",
       "Software de gestión a medida (CRM y ERP)",
       "Agentes de IA y chatbots",
+      "Integraciones MCP para aplicaciones",
       "Automatización de procesos",
       "Tiendas online",
       "Mantenimiento y escalado de software",

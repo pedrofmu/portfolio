@@ -18,6 +18,8 @@ Una persona se’n va de vacances i una altra es fa càrrec dels seus clients. N
 
 Reunisc contactes, correus, ofertes i tasques en un CRM que seguix la teua manera de vendre. Adapte les etapes i els avisos al teu equip perquè cada oportunitat tinga un responsable i una acció prevista.
 
+Ja tens un CRM? Puc [connectar-lo amb el teu assistent d’IA](/ca/integrar-app-amb-ia/) perquè consultes les vendes des del xat.
+
 ## Les teues dades des del primer dia
 
 Si ja uses fulls de càlcul o un altre CRM, prove la importació amb una mostra. T’ensenye els possibles duplicats abans d’unir fitxes i revisem junts els clients pendents de seguiment.

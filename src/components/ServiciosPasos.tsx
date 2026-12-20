@@ -29,14 +29,14 @@ export default function ServiciosPasos({ lang, t }: Props) {
             </CasoLink>
           </div>
           <ul className="divide-y divide-line">
-            {items.map(({ id, slug, title }) => (
+            {items.map(({ id, slug, title, summaryTitle }) => (
               <li key={id}>
                 <a
                   href={servicePath(lang, slug)}
                   className="group flex min-h-14 items-center gap-3 py-2 text-ink"
                 >
                   <Icon name={id} size={20} className="shrink-0 stroke-[1.25] text-muted" />
-                  <span className="text-[19px] leading-snug font-bold">{title}</span>
+                  <span className="text-[19px] leading-snug font-bold">{summaryTitle ?? title}</span>
                   <span className="ml-auto shrink-0 text-link group-hover:underline group-focus-visible:underline underline-offset-4">
                     {t.more}
                   </span>

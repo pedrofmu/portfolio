@@ -18,6 +18,8 @@ Una persona se va de vacaciones y otra retoma sus clientes. Le basta abrir la fi
 
 Reúno contactos, correos, ofertas y tareas en un CRM que sigue tu forma de vender. Adapto las etapas y los avisos a tu equipo para que cada oportunidad tenga un responsable y una próxima acción.
 
+¿Ya tienes un CRM? Puedo [conectarlo con tu asistente de IA](/es/integrar-app-con-ia/) para que consultes tus ventas desde el chat.
+
 ## Tus datos desde el primer día
 
 Si ya trabajas con hojas de cálculo u otro CRM, pruebo la importación con una muestra. Te enseño los posibles duplicados antes de unir fichas y revisamos juntos los clientes pendientes de seguimiento.
