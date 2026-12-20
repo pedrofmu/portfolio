@@ -450,9 +450,16 @@ export const en: Dictionary = {
     tagline:
       "Custom software in English for small businesses in Spain and worldwide. I work remotely from Alcoy (Alicante).",
     contact: "Contact",
+    cookies: {
+      title: "Analytics cookies",
+      message: "If you accept, I’ll use Google Analytics to see which pages you visit and which links you click.",
+      reject: "Reject",
+      accept: "Accept",
+      settings: "Cookie settings",
+    },
     legalTitle: "Legal notice and privacy",
     legal:
-      "Data controller: Pedro Fernández Muñoz (Alcoy, Alicante, Spain). This site uses no tracking cookies and no forms that store data. Any personal data you give me by email, phone or WhatsApp is used only to answer your enquiry and prepare a proposal, in accordance with the GDPR (EU) 2016/679 and Spain’s LOPDGDD 3/2018. It is not shared with third parties or used for advertising. You can exercise your rights of access, rectification and erasure by writing to",
+      "Data controller: Pedro Fernández Muñoz (Alcoy, Alicante, Spain). I only use Google Analytics cookies to measure visits if you accept. I save your choice in this browser. You can change it under “Cookie settings”. Any personal data you give me by email, phone or WhatsApp is used only to answer your enquiry and prepare a proposal, in accordance with the GDPR (EU) 2016/679 and Spain’s LOPDGDD 3/2018. It is not shared with third parties or used for advertising. You can exercise your rights of access, rectification and erasure by writing to",
     place: "Alcoy, Spain",
     backToTop: "Back to top",
   },

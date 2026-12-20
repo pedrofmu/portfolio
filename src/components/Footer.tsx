@@ -1,3 +1,4 @@
+import AnalyticsConsent from "./AnalyticsConsent";
 import BrandName from "next/image";
 import { SITE } from "../lib/site";
 import { LOCALES, LOCALE_NAMES, localePath, type Locale } from "../i18n/config";
@@ -81,6 +82,7 @@ export default function Footer({ lang, t, language, newTab, hrefs }: FooterProps
               </a>
               .
             </p>
+            <AnalyticsConsent t={t.cookies} />
           </div>
         </div>
         <div className="flex flex-wrap justify-between gap-[10px] border-t border-line pt-5 text-[13px] text-muted max-[620px]:flex-col max-[620px]:items-start">

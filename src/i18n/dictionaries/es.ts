@@ -487,10 +487,17 @@ export const es = {
     tagline:
       "Desarrollo software a medida desde Alcoy (Alicante, España). Trabajo en remoto con pymes de todo el mundo.",
     contact: "Contacto",
+    cookies: {
+      title: "Cookies de análisis",
+      message: "Si aceptas, usaré Google Analytics para saber qué páginas visitas y qué enlaces pulsas.",
+      reject: "Rechazar",
+      accept: "Aceptar",
+      settings: "Configurar cookies",
+    },
     legalTitle: "Aviso legal y privacidad",
     /** Termina justo antes del email, que va enlazado detrás. */
     legal:
-      "Responsable: Pedro Fernández Muñoz (Alcoy, Alicante). Este sitio no utiliza cookies de seguimiento ni formularios que almacenen datos. Los datos personales que me facilites por email, teléfono o WhatsApp se utilizan únicamente para responder a tu consulta y preparar una propuesta, conforme al RGPD (UE) 2016/679 y a la LOPDGDD 3/2018. No se ceden a terceros ni se usan con fines publicitarios. Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a",
+      "Responsable: Pedro Fernández Muñoz (Alcoy, Alicante). Solo si aceptas, uso cookies de Google Analytics para medir las visitas. Guardo tu elección en este navegador. Puedes cambiarla en «Configurar cookies». Los datos personales que me facilites por email, teléfono o WhatsApp se utilizan únicamente para responder a tu consulta y preparar una propuesta, conforme al RGPD (UE) 2016/679 y a la LOPDGDD 3/2018. No se ceden a terceros ni se usan con fines publicitarios. Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a",
     place: "Alcoy, Alicante",
     backToTop: "Volver arriba",
   },

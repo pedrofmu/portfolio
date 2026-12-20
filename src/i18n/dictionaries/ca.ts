@@ -451,9 +451,16 @@ export const ca: Dictionary = {
     tagline:
       "Faig programari a mida des d’Alcoi (Alacant, Espanya). Treballe en remot amb pimes d’arreu del món.",
     contact: "Contacte",
+    cookies: {
+      title: "Galetes d’anàlisi",
+      message: "Si acceptes, usaré Google Analytics per a saber quines pàgines visites i quins enllaços cliques.",
+      reject: "Rebutja",
+      accept: "Accepta",
+      settings: "Configura les galetes",
+    },
     legalTitle: "Avís legal i privacitat",
     legal:
-      "Responsable: Pedro Fernández Muñoz (Alcoi, Alacant). Este lloc no utilitza galetes de seguiment ni formularis que emmagatzemen dades. Les dades personals que em facilites per correu electrònic, telèfon o WhatsApp s’utilitzen únicament per a respondre la teua consulta i preparar una proposta, d’acord amb el RGPD (UE) 2016/679 i la LOPDGDD 3/2018. No se cedixen a tercers ni s’usen amb finalitats publicitàries. Pots exercir els teus drets d’accés, rectificació i supressió escrivint a",
+      "Responsable: Pedro Fernández Muñoz (Alcoi, Alacant). Només si acceptes, use galetes de Google Analytics per a mesurar les visites. Guarde la teua tria en este navegador. Pots canviar-la en «Configura les galetes». Les dades personals que em facilites per correu electrònic, telèfon o WhatsApp s’utilitzen únicament per a respondre la teua consulta i preparar una proposta, d’acord amb el RGPD (UE) 2016/679 i la LOPDGDD 3/2018. No se cedixen a tercers ni s’usen amb finalitats publicitàries. Pots exercir els teus drets d’accés, rectificació i supressió escrivint a",
     place: "Alcoi, Alacant",
     backToTop: "Tornar amunt",
   },
