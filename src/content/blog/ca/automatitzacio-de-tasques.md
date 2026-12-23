@@ -2,7 +2,9 @@
 title: "Automatitza tasques i guanya temps"
 seoTitle: "Automatització de tasques"
 description: "Estalvia hores de faena repetitiva. Connecte els teus programes per a automatitzar tasques, comprovar dades i avisar el teu equip quan cal intervindre."
+seoDescription: "Automatització de tasques per a empreses des de 500 €, a punt en 1 setmana. Connecte els teus programes i avise el teu equip quan cal intervindre."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: ca
 slug: automatitzacio-de-tasques
 type: servicio
@@ -27,6 +29,10 @@ Decidixes què pot seguir avant i què requerix aprovació. Quan falta una dada,
 Un client reenvia una comanda i afig «Millor dijous». L’automatització localitza la comanda anterior i et demana confirmar el canvi de data. Així evites preparar un segon enviament. En [Jield](/ca/blog/signature-recognition/) pots veure com tracte les dades dubtoses d’un document.
 
 ## Preguntes freqüents
+
+### Quant costa automatitzar una tasca?
+
+Automatitzar una tasca costa des de 500 €, sense IVA, i sol estar a punt en 1 setmana. El preu final depén dels programes que calga connectar i de les regles que seguisca la tasca.
 
 ### Quines tasques es poden automatitzar?
 

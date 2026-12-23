@@ -3,6 +3,7 @@ title: "Programari que s’adapta a la teua manera de treballar"
 seoTitle: "Programari a mida per a empreses"
 description: "Desenvolupe programari a mida perquè el teu equip coordine tasques, compartisca informació i treballe amb les seues regles. El connecte als programes que uses."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: ca
 slug: programari-a-mida
 type: servicio
@@ -34,7 +35,7 @@ Quan el teu equip completa el programa amb fulls de càlcul, missatges i notes p
 
 ### Quant costa?
 
-Depén del que calga fer. Com a referència, un CRM, un ERP o un quadre de comandament comencen en 1.500 € i una automatització en 500 €, sense IVA. Després de la primera telefonada t’envie un pressupost tancat.
+Depén del que calga fer. Com a referència, un quadre de comandament comença en 750 €, un CRM en 1.200 €, un ERP en 1.600 € i una automatització en 500 €, sense IVA. Després de la primera telefonada t’envie un pressupost tancat.
 
 ### Per què és més barat si el fas amb IA?
 

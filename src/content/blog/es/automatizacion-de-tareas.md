@@ -2,7 +2,9 @@
 title: "Automatiza tareas y gana tiempo"
 seoTitle: "Automatización de tareas"
 description: "Ahorra horas de trabajo repetitivo. Conecto tus programas para automatizar tareas, comprobar datos y avisar a tu equipo cuando hace falta intervenir."
+seoDescription: "Automatización de tareas para empresas desde 500 €, lista en 1 semana. Conecto tus programas, compruebo los datos y aviso a tu equipo si hace falta."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: es
 slug: automatizacion-de-tareas
 type: servicio
@@ -27,6 +29,10 @@ Decides qué puede seguir adelante y qué requiere aprobación. Cuando falta un 
 Un cliente reenvía un pedido y añade «Mejor el jueves». La automatización localiza el pedido anterior y te pide confirmar el cambio de fecha. Así evitas preparar un segundo envío. En [Jield](/es/blog/signature-recognition/) puedes ver cómo trato los datos dudosos de un documento.
 
 ## Preguntas frecuentes
+
+### ¿Cuánto cuesta automatizar una tarea?
+
+Automatizar una tarea cuesta desde 500 €, sin IVA, y suele estar listo en 1 semana. El precio final depende de los programas que haya que conectar y de las reglas que siga la tarea.
 
 ### ¿Qué tareas se pueden automatizar?
 

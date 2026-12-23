@@ -2,7 +2,9 @@
 title: "Connecta la teua aplicació amb el teu assistent d’IA"
 seoTitle: "Integració d’aplicacions amb IA i MCP"
 description: "Connecte la teua aplicació amb l’assistent d’IA que uses. Consulta dades, prepara informes i crea tasques sense eixir del xat amb una integració MCP a mida."
+seoDescription: "Connecte la teua aplicació amb ChatGPT, Claude o un altre assistent amb un connector MCP a mida. Des de 500 €, segons la complexitat de l’aplicació."
 date: "2026-12-20"
+updated: "2026-12-23"
 lang: ca
 slug: integrar-app-amb-ia
 type: servicio
@@ -33,6 +35,10 @@ Si has creat una aplicació per als teus clients, també puc preparar la connexi
 
 ## Preguntes freqüents
 
+### Quant costa integrar la meua aplicació amb IA?
+
+Un connector MCP a mida costa des de 500 €, sense IVA, i sol estar a punt en 1 setmana. El preu pot variar molt segons la complexitat de l’aplicació: com s’accedix a les dades i quines accions vols fer. Conta’m quina aplicació uses, amb quin assistent treballes i què t’agradaria demanar-li, i et done un pressupost.
+
 ### Funciona amb l’assistent d’IA que use?
 
 Digues-me si uses Gemini, Grok, Muse, ChatGPT, Claude o un altre assistent. Comprove si la teua versió admet connectors externs i què permet el teu compte. Si hi ha algun límit, t’explique com afecta la tasca que vols fer.
@@ -44,9 +50,5 @@ Si tens accés al codi, puc estudiar com afegir les funcions necessàries. Si l�
 ### Puc decidir què es pot canviar des del xat?
 
 Sí. Podem començar amb consultes de només lectura i respectar els permisos de cada usuari. Per a accions com canviar una reserva, puc fer que l’aplicació et mostre el canvi i espere la teua confirmació.
-
-### Quant costa integrar la meua aplicació amb IA?
-
-Depén de com s’accedix a les dades i de les accions que vols fer. Conta’m quina aplicació uses, amb quin assistent treballes i què t’agradaria demanar-li. Amb un exemple real puc valorar el treball i donar-te un pressupost.
 
 Pedro

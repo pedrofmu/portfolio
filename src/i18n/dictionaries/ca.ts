@@ -59,6 +59,7 @@ export const ca: Dictionary = {
             heading: "Un CRM perquè no se t’escape cap venda",
             title: "CRM a mida",
             lead: "El teu equip sap a qui ha de telefonar, què vau acordar i quin és el pas següent, encara que canvie qui atén el client.",
+            offer: { price: "Des de 1.200\u00a0€", time: "A punt en 2–4\u00a0setmanes" },
           },
           {
             id: "erp",
@@ -66,6 +67,7 @@ export const ca: Dictionary = {
             heading: "Un ERP perquè tot l’equip use les mateixes dades",
             title: "ERP a mida per a pimes",
             lead: "Cada departament veu què s’ha fet i què falta. La informació passa d’un equip a un altre sense haver de tornar a escriure-la.",
+            offer: { price: "Des de 1.600\u00a0€", time: "A punt en 2–4\u00a0setmanes" },
           },
           {
             id: "cuadros",
@@ -73,6 +75,7 @@ export const ca: Dictionary = {
             heading: "Un quadre de comandament per a decidir on actuar",
             title: "Quadres de comandament a mida",
             lead: "Detecta què ha canviat en el teu negoci i arriba al detall de cada xifra sense demanar un altre informe.",
+            offer: { price: "Des de 750\u00a0€", time: "A punt en 2–4\u00a0setmanes" },
           },
           {
             id: "tienda",
@@ -80,11 +83,10 @@ export const ca: Dictionary = {
             heading: "Una botiga en línia que facilita cada venda",
             title: "Desenvolupament de botigues en línia",
             lead: "Els teus clients troben el que busquen i compren des del mòbil. Tu gestiones el catàleg, els cobraments i els enviaments des d’un mateix lloc.",
+            offer: { price: "Des de 1.100\u00a0€", time: "A punt en 2–4\u00a0setmanes" },
           },
         ],
-        offers: [
-          { services: ["crm", "erp", "cuadros"], scope: "CRM, ERP i quadres de comandament", price: "Des de 1.500\u00a0€", time: "A punt en 2–4\u00a0setmanes" },
-        ],
+        from: { price: "Des de 750\u00a0€", time: "Des de 2\u00a0setmanes" },
         caso: { id: "biocultura", label: "Veure el cas de BioCultura" },
       },
       {
@@ -96,6 +98,7 @@ export const ca: Dictionary = {
             heading: "Automatitza tasques i guanya temps",
             title: "Automatització de tasques",
             lead: "Deixa de copiar dades entre programes. Les tasques repetitives es fan soles i el teu equip rep les excepcions que necessiten una decisió.",
+            offer: { price: "Des de 500\u00a0€", time: "A punt en 1\u00a0setmana" },
           },
           {
             id: "agentes",
@@ -103,6 +106,7 @@ export const ca: Dictionary = {
             heading: "Un agent d’IA que accelera el teu negoci",
             title: "Agents d’IA a mida",
             lead: "Delega cerques, comprovacions i esborranys. L’agent consulta les teues eines i et deixa la faena preparada per a decidir.",
+            offer: { price: "Des de 1.500\u00a0€", time: "A punt en 2\u00a0setmanes" },
           },
           {
             id: "chatbots",
@@ -110,6 +114,7 @@ export const ca: Dictionary = {
             heading: "Un xatbot que resol els dubtes dels teus clients",
             title: "Xatbots amb IA per al teu web",
             lead: "Els teus clients reben respostes inclús fora d’horari. Quan necessiten parlar amb tu, t’arriba la consulta amb el context.",
+            offer: { price: "Des de 600\u00a0€", time: "A punt en 2\u00a0setmanes" },
           },
           {
             id: "mcp",
@@ -118,12 +123,10 @@ export const ca: Dictionary = {
             summaryTitle: "Parla amb les teues aplicacions des de Claude o ChatGPT",
             title: "Parla amb les teues aplicacions des del xat",
             lead: "Connecte la teua aplicació amb l’assistent d’IA que uses. Consulta dades, prepara informes i crea tasques sense eixir del xat amb una integració MCP a mida.",
+            offer: { price: "Des de 500\u00a0€", time: "A punt en 1\u00a0setmana", note: "El preu pot variar molt segons la complexitat de l’aplicació." },
           },
         ],
-        offers: [
-          { services: ["automatizaciones", "mcp"], scope: "Automatitzacions i integracions", price: "Des de 500\u00a0€", time: "A punt en 1\u00a0setmana" },
-          { services: ["agentes"], scope: "Agents d’IA", price: "Des de 900 €", time: "A punt en 2 setmanes" },
-        ],
+        from: { price: "Des de 500\u00a0€", time: "Des d’1\u00a0setmana" },
         caso: { id: "primilla", label: "Veure l’agent d’IA Primilla" },
       },
       {

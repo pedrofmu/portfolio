@@ -3,6 +3,7 @@ title: "Software that fits the way you work"
 seoTitle: "Bespoke business software"
 description: "I build bespoke software so your team can coordinate tasks, share information and apply your own rules. I connect it to the tools you already use."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: en
 slug: bespoke-software
 type: servicio
@@ -34,7 +35,7 @@ When your team fills the gaps in its software with spreadsheets, messages and no
 
 ### How much does it cost?
 
-It depends on what needs doing. As a guide, a CRM, an ERP or a dashboard starts at €1,500 and an automation at €500, excluding VAT. After the first call I send you a fixed quote.
+It depends on what needs doing. As a guide, a dashboard starts at €750, a CRM at €1,200, an ERP at €1,600 and an automation at €500, excluding VAT. After the first call I send you a fixed quote.
 
 ### Why is it cheaper if you use AI?
 

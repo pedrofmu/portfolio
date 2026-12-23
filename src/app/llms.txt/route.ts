@@ -36,12 +36,16 @@ export function GET() {
     "",
     t.servicios.intro,
     "",
-    ...t.servicios.groups.flatMap(({ title, items, offers = [] }) => [
+    ...t.servicios.groups.flatMap(({ title, items, from }) => [
       `### ${title}`,
-      ...items.map(({ title, slug, lead }) =>
-        `- [${title}](${SITE.url}${servicePath(DEFAULT_LOCALE, slug)}): ${lead}`,
+      ...(from ? [`${from.price}, ${from.time.toLowerCase()}.`, ""] : []),
+      ...items.map(({ title, slug, lead, offer }) =>
+        [
+          `- [${title}](${SITE.url}${servicePath(DEFAULT_LOCALE, slug)}): ${lead}`,
+          offer && `${offer.price}, ${offer.time.toLowerCase()}.`,
+          offer?.note,
+        ].filter(Boolean).join(" "),
       ),
-      ...offers.map((offer) => `${offer.scope}: ${offer.price}, ${offer.time.toLowerCase()}.`),
       "",
     ]),
     t.servicios.pricesNote,

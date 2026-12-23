@@ -2,7 +2,9 @@
 title: "Un cuadro de mando para decidir dónde actuar"
 seoTitle: "Cuadros de mando a medida"
 description: "Consulta ventas, costes y actividad en un cuadro de mando a medida. Puedes pasar de una cifra al detalle que la explica y saber cuándo se actualizó."
+seoDescription: "Cuadros de mando a medida desde 750 €, listos en 2–4 semanas. Consulta ventas, costes y actividad y llega al detalle que explica cada cifra."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: es
 slug: cuadros-de-mando
 type: servicio
@@ -27,6 +29,10 @@ Comparo el panel con un periodo que ya hayas cerrado. Revisamos qué pasa con de
 Por ejemplo, el panel marca ocho pedidos atrasados. Al abrir la cifra ves cuáles pueden salir hoy, cuáles esperan material y quién puede desbloquear cada uno.
 
 ## Preguntas frecuentes
+
+### ¿Cuánto cuesta un cuadro de mando a medida?
+
+Un cuadro de mando a medida cuesta desde 750 €, sin IVA, y suele estar listo en 2–4 semanas. El precio final depende de cuántas fuentes haya que conectar y de los indicadores que necesites.
 
 ### ¿De dónde salen los datos?
 

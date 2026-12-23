@@ -5,11 +5,11 @@
  */
 import type { CasoId } from "../../components/Casos";
 
-type Oferta = {
-  services: string[];
-  scope: string;
+/** Precio de partida y plazo. `note`: aviso propio de ese precio. */
+export type Oferta = {
   price: string;
   time: string;
+  note?: string;
 };
 
 type Servicio = {
@@ -19,13 +19,16 @@ type Servicio = {
   summaryTitle?: string;
   title: string;
   lead: string;
+  /** Sin ella, la ficha dice «Presupuesto cerrado». */
+  offer?: Oferta;
 };
 
 type Grupo = {
   title: string;
   items: Servicio[];
   caso: { id: CasoId; label: string };
-  offers?: Oferta[];
+  /** El precio y el plazo más bajos de sus servicios, para la home. */
+  from?: Oferta;
 };
 
 export const es = {
@@ -82,6 +85,7 @@ export const es = {
             heading: "Un CRM para que no se te escape ninguna venta",
             title: "CRM a medida",
             lead: "Tu equipo sabe a quién llamar, qué se acordó y cuál es el siguiente paso, aunque cambie la persona que atiende al cliente.",
+            offer: { price: "Desde 1.200\u00a0€", time: "Listo en 2–4\u00a0semanas" },
           },
           {
             id: "erp",
@@ -89,6 +93,7 @@ export const es = {
             heading: "Un ERP para que tu equipo trabaje con los mismos datos",
             title: "ERP a medida para pymes",
             lead: "Cada departamento ve qué se ha hecho y qué falta. La información pasa de un equipo a otro sin volver a escribirla.",
+            offer: { price: "Desde 1.600\u00a0€", time: "Listo en 2–4\u00a0semanas" },
           },
           {
             id: "cuadros",
@@ -96,6 +101,7 @@ export const es = {
             heading: "Un cuadro de mando para decidir dónde actuar",
             title: "Cuadros de mando a medida",
             lead: "Detecta qué ha cambiado en tu negocio y llega al detalle de cada cifra sin pedir otro informe.",
+            offer: { price: "Desde 750\u00a0€", time: "Listo en 2–4\u00a0semanas" },
           },
           {
             id: "tienda",
@@ -103,11 +109,10 @@ export const es = {
             heading: "Una tienda online que facilita cada venta",
             title: "Desarrollo de tiendas online",
             lead: "Tus clientes encuentran lo que buscan y compran desde el móvil. Tú gestionas catálogo, cobros y envíos desde un mismo sitio.",
+            offer: { price: "Desde 1.100\u00a0€", time: "Listo en 2–4\u00a0semanas" },
           },
         ],
-        offers: [
-          { services: ["crm", "erp", "cuadros"], scope: "CRM, ERP y cuadros de mando", price: "Desde 1.500\u00a0€", time: "Listo en 2–4\u00a0semanas" },
-        ],
+        from: { price: "Desde 750\u00a0€", time: "Desde 2\u00a0semanas" },
         caso: { id: "biocultura", label: "Ver el caso de BioCultura" },
       },
       {
@@ -119,6 +124,7 @@ export const es = {
             heading: "Automatiza tareas y gana tiempo",
             title: "Automatización de tareas",
             lead: "Deja de copiar datos entre programas. Las tareas repetitivas se hacen solas y tu equipo recibe las excepciones que necesitan una decisión.",
+            offer: { price: "Desde 500\u00a0€", time: "Listo en 1\u00a0semana" },
           },
           {
             id: "agentes",
@@ -126,6 +132,7 @@ export const es = {
             heading: "Un agente de IA que acelera tu negocio",
             title: "Agentes de IA a medida",
             lead: "Delega búsquedas, comprobaciones y borradores. El agente consulta tus herramientas y te deja el trabajo preparado para decidir.",
+            offer: { price: "Desde 1.500\u00a0€", time: "Listo en 2\u00a0semanas" },
           },
           {
             id: "chatbots",
@@ -133,6 +140,7 @@ export const es = {
             heading: "Un chatbot que resuelve las dudas de tus clientes",
             title: "Chatbots con IA para tu web",
             lead: "Tus clientes reciben respuestas incluso fuera de horario. Cuando necesitan hablar contigo, te llega la consulta con el contexto.",
+            offer: { price: "Desde 600\u00a0€", time: "Listo en 2\u00a0semanas" },
           },
           {
             id: "mcp",
@@ -141,12 +149,10 @@ export const es = {
             summaryTitle: "Habla con tus apps desde Claude o ChatGPT",
             title: "Habla con tus apps desde el chat",
             lead: "Conecto tu aplicación con el asistente de IA que usas. Consulta datos, prepara informes y crea tareas sin salir del chat con una integración MCP a medida.",
+            offer: { price: "Desde 500\u00a0€", time: "Listo en 1\u00a0semana", note: "El precio puede variar mucho según la complejidad de la aplicación." },
           },
         ],
-        offers: [
-          { services: ["automatizaciones", "mcp"], scope: "Automatizaciones y integraciones", price: "Desde 500\u00a0€", time: "Listo en 1\u00a0semana" },
-          { services: ["agentes"], scope: "Agentes de IA", price: "Desde 900 €", time: "Listo en 2 semanas" },
-        ],
+        from: { price: "Desde 500\u00a0€", time: "Desde 1\u00a0semana" },
         caso: { id: "primilla", label: "Ver el agente de IA Primilla" },
       },
       {

@@ -2,7 +2,9 @@
 title: "Connect your app to your AI assistant"
 seoTitle: "AI assistant integration for apps with MCP"
 description: "I connect your app to the AI assistant you use. Look up records, prepare reports and create tasks from the chat with a custom MCP integration."
+seoDescription: "I connect your app to ChatGPT, Claude or another assistant with a custom MCP connector. From €500, depending on how complex the app is."
 date: "2026-12-20"
+updated: "2026-12-23"
 lang: en
 slug: connect-app-to-ai
 type: servicio
@@ -33,6 +35,10 @@ If you’ve built an app for your customers, I can also set up the connection so
 
 ## Frequently asked questions
 
+### How much does it cost to integrate my app with AI?
+
+A custom MCP connector costs from €500, excluding VAT, and is usually ready in 1 week. The price can vary a lot depending on how complex the app is: how it provides access to its data and which actions you want. Tell me which app and assistant you use and what you’d like to ask, and I’ll give you a quote.
+
 ### Will it work with my AI assistant?
 
 Tell me whether you use Gemini, Grok, Muse, ChatGPT, Claude or another assistant. I check whether your version supports external connectors and what your account allows. If there are limits, I explain how they affect your task.
@@ -44,9 +50,5 @@ If you have access to the code, I can look into adding the functions you need. I
 ### Can I control what people can change from the chat?
 
 Yes. We can start with read-only access and respect each user’s permissions. For actions like rescheduling a booking, I can set up the app to show the proposed change and wait for confirmation.
-
-### How much does it cost to integrate my app with AI?
-
-It depends on how the app provides access to its data and what you want to do. Tell me which app and assistant you use and what you’d like to ask. A real example will help me estimate the work and give you a quote.
 
 Pedro

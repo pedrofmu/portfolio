@@ -2,7 +2,9 @@
 title: "Un chatbot que resuelve las dudas de tus clientes"
 seoTitle: "Chatbots con IA para tu web"
 description: "Atiende las preguntas frecuentes de tus clientes con un chatbot que consulta tu información. Si hace falta ayuda personal, te pasa la conversación."
+seoDescription: "Chatbots con IA para tu web desde 600 €, listos en 2 semanas. Responden a tus clientes con tu información y te pasan la conversación si hace falta."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: es
 slug: chatbot-web
 type: servicio
@@ -27,6 +29,10 @@ Acordamos qué puede contestar y cuándo debe pedir ayuda. Con permiso del clien
 «¿Me llegan 200 unidades el viernes?» El plazo habitual de 48 horas no basta para confirmarlo. Si el chat no puede consultar las existencias y la hora de reparto, recoge la referencia y el destino para que tu equipo lo compruebe.
 
 ## Preguntas frecuentes
+
+### ¿Cuánto cuesta un chatbot con IA para una web?
+
+Un chatbot con IA para tu web cuesta desde 600 €, sin IVA, y suele estar listo en 2 semanas. El precio final depende de la información que tenga que consultar y de lo que deba hacer además de responder.
 
 ### ¿Se inventa respuestas?
 

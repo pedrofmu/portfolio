@@ -2,7 +2,9 @@
 title: "Un ERP perquè tot l’equip use les mateixes dades"
 seoTitle: "ERP a mida per a pimes"
 description: "Coordina les compres, les vendes i la facturació de la teua pime en un ERP a mida. Cada equip treballa amb les mateixes dades i pot seguir cada operació."
+seoDescription: "ERP a mida per a pimes des de 1.600 €, a punt en 2–4 setmanes. Coordina compres, vendes i facturació amb les mateixes dades i seguix cada operació."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: ca
 slug: erp-per-a-pimes
 type: servicio
@@ -27,6 +29,10 @@ Comence pel procés que més faena et dona. Si ja tens un programa que et funcio
 Imagina que hi ha 30 caixes i 24 estan reservades. Si hui n’ixen 18, en queden 12 al magatzem, però només sis estan lliures. L’ERP distingix les existències de les reserves perquè vendes sàpia què pot oferir.
 
 ## Preguntes freqüents
+
+### Quant costa un ERP a mida per a una pime?
+
+Un ERP a mida costa des de 1.600 €, sense IVA, i sol estar a punt en 2–4 setmanes. El preu final depén de les àrees que vulgues incloure i dels programes que calga connectar.
 
 ### ERP a mida o un ERP estàndard?
 

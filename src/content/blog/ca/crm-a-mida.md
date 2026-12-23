@@ -2,7 +2,9 @@
 title: "Un CRM perquè no se t’escape cap venda"
 seoTitle: "CRM a mida"
 description: "Recupera cada conversa i cada oferta en una fitxa. Amb un CRM a mida el teu equip compartix l’historial dels clients i sap quines oportunitats cal atendre hui."
+seoDescription: "CRM a mida per a pimes des de 1.200 €, a punt en 2–4 setmanes. El teu equip compartix l’historial de cada client i sap què cal atendre hui."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: ca
 slug: crm-a-mida
 type: servicio
@@ -29,6 +31,10 @@ Si ja uses fulls de càlcul o un altre CRM, prove la importació amb una mostra.
 Per exemple, dilluns envies un pressupost i dimarts hi afiges el transport. Si el client respon al correu de dilluns, l’equip pot obrir eixa versió i comprovar el preu abans de tramitar la comanda.
 
 ## Preguntes freqüents
+
+### Quant costa un CRM a mida?
+
+Un CRM a mida costa des de 1.200 €, sense IVA, i sol estar a punt en 2–4 setmanes. El preu final depén de les dades que calga importar i dels programes que vulgues connectar.
 
 ### Per què un CRM a mida i no un d’estàndard?
 

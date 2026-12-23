@@ -4,7 +4,7 @@ import { getDictionary } from "../i18n";
 import { OG_LOCALES, hreflangs } from "../i18n/config";
 import { INDEXABLE, OG_IMAGE } from "../i18n/metadata";
 import { postPath, postPaths, relatedPosts, switcherPaths, type Post } from "../lib/blog";
-import { BUSINESS_ID, WEBSITE_ID, ldScript, personRef } from "../lib/jsonLd";
+import { BUSINESS_ID, WEBSITE_ID, ldScript, offerPrice, personRef } from "../lib/jsonLd";
 import { SITE } from "../lib/site";
 import { Icon } from "./Icons";
 import ServiceLayout from "./ServiceLayout";
@@ -14,27 +14,24 @@ import { Section, containerClass } from "./ui";
 /** Titular de sección, el mismo que la página de apps hechas con IA. */
 const H2 = "font-display text-[clamp(32px,4.4vw,48px)] leading-[1.06] font-bold tracking-[-0.035em] text-balance";
 
-/** La ficha del diccionario, su grupo y su oferta (precio y plazo), si la tiene. */
+/** La ficha del diccionario y su grupo. */
 function serviceInfo(post: Post) {
   const site = getDictionary(post.lang);
   const group = site.servicios.groups.find(({ items }) => items.some((item) => item.slug === post.slug));
   const service = group?.items.find((item) => item.slug === post.slug);
   if (!group || !service) throw new Error(`Servicio sin ficha en ${post.lang}: ${post.slug}`);
-  const offer = group.offers?.find((item) => item.services.includes(service.id));
-  return { site, group, service, offer };
+  return { site, group, service };
 }
-
-/** «Desde 1.500 €» o «From €1,500» → 1500, para el `minPrice` del JSON-LD. */
-const minPrice = (price: string) => Number(price.replace(/[^\d]/g, ""));
 
 /** `<title>`, canónica, `hreflang` y Open Graph de una ficha de servicio. */
 export function serviceMetadata(post: Post): Metadata {
   const title = `${post.seoTitle ?? post.title} · ${SITE.legalName}`;
+  const description = post.seoDescription ?? post.description;
   const paths = postPaths(post);
   const others = Object.keys(paths).filter((lang) => lang !== post.lang) as Post["lang"][];
   return {
     title: { absolute: title },
-    description: post.description,
+    description,
     authors: [{ name: SITE.legalName, url: SITE.url }],
     alternates: { canonical: postPath(post), languages: hreflangs(paths) },
     openGraph: {
@@ -44,10 +41,10 @@ export function serviceMetadata(post: Post): Metadata {
       url: postPath(post),
       siteName: SITE.name,
       title: post.title,
-      description: post.description,
+      description,
       images: [OG_IMAGE],
     },
-    twitter: { card: "summary_large_image", title: post.title, description: post.description, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title: post.title, description, images: [OG_IMAGE] },
     robots: INDEXABLE,
   };
 }
@@ -60,15 +57,35 @@ export function serviceMetadata(post: Post): Metadata {
  */
 export default function ServicePage({ post }: { post: Post }) {
   const { lang } = post;
-  const { site, group, service, offer } = serviceInfo(post);
+  const { site, group, service } = serviceInfo(post);
+  const { offer } = service;
   const page = site.servicios.page;
+  /** Nombre de búsqueda: «CRM a medida», «Integración de aplicaciones con IA y MCP». */
+  const offerName = post.seoTitle ?? service.title;
+  const pricesNote = [offer?.note, site.servicios.pricesNote].filter(Boolean).join(" ");
   const hero = {
     heading: service.heading,
     lead: post.description,
     prices: offer ? [offer.price, offer.time] : undefined,
-    pricesNote: offer ? site.servicios.pricesNote : undefined,
+    pricesNote: offer ? pricesNote : undefined,
   };
   const url = SITE.url + postPath(post);
+  // El Markdown: entradilla, secciones `## ` y, al final, las preguntas
+  // frecuentes (`### pregunta` y su respuesta) con la firma.
+  const [intro, ...sections] = post.body.split(/^## +/m).map((part) => {
+    const [heading, ...body] = part.split("\n");
+    return { heading: heading.trim(), body: body.join("\n").trim() };
+  });
+  const faq = sections.find((section) => section.heading === page.faqTitle);
+  const rest = sections.filter((section) => section !== faq);
+  const signature = /\n+Pedro$/;
+  const questions = (faq?.body.replace(signature, "") ?? "")
+    .split(/^### +/m)
+    .slice(1)
+    .map((chunk) => {
+      const [q, ...a] = chunk.split("\n");
+      return { q: q.trim(), a: a.join("\n").trim() };
+    });
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -101,35 +118,29 @@ export default function ServicePage({ post }: { post: Post }) {
         ...(offer && {
           offers: {
             "@type": "Offer",
-            name: offer.scope,
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              minPrice: minPrice(offer.price),
-              priceCurrency: "EUR",
-              valueAddedTaxIncluded: false,
-            },
+            name: offerName,
+            ...offerPrice(offer),
           },
         }),
       },
+      // Las mismas preguntas que se ven en la página, con la respuesta tal cual.
+      ...(questions.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              inLanguage: lang,
+              mainEntity: questions.map(({ q, a }) => ({
+                "@type": "Question",
+                name: q,
+                acceptedAnswer: { "@type": "Answer", text: a },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 
-  // El Markdown: entradilla, secciones `## ` y, al final, las preguntas
-  // frecuentes (`### pregunta` y su respuesta) con la firma.
-  const [intro, ...sections] = post.body.split(/^## +/m).map((part) => {
-    const [heading, ...body] = part.split("\n");
-    return { heading: heading.trim(), body: body.join("\n").trim() };
-  });
-  const faq = sections.find((section) => section.heading === page.faqTitle);
-  const rest = sections.filter((section) => section !== faq);
-  const signature = /\n+Pedro$/;
-  const questions = (faq?.body.replace(signature, "") ?? "")
-    .split(/^### +/m)
-    .slice(1)
-    .map((chunk) => {
-      const [q, ...a] = chunk.split("\n");
-      return { q: q.trim(), a: a.join("\n").trim() };
-    });
   const caso = postPath({ lang, slug: group.caso.id });
 
   return (
@@ -162,7 +173,7 @@ export default function ServicePage({ post }: { post: Post }) {
           </h2>
           <div className="mt-8 grid items-start gap-x-[8%] gap-y-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
             <div>
-              {offer ? <p className="text-[16px] font-semibold text-ink">{offer.scope}</p> : null}
+              {offer ? <p className="text-[16px] font-semibold text-ink">{offerName}</p> : null}
               <p className="mt-3 font-display text-[clamp(34px,4.2vw,48px)] leading-[1.02] font-bold tracking-[-0.035em] text-ink">
                 {offer ? offer.price : page.quoteHeadline}
               </p>
@@ -182,7 +193,7 @@ export default function ServicePage({ post }: { post: Post }) {
             </div>
             <div className="flex flex-col gap-8">
               <p className="max-w-[52ch] text-[17px] leading-[1.6] text-ink-soft text-pretty">
-                {offer ? `${site.servicios.pricesNote} ${page.priceClosed}` : page.priceNoOffer}
+                {offer ? `${pricesNote} ${page.priceClosed}` : page.priceNoOffer}
               </p>
               <div className="border-t border-line pt-6">
                 <h3 className="font-display text-[clamp(25px,2.4vw,32px)] leading-[1.1] text-balance">{page.whereTitle}</h3>

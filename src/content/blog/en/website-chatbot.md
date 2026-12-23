@@ -2,7 +2,9 @@
 title: "A chatbot that answers your customers’ questions"
 seoTitle: "AI chatbots for websites"
 description: "Answer common customer questions with a chatbot that consults your own information. When someone needs personal help, it passes the conversation to you."
+seoDescription: "AI chatbots for websites from €600, ready in 2 weeks. They answer customers from your own information and pass the conversation to you when needed."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: en
 slug: website-chatbot
 type: servicio
@@ -27,6 +29,10 @@ We agree what the chatbot can answer and when to ask for help. With the customer
 “Can I get 200 units by Friday?” A standard 48-hour delivery window isn’t enough to promise that. If the chatbot can’t check stock and dispatch times, it collects the product code and destination for your team to check.
 
 ## Frequently asked questions
+
+### How much does an AI chatbot for a website cost?
+
+An AI chatbot for your website costs from €600, excluding VAT, and is usually ready in 2 weeks. The final price depends on the information it has to consult and what it should do besides answering.
 
 ### Does it make up answers?
 

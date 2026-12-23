@@ -2,7 +2,9 @@
 title: "Un CRM para que no se te escape ninguna venta"
 seoTitle: "CRM a medida"
 description: "Recupera cada conversación y cada oferta en una ficha. Con un CRM a medida tu equipo comparte el historial de clientes y sabe qué oportunidades atender hoy."
+seoDescription: "CRM a medida para pymes desde 1.200 €, listo en 2–4 semanas. Tu equipo comparte el historial de cada cliente y sabe qué oportunidades atender hoy."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: es
 slug: crm-a-medida
 type: servicio
@@ -29,6 +31,10 @@ Si ya trabajas con hojas de cálculo u otro CRM, pruebo la importación con una 
 Por ejemplo, el lunes envías un presupuesto y el martes añades el transporte. Si el cliente responde al correo del lunes, el equipo puede abrir esa versión y comprobar el precio antes de tramitar el pedido.
 
 ## Preguntas frecuentes
+
+### ¿Cuánto cuesta un CRM a medida?
+
+Un CRM a medida cuesta desde 1.200 €, sin IVA, y suele estar listo en 2–4 semanas. El precio final depende de los datos que haya que importar y de los programas que quieras conectar.
 
 ### ¿Por qué un CRM a medida y no uno estándar?
 

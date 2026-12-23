@@ -2,7 +2,9 @@
 title: "Un agente de IA que acelera tu negocio"
 seoTitle: "Agentes de IA a medida"
 description: "Un agente de IA conectado a tus programas reúne información, prepara respuestas y adelanta tareas. Tú eliges qué puede consultar y qué necesita tu aprobación."
+seoDescription: "Agentes de IA a medida desde 1.500 €, listos en 2 semanas. Consultan tus programas y preparan respuestas; tú decides qué necesita tu aprobación."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: es
 slug: agentes-de-ia
 type: servicio
@@ -27,6 +29,10 @@ Limito el acceso según los permisos de cada persona. Si hay dos posibles respue
 Por ejemplo, le pides otra oferta como la de marzo para 80 unidades. El agente busca la anterior, consulta la tarifa actual y señala si el descuento ha caducado. Tú revisas el precio y decides cuándo enviarla.
 
 ## Preguntas frecuentes
+
+### ¿Cuánto cuesta un agente de IA a medida?
+
+Un agente de IA a medida cuesta desde 1.500 €, sin IVA, y suele estar listo en 2 semanas. El precio final depende de la tarea y de las herramientas que tenga que consultar. El uso del proveedor de IA se paga aparte.
 
 ### ¿En qué se diferencia un agente de ChatGPT?
 

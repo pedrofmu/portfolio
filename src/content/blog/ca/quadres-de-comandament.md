@@ -2,7 +2,9 @@
 title: "Un quadre de comandament per a decidir on actuar"
 seoTitle: "Quadres de comandament a mida"
 description: "Consulta vendes, costos i activitat en un quadre de comandament a mida. Pots passar d’una xifra al detall que l’explica i saber quan es va actualitzar."
+seoDescription: "Quadres de comandament a mida des de 750 €, a punt en 2–4 setmanes. Consulta vendes, costos i activitat i arriba al detall de cada xifra."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: ca
 slug: quadres-de-comandament
 type: servicio
@@ -27,6 +29,10 @@ Compare el panell amb un període que ja hages tancat. Revisem les devolucions, 
 Per exemple, el panell marca huit comandes amb retard. En obrir la xifra veus quines poden eixir hui, quines esperen material i qui pot desbloquejar cadascuna.
 
 ## Preguntes freqüents
+
+### Quant costa un quadre de comandament a mida?
+
+Un quadre de comandament a mida costa des de 750 €, sense IVA, i sol estar a punt en 2–4 setmanes. El preu final depén de quantes fonts calga connectar i dels indicadors que necessites.
 
 ### D’on ixen les dades?
 

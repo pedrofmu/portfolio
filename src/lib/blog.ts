@@ -32,6 +32,8 @@ export type Post = {
   seoTitle?: string;
   /** 140-160 caracteres: la meta description. */
   description: string;
+  /** Fichas de servicio: meta description con el precio, si no debe ser la entradilla (`description`). */
+  seoDescription?: string;
   /** Publicación original, `YYYY-MM-DD`. */
   date: string;
   updated?: string;
@@ -76,6 +78,8 @@ function readPost(lang: Locale, file: string): Post {
   if (!data.title) fail(file, "falta title");
   if (!data.description || data.description.length < 120 || data.description.length > 160)
     fail(file, `description debe tener 120-160 caracteres (tiene ${data.description?.length ?? 0})`);
+  if (data.seoDescription && (data.seoDescription.length < 120 || data.seoDescription.length > 160))
+    fail(file, `seoDescription debe tener 120-160 caracteres (tiene ${data.seoDescription.length})`);
   if (!data.date || !DATE.test(data.date)) fail(file, "date debe ser YYYY-MM-DD");
   if (data.updated && !DATE.test(data.updated)) fail(file, "updated debe ser YYYY-MM-DD");
   if (data.lang !== lang) fail(file, `lang (${data.lang}) no coincide con la carpeta (${lang})`);

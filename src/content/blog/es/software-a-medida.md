@@ -3,6 +3,7 @@ title: "Software que se adapta a tu forma de trabajar"
 seoTitle: "Software a medida para empresas"
 description: "Desarrollo software a medida para que tu equipo coordine tareas, comparta información y trabaje con sus reglas. Lo conecto con los programas que ya usas."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: es
 slug: software-a-medida
 type: servicio
@@ -34,7 +35,7 @@ Cuando tu equipo completa el programa con hojas de cálculo, mensajes y notas po
 
 ### ¿Cuánto cuesta?
 
-Depende de lo que haya que hacer. Como referencia, un CRM, un ERP o un cuadro de mando empiezan en 1.500 € y una automatización en 500 €, sin IVA. Después de la primera llamada te mando un presupuesto cerrado.
+Depende de lo que haya que hacer. Como referencia, un cuadro de mando empieza en 750 €, un CRM en 1.200 €, un ERP en 1.600 € y una automatización en 500 €, sin IVA. Después de la primera llamada te mando un presupuesto cerrado.
 
 ### ¿Por qué es más barato si lo haces con IA?
 

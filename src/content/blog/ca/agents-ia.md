@@ -2,7 +2,9 @@
 title: "Un agent d’IA que accelera el teu negoci"
 seoTitle: "Agents d’IA a mida"
 description: "Un agent d’IA connectat als teus programes reunix informació, prepara respostes i avança tasques. Tu tries què pot consultar i què necessita la teua aprovació."
+seoDescription: "Agents d’IA a mida des de 1.500 €, a punt en 2 setmanes. Consulten els teus programes i preparen respostes; tu tries què necessita aprovació."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: ca
 slug: agents-ia
 type: servicio
@@ -27,6 +29,10 @@ Limite l’accés segons els permisos de cada persona. Si hi ha dos respostes po
 Per exemple, li demanes una altra oferta com la de març per a 80 unitats. L’agent busca l’anterior, consulta la tarifa actual i assenyala si el descompte ha caducat. Tu revises el preu i decidixes quan enviar-la.
 
 ## Preguntes freqüents
+
+### Quant costa un agent d’IA a mida?
+
+Un agent d’IA a mida costa des de 1.500 €, sense IVA, i sol estar a punt en 2 setmanes. El preu final depén de la tasca i de les eines que haja de consultar. L’ús del proveïdor d’IA es paga a banda.
 
 ### En què es diferencia un agent de ChatGPT?
 

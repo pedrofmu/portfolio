@@ -2,7 +2,9 @@
 title: "A CRM that keeps every sales lead in sight"
 seoTitle: "Custom CRM development"
 description: "Keep conversations and quotes together in a custom CRM. Your team can see each customer’s history and know which opportunities need attention today."
+seoDescription: "Custom CRM development from €1,200, ready in 2–4 weeks. Your team shares each customer’s history and knows which opportunities need attention today."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: en
 slug: custom-crm
 type: servicio
@@ -29,6 +31,10 @@ If you already use spreadsheets or another CRM, I test the import on a sample. I
 For example, you send a quote on Monday and add delivery on Tuesday. If the customer replies to Monday’s email, your team can open that version and check the price before processing the order.
 
 ## Frequently asked questions
+
+### How much does a custom CRM cost?
+
+A custom CRM costs from €1,200, excluding VAT, and is usually ready in 2–4 weeks. The final price depends on the data to import and the software you want to connect.
 
 ### Why a custom CRM rather than an off-the-shelf one?
 

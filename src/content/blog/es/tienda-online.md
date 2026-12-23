@@ -2,7 +2,9 @@
 title: "Una tienda online que facilita cada venta"
 seoTitle: "Desarrollo de tiendas online"
 description: "Vende por internet con una tienda adaptada a tus productos. Preparo el catálogo, el pago y los envíos y conecto la tienda con tus herramientas de gestión."
+seoDescription: "Desarrollo de tiendas online desde 1.100 €, listas en 2–4 semanas. Preparo catálogo, pagos y envíos y conecto la tienda con tu gestión."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: es
 slug: tienda-online
 type: servicio
@@ -27,6 +29,10 @@ Conecto las ventas con tu sistema de gestión y acordamos cómo tratar reservas,
 Si vendes en tienda física y por internet, dos personas pueden querer la misma chaqueta. Probamos cuándo queda reservada y cuándo vuelve a estar disponible si alguien abandona la compra.
 
 ## Preguntas frecuentes
+
+### ¿Cuánto cuesta desarrollar una tienda online?
+
+Desarrollar una tienda online cuesta desde 1.100 €, sin IVA, y suele estar lista en 2–4 semanas. El precio final depende del catálogo, de los pagos y envíos y de si hay que conectarla con tu programa de gestión.
 
 ### ¿Shopify, WooCommerce o una tienda a medida?
 

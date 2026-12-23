@@ -1,6 +1,6 @@
 import { SITE } from "../lib/site";
 import { GOOGLE_REVIEWS } from "../lib/reviews";
-import { BUSINESS_ID, HOME_URL, PERSON_ID, WEBSITE_ID, personRef, publisherRef } from "../lib/jsonLd";
+import { BUSINESS_ID, HOME_URL, PERSON_ID, WEBSITE_ID, offerPrice, personRef, publisherRef } from "../lib/jsonLd";
 import { localePath, type Locale } from "../i18n/config";
 import { servicePath } from "../lib/blogRoutes";
 import { appIaPath } from "../lib/appIa";
@@ -26,7 +26,7 @@ import { getDictionary, type Dictionary } from "../i18n";
  * no lleva `reviewRating` ni `aggregateRating`: es solo un dato más. Tampoco
  * hay FAQPage: no existe el contenido visible que lo respalde.
  *
- * Sin `priceRange`: la web no publica precios.
+ * Los precios de partida van en cada oferta del catálogo, como en su ficha.
  */
 
 const businessId = BUSINESS_ID;
@@ -125,8 +125,9 @@ function buildGraph(lang: Locale, t: Dictionary) {
           // Los mismos servicios que la sección: nombre y lo que aporta.
           itemListElement: [...t.servicios.groups.flatMap((group) =>
             group.items.map((service) => ({ ...service, url: SITE.url + servicePath(lang, service.slug) })),
-          ), { ...t.servicios.destacado, url: SITE.url + appIaPath(lang) }].map((service) => ({
+          ), { ...t.servicios.destacado, offer: undefined, url: SITE.url + appIaPath(lang) }].map((service) => ({
             "@type": "Offer",
+            ...(service.offer && offerPrice(service.offer)),
             itemOffered: {
               "@type": "Service",
               // `serviceType` es de Service, no de ProfessionalService (validator.schema.org).

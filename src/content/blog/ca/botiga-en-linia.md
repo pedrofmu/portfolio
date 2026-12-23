@@ -2,7 +2,9 @@
 title: "Una botiga en línia que facilita cada venda"
 seoTitle: "Desenvolupament de botigues en línia"
 description: "Ven per internet amb una botiga adaptada als teus productes. Prepare el catàleg, el pagament i els enviaments i connecte la botiga amb les eines de gestió."
+seoDescription: "Desenvolupament de botigues en línia des de 1.100 €, a punt en 2–4 setmanes. Prepare catàleg, pagaments i enviaments i connecte la teua gestió."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: ca
 slug: botiga-en-linia
 type: servicio
@@ -27,6 +29,10 @@ Connecte les vendes amb el sistema de gestió i acordem com tractar reserves, ca
 Si vens en botiga física i per internet, dos persones poden voler la mateixa jaqueta. Provem quan queda reservada i quan torna a estar disponible si algú abandona la compra.
 
 ## Preguntes freqüents
+
+### Quant costa desenvolupar una botiga en línia?
+
+Desenvolupar una botiga en línia costa des de 1.100 €, sense IVA, i sol estar a punt en 2–4 setmanes. El preu final depén del catàleg, dels pagaments i enviaments i de si cal connectar-la amb el teu programa de gestió.
 
 ### Shopify, WooCommerce o una botiga a mida?
 

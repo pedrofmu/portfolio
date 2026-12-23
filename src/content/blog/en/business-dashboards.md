@@ -2,7 +2,9 @@
 title: "A dashboard that shows where to act"
 seoTitle: "Custom business dashboards"
 description: "Track sales, costs and activity in a custom dashboard. Open any figure to see the records behind it and check when the data was last updated."
+seoDescription: "Custom business dashboards from €750, ready in 2–4 weeks. Track sales, costs and activity, and open any figure to see the records behind it."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: en
 slug: business-dashboards
 type: servicio
@@ -27,6 +29,10 @@ I compare the dashboard against a period you’ve already closed. We review retu
 For example, the dashboard shows eight overdue orders. Open that figure to see which can ship today, which are waiting for materials and who can move each one forward.
 
 ## Frequently asked questions
+
+### How much does a custom dashboard cost?
+
+A custom dashboard costs from €750, excluding VAT, and is usually ready in 2–4 weeks. The final price depends on how many sources need connecting and which figures you need.
 
 ### Where does the data come from?
 

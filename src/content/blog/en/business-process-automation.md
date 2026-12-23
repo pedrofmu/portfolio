@@ -2,7 +2,9 @@
 title: "Automation that gives your team time back"
 seoTitle: "Business process automation"
 description: "Save time on repetitive work. I connect your applications to automate tasks, check information and alert your team when someone needs to step in."
+seoDescription: "Business process automation from €500, ready in 1 week. I connect your applications, check the data and alert your team when someone needs to step in."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: en
 slug: business-process-automation
 type: servicio
@@ -27,6 +29,10 @@ You decide what can go ahead and what needs approval. If information is missing,
 A customer forwards an order and adds “Thursday would be better”. The automation finds the original order and asks you to confirm the new date, avoiding a second shipment. My work for [Jield](/en/blog/signature-recognition/) shows how I handle uncertain data in a document.
 
 ## Frequently asked questions
+
+### How much does it cost to automate a task?
+
+Automating a task costs from €500, excluding VAT, and is usually ready in 1 week. The final price depends on the software to connect and the rules the task follows.
 
 ### Which tasks can be automated?
 

@@ -2,7 +2,9 @@
 title: "An online shop that makes buying easy"
 seoTitle: "Online shop development"
 description: "Sell online with a shop built around your products. I set up your catalogue, checkout and delivery options and connect the shop to your existing software."
+seoDescription: "Online shop development from €1,100, ready in 2–4 weeks. I set up your catalogue, payments and delivery and connect the shop to your software."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: en
 slug: online-shop
 type: servicio
@@ -27,6 +29,10 @@ I connect sales to your business software and we agree how to handle reservation
 If you sell online and in person, two people might want the same jacket. We test when it gets reserved and when it becomes available again if someone abandons checkout.
 
 ## Frequently asked questions
+
+### How much does it cost to build an online shop?
+
+Building an online shop costs from €1,100, excluding VAT, and it is usually ready in 2–4 weeks. The final price depends on the catalogue, the payment and delivery options, and whether it connects to your management software.
 
 ### Shopify, WooCommerce or a custom shop?
 

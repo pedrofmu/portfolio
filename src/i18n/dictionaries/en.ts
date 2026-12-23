@@ -61,6 +61,7 @@ export const en: Dictionary = {
             heading: "A CRM that keeps every sales lead in sight",
             title: "Custom CRM development",
             lead: "Your team knows whom to call, what you agreed and what happens next, even when a different colleague takes over.",
+            offer: { price: "From €1,200", time: "Ready in 2–4 weeks" },
           },
           {
             id: "erp",
@@ -68,6 +69,7 @@ export const en: Dictionary = {
             heading: "An ERP that keeps your teams in sync",
             title: "Custom ERP for small businesses",
             lead: "Everyone can see what’s done and what’s outstanding. Work moves between departments without anyone retyping the same details.",
+            offer: { price: "From €1,600", time: "Ready in 2–4 weeks" },
           },
           {
             id: "cuadros",
@@ -75,6 +77,7 @@ export const en: Dictionary = {
             heading: "A dashboard that shows where to act",
             title: "Custom business dashboards",
             lead: "Spot changes in your business and see what’s behind each figure without requesting another report.",
+            offer: { price: "From €750", time: "Ready in 2–4 weeks" },
           },
           {
             id: "tienda",
@@ -82,11 +85,10 @@ export const en: Dictionary = {
             heading: "An online shop that makes buying easy",
             title: "Online shop development",
             lead: "Customers find what they need and order from their phones. You manage products, payments and deliveries in one place.",
+            offer: { price: "From €1,100", time: "Ready in 2–4 weeks" },
           },
         ],
-        offers: [
-          { services: ["crm", "erp", "cuadros"], scope: "CRM, ERP and dashboards", price: "From €1,500", time: "Ready in 2–4 weeks" },
-        ],
+        from: { price: "From €750", time: "From 2 weeks" },
         caso: { id: "biocultura", label: "See the BioCultura case study" },
       },
       {
@@ -98,6 +100,7 @@ export const en: Dictionary = {
             heading: "Automation that gives your team time back",
             title: "Business process automation",
             lead: "Stop copying data between applications. Routine tasks run automatically and your team handles the decisions.",
+            offer: { price: "From €500", time: "Ready in 1 week" },
           },
           {
             id: "agentes",
@@ -105,6 +108,7 @@ export const en: Dictionary = {
             heading: "An AI agent that speeds up your business",
             title: "Custom AI agents",
             lead: "Delegate research, checks and first drafts. The agent consults your tools and prepares what you need to make a decision.",
+            offer: { price: "From €1,500", time: "Ready in 2 weeks" },
           },
           {
             id: "chatbots",
@@ -112,6 +116,7 @@ export const en: Dictionary = {
             heading: "A chatbot that answers your customers’ questions",
             title: "AI chatbots for websites",
             lead: "Customers get answers outside opening hours. When they need to speak to you, you already have the details of their enquiry.",
+            offer: { price: "From €600", time: "Ready in 2 weeks" },
           },
           {
             id: "mcp",
@@ -120,12 +125,10 @@ export const en: Dictionary = {
             summaryTitle: "Talk to your apps in Claude or ChatGPT",
             title: "Talk to your apps from your AI chat",
             lead: "I connect your app to the AI assistant you use. Look up records, prepare reports and create tasks from the chat with a custom MCP integration.",
+            offer: { price: "From €500", time: "Ready in 1 week", note: "The price can vary a lot depending on how complex the app is." },
           },
         ],
-        offers: [
-          { services: ["automatizaciones", "mcp"], scope: "Automation and integrations", price: "From €500", time: "Ready in 1 week" },
-          { services: ["agentes"], scope: "AI agents", price: "From €900", time: "Ready in 2 weeks" },
-        ],
+        from: { price: "From €500", time: "From 1 week" },
         caso: { id: "primilla", label: "See the Primilla AI agent" },
       },
       {

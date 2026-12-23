@@ -2,7 +2,9 @@
 title: "An ERP that keeps your teams in sync"
 seoTitle: "Custom ERP for small businesses"
 description: "Manage purchasing, sales and invoicing in a custom ERP. Your teams share the same records and can follow each transaction from start to finish."
+seoDescription: "Custom ERP for small businesses from €1,600, ready in 2–4 weeks. Manage purchasing, sales and invoicing with shared records your whole team can follow."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: en
 slug: erp-for-small-businesses
 type: servicio
@@ -27,6 +29,10 @@ I start with the process that costs you the most time. If you have software that
 Say you have 30 boxes and 24 are reserved. Once 18 leave the warehouse, you have 12 left but only six available. The ERP tracks reservations separately so sales can see what they can offer.
 
 ## Frequently asked questions
+
+### How much does a custom ERP cost for a small business?
+
+A custom ERP costs from €1,600, excluding VAT, and is usually ready in 2–4 weeks. The final price depends on the areas you want to include and the software to connect.
 
 ### A custom ERP or an off-the-shelf one?
 

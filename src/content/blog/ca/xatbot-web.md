@@ -2,7 +2,9 @@
 title: "Un xatbot que resol els dubtes dels teus clients"
 seoTitle: "Xatbots amb IA per al teu web"
 description: "Atén les preguntes freqüents dels teus clients amb un xatbot que consulta la teua informació. Si cal ajuda personal, et passa la conversa."
+seoDescription: "Xatbots amb IA per al teu web des de 600 €, a punt en 2 setmanes. Responen als clients amb la teua informació i et passen la conversa si cal."
 date: "2026-12-17"
+updated: "2026-12-23"
 lang: ca
 slug: xatbot-web
 type: servicio
@@ -27,6 +29,10 @@ Acordem què pot contestar i quan ha de demanar ajuda. Amb permís del client, t
 «M’arriben 200 unitats divendres?» El termini habitual de 48 hores no basta per a confirmar-ho. Si el xat no pot consultar les existències i l’hora de repartiment, recull la referència i el destí perquè el teu equip ho comprove.
 
 ## Preguntes freqüents
+
+### Quant costa un xatbot amb IA per a un web?
+
+Un xatbot amb IA per al teu web costa des de 600 €, sense IVA, i sol estar a punt en 2 setmanes. El preu final depén de la informació que haja de consultar i del que haja de fer a més de respondre.
 
 ### S’inventa respostes?
 

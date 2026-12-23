@@ -1,4 +1,5 @@
 import { DEFAULT_LOCALE, localePath } from "../i18n/config";
+import type { Oferta } from "../i18n/dictionaries/es";
 import { SITE } from "./site";
 
 /**
@@ -26,6 +27,17 @@ export const publisherRef = {
   url: HOME_URL,
   logo: `${SITE.url}/marca/favicon-512.png`,
 };
+
+/** Precio de partida de un servicio: «Desde 1.200 €» o «From €1,200» → `minPrice: 1200`. */
+export const offerPrice = ({ price, note }: Oferta) => ({
+  ...(note && { description: note }),
+  priceSpecification: {
+    "@type": "PriceSpecification",
+    minPrice: Number(price.replace(/[^\d]/g, "")),
+    priceCurrency: "EUR",
+    valueAddedTaxIncluded: false,
+  },
+});
 
 /** `<script type="application/ld+json">` listo para `dangerouslySetInnerHTML`: JSON estático, sin entrada de usuario. */
 export const ldScript = (data: object) => ({ __html: JSON.stringify(data) });
